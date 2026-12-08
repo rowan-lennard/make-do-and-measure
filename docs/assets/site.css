@@ -118,7 +118,7 @@ tr.on td{background:var(--pink);color:var(--dark);font-weight:800}
 .cards a:hover{border-color:var(--teal)}
 .cards b{font-family:'Young Serif',Georgia,serif;font-weight:400;font-size:22px;line-height:1.15}
 .cards span{color:var(--muted);font-size:15px}
-.hub h2{font-size:clamp(26px,3.5vw,34px);margin:8px 0 16px}
+.hub h1,.hub h2{font-size:clamp(26px,3.5vw,34px);margin:8px 0 16px}
 .hub+.hub{margin-top:clamp(28px,4vw,48px)}
 
 /* coming soon, adverts, footer */

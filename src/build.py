@@ -202,7 +202,7 @@ for craft, tools in TOOLS.items():
         page(f"{folder}/{slug}", f"{title} | {SITE}", desc, body, craft, sec, tabs_for(craft, slug), (label, sub))
     page(folder, f"{label}: free calculators and charts | {SITE}",
          f"Free {name.lower()} calculators: " + ", ".join(t[2].lower() for t in tools) + ".",
-         f'  <section class="hub"><h1 class="sub-h" style="font-size:clamp(28px,4vw,40px)">{label}</h1>\n{cards(craft, "")}\n  </section>',
+         f'  <section class="hub"><h1>{label}</h1>\n{cards(craft, "")}\n  </section>',
          craft, None, "", (label, sub))
 
 page("", f"{SITE}: free tools for knitters and crocheters",
@@ -211,7 +211,7 @@ page("", f"{SITE}: free tools for knitters and crocheters",
 
 # 404 page: GitHub Pages serves it at any missing address, so links must be absolute from the site root.
 page("404-tmp", f"Page not found | {SITE}", "That page isn't here.",
-     '  <section class="hub"><h1 class="sub-h" style="font-size:clamp(28px,4vw,40px)">Dropped a stitch</h1><p>That page isn\'t here. <a href="/">Back to all the tools</a>.</p></section>')
+     '  <section class="hub"><h1>Dropped a stitch</h1><p>That page isn\'t here. <a href="/">Back to all the tools</a>.</p></section>')
 t = (OUT / "404-tmp/index.html").read_text().replace('="../', '="/')
 (OUT / "404.html").write_text(t)
 (OUT / "404-tmp/index.html").unlink(); (OUT / "404-tmp").rmdir()
