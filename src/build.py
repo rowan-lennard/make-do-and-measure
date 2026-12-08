@@ -1,0 +1,218 @@
+"""Builds the static site into ../docs from tools.html and the lists below.
+Run:  python3 src/build.py
+Every page shares the same header, footer and feedback form; each tool gets its own page."""
+import html, pathlib, re
+
+HERE = pathlib.Path(__file__).parent
+OUT = HERE.parent / "docs"
+SITE = "Make Do & Measure"
+
+# (craft, url slug, section id in tools.html, tab label, page heading, <title>, meta description, card blurb)
+TOOLS = {
+ "knit": [
+  ("enough-yarn", "enough-yarn", "Enough yarn?", None,
+   "Have I got enough yarn? Yarn calculator for knitters",
+   "Check whether the yarn in your stash is enough for a hat, socks, jumper or blanket, and how many more balls to buy. Free, metric first.",
+   "Check your stash against a hat, socks, jumper or blanket."),
+  ("yarn-swap", "yarn-swap", "Yarn swap", None,
+   "Yarn substitution calculator: how many balls to buy",
+   "Using a different yarn from the pattern? Work out how many balls to buy and whether it's the same thickness.",
+   "How many balls of a different yarn, and whether it's the same thickness."),
+  ("cast-on-tail", "cast-on", "Cast-on tail", None,
+   "Long-tail cast-on calculator: how long a tail to leave",
+   "Work out how long a tail to leave for a long-tail cast-on, from your stitch count and yarn weight, so you never run short.",
+   "How long a tail to leave for a long-tail cast-on."),
+  ("tension-converter", "tension", "Tension converter", None,
+   "Knitting tension (gauge) converter",
+   "Knit to a different tension from the pattern and still get the right size. New cast-on and row counts in seconds.",
+   "New stitch and row counts when your tension doesn't match."),
+  ("increase-decrease-evenly", "evenly", "Increase or decrease evenly", None,
+   "Increase or decrease evenly across a row calculator",
+   "Written instructions for 'increase 8 sts evenly across the row' and similar, for flat or in-the-round knitting.",
+   "Clear instructions for spacing increases or decreases."),
+  ("stripes", "stripes", "Stripes", None,
+   "Stripe generator for knitting, with a preview",
+   "Pick colours and a style (even, Fibonacci or random) and get a stripe sequence with a preview and how much of each colour you need.",
+   "Even, Fibonacci or random stripes, with a preview."),
+  ("needle-sizes", "needles", "Needle sizes", None,
+   "Knitting needle size chart: metric, US and old UK",
+   "Convert knitting needle sizes between metric, US and old UK numbers, for vintage patterns and unlabelled needles.",
+   "Metric, US and old UK sizes side by side."),
+  ("uk-us-terms", "terms", "UK ⇄ US terms", "UK ⇄ US knitting terms",
+   "UK to US knitting terms converter",
+   "Paste a knitting pattern and swap UK and US terms in one go: stocking stitch, cast off, moss stitch, tension and more.",
+   "Swap UK and US knitting terms in a whole pattern at once."),
+  ("name-chart", "name-chart", "Name chart", None,
+   "Name chart maker for colourwork knitting",
+   "Type a name and get a two-colour chart for fair isle or intarsia, with the size at your tension and row-by-row instructions.",
+   "Turn a name into a two-colour colourwork chart."),
+ ],
+ "crochet": [
+  ("uk-us-converter", "terms", "UK ⇄ US converter", None,
+   "UK to US crochet terms converter",
+   "Paste a crochet pattern and swap UK and US stitch names in one go, so double crochet never gets converted twice.",
+   "Swap UK and US stitch names in a whole pattern at once."),
+  ("hook-sizes", "hooks", "Hook sizes", None,
+   "Crochet hook size chart: metric, US and old UK",
+   "Convert crochet hook sizes between metric, US letters and old UK numbers, for vintage patterns and unlabelled hooks.",
+   "Metric, US letters and old UK numbers side by side."),
+  ("yarn-swap", "yarn-swap", "Yarn swap", None,
+   "Yarn substitution calculator for crochet",
+   "Using a different yarn from the crochet pattern? Work out how many balls to buy and whether it's the same thickness.",
+   "How many balls of a different yarn, and whether it's the same thickness."),
+  ("stripes", "stripes", "Stripes", None,
+   "Stripe generator for crochet, with a preview",
+   "Pick colours and a style (even, Fibonacci or random) and get a stripe sequence with a preview and how much of each colour you need.",
+   "Even, Fibonacci or random stripes, with a preview."),
+  ("name-chart", "name-chart", "Name chart", None,
+   "Name chart maker for tapestry crochet",
+   "Type a name and get a two-colour chart for tapestry crochet or cross-stitch, with row-by-row instructions.",
+   "Turn a name into a two-colour chart."),
+ ],
+}
+CRAFT = {"knit": ("knitting", "Knitting", "Knitting tools", "Quick sums for knitters, in metric first with US sizes alongside."),
+         "crochet": ("crochet", "Crochet", "Crochet tools", "Stitch names, hooks and sums for crocheters, with UK and US side by side.")}
+
+SECTIONS = {m.group(1): m.group(0) for m in re.finditer(r'  <section class="tool[^"]*" id="([^"]+)">.*?</section>', (HERE / "tools.html").read_text(), re.S)}
+
+e = lambda s: html.escape(s, quote=True)
+
+def page(path, title, desc, body, craft=None, tool=None, tabs="", intro=("Free little tools", "Quick sums for knitters and crocheters, metric first, with UK and US side by side.")):
+    depth = path.count("/") + 1 if path else 0
+    root = "../" * depth
+    cur = lambda c: ' aria-current="page"' if c == craft else ""
+    tag = "h1" if path == "" else "p"
+    data = (f' data-craft="{craft}"' if craft else "") + (f' data-tool="{tool}"' if tool else "")
+    doc = f"""<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{root}assets/site.css">
+</head>
+<body{data}>
+<header>
+  <div class="wrap top">
+    <a class="logo" href="{root}">Make Do &amp; Measure</a>
+    <nav class="crafts" aria-label="Crafts">
+      <a href="{root}knitting/"{cur('knit')}>Knitting</a>
+      <a href="{root}crochet/"{cur('crochet')}>Crochet</a>
+      <a href="{root}#soon">Cross-stitch <small>soon</small></a>
+      <a href="{root}#soon">Sewing <small>soon</small></a>
+      <a href="{root}#soon">Paper <small>soon</small></a>
+    </nav>
+  </div>
+  <svg class="tape" id="tape" aria-hidden="true"></svg>
+  <div class="wrap intro">
+    <{tag} class="pill">{e(intro[0])}</{tag}>
+    <p>{e(intro[1])}</p>
+  </div>
+{tabs}</header>
+
+<main class="wrap">
+{body}
+</main>
+
+<section class="soon" id="soon">
+  <div class="wrap">
+    <div>
+      <span class="pill">Coming soon</span>
+      <h2>Charts made just for you</h2>
+      <p>Custom patterns to download, drawn from the things you love. Cross-stitch, sewing and paper tools are on their way too.</p>
+    </div>
+    <ul>
+      <li><span>Your village sign as a cross-stitch chart</span><b>PDF</b></li>
+      <li><span>Your street map as a colourwork chart</span><b>PDF</b></li>
+      <li><span>A name in fair isle letters</span><b>PDF</b></li>
+    </ul>
+  </div>
+</section>
+
+<section class="ideas" id="ideas">
+  <div class="wrap">
+    <div>
+      <span class="pill">Your ideas</span>
+      <h2>What should we make next?</h2>
+      <p>Missing a tool you'd reach for? Spotted a sum that looks off, or something that's just confusing? Tell us. Every message gets read.</p>
+    </div>
+    <button class="btn" type="button" data-fb="idea">Suggest a tool or send feedback</button>
+  </div>
+</section>
+
+<dialog class="fb" id="fb" aria-labelledby="fb-h">
+  <div class="fb-in">
+    <button class="fb-x" type="button" id="fb-x" aria-label="Close">×</button>
+    <form id="fb-form" novalidate>
+      <h2 id="fb-h">Tell us what you think</h2>
+      <p>Ideas for new tools, feedback on the ones here, or anything that went wrong.</p>
+      <div class="field"><label>This is</label><div class="seg" id="fb-type"><button type="button" data-v="idea" aria-pressed="true">a tool idea</button><button type="button" data-v="feedback" aria-pressed="false">feedback</button><button type="button" data-v="bug" aria-pressed="false">a problem</button></div></div>
+      <div class="field"><label for="fb-craft">For which craft?</label><select id="fb-craft"><option>Knitting</option><option>Crochet</option><option>Cross-stitch</option><option>Sewing</option><option>Paper</option><option>Something else</option></select></div>
+      <div class="field"><label for="fb-msg" id="fb-msg-l">What would the tool do?</label><textarea id="fb-msg" rows="5" maxlength="2000" required></textarea></div>
+      <p class="fb-err" id="fb-err" role="alert" hidden>Write a few words first, then send.</p>
+      <div class="field"><label for="fb-email">Your email <span class="hint">optional, only if you'd like a reply</span></label><input id="fb-email" type="email" autocomplete="email" inputmode="email"></div>
+      <input type="checkbox" id="fb-bot" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      <div class="fb-acts"><button class="btn" type="submit" id="fb-send">Send</button><button class="btn ghost" type="button" id="fb-cancel">Cancel</button></div>
+      <p class="fb-small">We only use your email to reply to this message.</p>
+    </form>
+    <div class="fb-done" id="fb-done" tabindex="-1" hidden>
+      <span class="pill">Thank you</span>
+      <div class="big">Got it, thanks!</div>
+      <p class="sub" id="fb-done-s">Your idea is on the list. The most asked-for tools get made first.</p>
+      <button class="btn" type="button" id="fb-close">Back to the tools</button>
+    </div>
+  </div>
+</dialog>
+
+<footer>
+  <div class="wrap"><b>Make Do &amp; Measure</b><span>Little tools for knitters and makers. <button class="linkbtn" type="button" data-fb="feedback">Send feedback</button></span></div>
+</footer>
+<script src="{root}assets/tools.js"></script>
+</body>
+</html>
+"""
+    doc = doc.replace("{{root}}", root)
+    f = OUT / path / "index.html" if path else OUT / "index.html"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(doc)
+
+def tabs_for(craft, here):
+    folder, _, label, _ = CRAFT[craft]
+    links = "\n".join(
+        f'    <a href="../{slug}/"{" aria-current=\"page\"" if slug == here else ""}>{e(tab)}</a>'
+        for slug, _, tab, *_ in TOOLS[craft])
+    return f'  <nav class="wrap tabs" aria-label="{label}">\n{links}\n  </nav>\n'
+
+def cards(craft, prefix):
+    return "<ul class=\"cards\">\n" + "\n".join(
+        f'  <li><a href="{prefix}{slug}/"><b>{e(heading or tab)}</b><span>{e(blurb)}</span></a></li>'
+        for slug, _, tab, heading, _, _, blurb in TOOLS[craft]) + "\n</ul>"
+
+for craft, tools in TOOLS.items():
+    folder, name, label, sub = CRAFT[craft]
+    for slug, sec, tab, heading, title, desc, blurb in tools:
+        body = '  <p class="sample">Example numbers are filled in so you can see each tool working. Change them to yours.</p>\n\n' + SECTIONS[sec]
+        # the tool's own heading becomes the page's main heading
+        body = re.sub(r"<h2( id=\"c-title\")?>(.*?)</h2>", lambda m: f"<h1{m.group(1) or ''}>{e(heading) if heading else m.group(2)}</h1>", body, count=1)
+        page(f"{folder}/{slug}", f"{title} | {SITE}", desc, body, craft, sec, tabs_for(craft, slug), (label, sub))
+    page(folder, f"{label}: free calculators and charts | {SITE}",
+         f"Free {name.lower()} calculators: " + ", ".join(t[2].lower() for t in tools) + ".",
+         f'  <section class="hub"><h1 class="sub-h" style="font-size:clamp(28px,4vw,40px)">{label}</h1>\n{cards(craft, "")}\n  </section>',
+         craft, None, "", (label, sub))
+
+page("", f"{SITE}: free tools for knitters and crocheters",
+     "Free calculators for UK knitters and crocheters: enough yarn, yarn swaps, cast-on tails, tension, increasing evenly, stripes, needle and hook sizes, UK and US terms and name charts.",
+     "\n".join(f'  <section class="hub"><h2><a href="{CRAFT[c][0]}/" style="color:inherit;text-decoration:none">{CRAFT[c][2]}</a></h2>\n{cards(c, CRAFT[c][0] + "/")}\n  </section>' for c in TOOLS))
+
+# 404 page: GitHub Pages serves it at any missing address, so links must be absolute from the site root.
+page("404-tmp", f"Page not found | {SITE}", "That page isn't here.",
+     '  <section class="hub"><h1 class="sub-h" style="font-size:clamp(28px,4vw,40px)">Dropped a stitch</h1><p>That page isn\'t here. <a href="/">Back to all the tools</a>.</p></section>')
+t = (OUT / "404-tmp/index.html").read_text().replace('="../', '="/')
+(OUT / "404.html").write_text(t)
+(OUT / "404-tmp/index.html").unlink(); (OUT / "404-tmp").rmdir()
+print("built", sum(1 for _ in OUT.rglob("index.html")), "pages")

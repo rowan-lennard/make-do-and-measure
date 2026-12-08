@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stripe generator for crochet, with a preview | Make Do &amp; Measure</title>
+<meta name="description" content="Pick colours and a style (even, Fibonacci or random) and get a stripe sequence with a preview and how much of each colour you need.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body data-craft="crochet" data-tool="stripes">
+<header>
+  <div class="wrap top">
+    <a class="logo" href="../../">Make Do &amp; Measure</a>
+    <nav class="crafts" aria-label="Crafts">
+      <a href="../../knitting/">Knitting</a>
+      <a href="../../crochet/" aria-current="page">Crochet</a>
+      <a href="../../#soon">Cross-stitch <small>soon</small></a>
+      <a href="../../#soon">Sewing <small>soon</small></a>
+      <a href="../../#soon">Paper <small>soon</small></a>
+    </nav>
+  </div>
+  <svg class="tape" id="tape" aria-hidden="true"></svg>
+  <div class="wrap intro">
+    <p class="pill">Crochet tools</p>
+    <p>Stitch names, hooks and sums for crocheters, with UK and US side by side.</p>
+  </div>
+  <nav class="wrap tabs" aria-label="Crochet tools">
+    <a href="../uk-us-converter/">UK ⇄ US converter</a>
+    <a href="../hook-sizes/">Hook sizes</a>
+    <a href="../yarn-swap/">Yarn swap</a>
+    <a href="../stripes/" aria-current="page">Stripes</a>
+    <a href="../name-chart/">Name chart</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <p class="sample">Example numbers are filled in so you can see each tool working. Change them to yours.</p>
+
+  <section class="tool chart-tool" id="stripes">
+    <div class="panel">
+      <h1>Stripe generator</h1>
+      <p>Pick your colours and a style, and get a stripe sequence with a preview of how it'll look.</p>
+      <div class="field"><label>Colours <span class="hint">(2 to 6, tap one to change it)</span></label><div class="s-cols" id="s-cols"></div></div>
+      <div class="s-acts"><button class="copy ghost" type="button" id="s-add">Add a colour</button><button class="copy ghost" type="button" id="s-del">Take one away</button></div>
+      <div class="field"><label>Stripes</label><div class="seg" id="s-mode"><button type="button" data-v="even" aria-pressed="true">even</button><button type="button" data-v="fib" aria-pressed="false">Fibonacci</button><button type="button" data-v="random" aria-pressed="false">random</button></div></div>
+      <div class="field" id="s-w-f"><label for="s-w" id="s-w-l">Rows per stripe</label><input id="s-w" type="number" inputmode="numeric" min="1" value="6"></div>
+      <div id="s-rand" hidden>
+        <div class="row2">
+          <div class="field"><label for="s-min">Narrowest <span class="hint">rows</span></label><input id="s-min" type="number" inputmode="numeric" min="1" value="2"></div>
+          <div class="field"><label for="s-max">Widest <span class="hint">rows</span></label><input id="s-max" type="number" inputmode="numeric" min="1" value="10"></div>
+        </div>
+        <div class="field"><label>Stripe widths</label><div class="seg" id="s-even"><button type="button" data-v="yes" aria-pressed="true">even numbers only</button><button type="button" data-v="no" aria-pressed="false">any number</button></div></div>
+        <button class="copy ghost" type="button" id="s-shuffle">Shuffle again</button>
+      </div>
+      <div class="field" style="margin-top:14px"><label>Size of the striped part</label><div class="seg" id="s-by"><button type="button" data-v="cm" aria-pressed="true">I know the length</button><button type="button" data-v="rows" aria-pressed="false">I know the rows</button></div></div>
+      <div class="field" id="s-byrows" hidden><label for="s-nrows">Rows to stripe <span class="hint">from your pattern</span></label><input id="s-nrows" type="number" inputmode="numeric" min="1" value="120"></div>
+      <div id="s-bycm">
+      <div class="row2">
+        <div class="field"><label for="s-len">How long is the striped part? <span class="hint">cm</span></label><input id="s-len" type="number" inputmode="decimal" min="1" value="40"></div>
+        <div class="field"><label for="s-rt">Your rows <span class="hint">per 10 cm</span></label><input id="s-rt" type="number" inputmode="decimal" min="1" value="30"></div>
+      </div>
+      <p class="hint" style="margin:0">Measure from where the stripes start to where they stop, e.g. a scarf's full length, or a jumper body from above the rib to the armholes. Your rows per 10 cm turn that into rows to knit.</p>
+      </div>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="big" id="s-big"></div>
+      <p class="sub" id="s-sub"></p>
+      <div class="s-fig" id="s-fig"><svg id="s-svg" role="img" aria-label="Preview of the stripes, first row at the bottom"></svg></div>
+      <h3 class="sub-h" style="margin-top:20px">How much of each colour</h3>
+      <div class="bars" id="s-share"></div>
+      <p class="note" id="s-note"></p>
+      <details class="ref"><summary>Written out stripe by stripe</summary><ol class="m-rows s-rows" id="s-rows"></ol><button class="copy" type="button" id="s-copy" style="margin-top:12px">Copy the sequence</button></details>
+    </div>
+  </section>
+</main>
+
+<section class="soon" id="soon">
+  <div class="wrap">
+    <div>
+      <span class="pill">Coming soon</span>
+      <h2>Charts made just for you</h2>
+      <p>Custom patterns to download, drawn from the things you love. Cross-stitch, sewing and paper tools are on their way too.</p>
+    </div>
+    <ul>
+      <li><span>Your village sign as a cross-stitch chart</span><b>PDF</b></li>
+      <li><span>Your street map as a colourwork chart</span><b>PDF</b></li>
+      <li><span>A name in fair isle letters</span><b>PDF</b></li>
+    </ul>
+  </div>
+</section>
+
+<section class="ideas" id="ideas">
+  <div class="wrap">
+    <div>
+      <span class="pill">Your ideas</span>
+      <h2>What should we make next?</h2>
+      <p>Missing a tool you'd reach for? Spotted a sum that looks off, or something that's just confusing? Tell us. Every message gets read.</p>
+    </div>
+    <button class="btn" type="button" data-fb="idea">Suggest a tool or send feedback</button>
+  </div>
+</section>
+
+<dialog class="fb" id="fb" aria-labelledby="fb-h">
+  <div class="fb-in">
+    <button class="fb-x" type="button" id="fb-x" aria-label="Close">×</button>
+    <form id="fb-form" novalidate>
+      <h2 id="fb-h">Tell us what you think</h2>
+      <p>Ideas for new tools, feedback on the ones here, or anything that went wrong.</p>
+      <div class="field"><label>This is</label><div class="seg" id="fb-type"><button type="button" data-v="idea" aria-pressed="true">a tool idea</button><button type="button" data-v="feedback" aria-pressed="false">feedback</button><button type="button" data-v="bug" aria-pressed="false">a problem</button></div></div>
+      <div class="field"><label for="fb-craft">For which craft?</label><select id="fb-craft"><option>Knitting</option><option>Crochet</option><option>Cross-stitch</option><option>Sewing</option><option>Paper</option><option>Something else</option></select></div>
+      <div class="field"><label for="fb-msg" id="fb-msg-l">What would the tool do?</label><textarea id="fb-msg" rows="5" maxlength="2000" required></textarea></div>
+      <p class="fb-err" id="fb-err" role="alert" hidden>Write a few words first, then send.</p>
+      <div class="field"><label for="fb-email">Your email <span class="hint">optional, only if you'd like a reply</span></label><input id="fb-email" type="email" autocomplete="email" inputmode="email"></div>
+      <input type="checkbox" id="fb-bot" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      <div class="fb-acts"><button class="btn" type="submit" id="fb-send">Send</button><button class="btn ghost" type="button" id="fb-cancel">Cancel</button></div>
+      <p class="fb-small">We only use your email to reply to this message.</p>
+    </form>
+    <div class="fb-done" id="fb-done" tabindex="-1" hidden>
+      <span class="pill">Thank you</span>
+      <div class="big">Got it, thanks!</div>
+      <p class="sub" id="fb-done-s">Your idea is on the list. The most asked-for tools get made first.</p>
+      <button class="btn" type="button" id="fb-close">Back to the tools</button>
+    </div>
+  </div>
+</dialog>
+
+<footer>
+  <div class="wrap"><b>Make Do &amp; Measure</b><span>Little tools for knitters and makers. <button class="linkbtn" type="button" data-fb="feedback">Send feedback</button></span></div>
+</footer>
+<script src="../../assets/tools.js"></script>
+</body>
+</html>

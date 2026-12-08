@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crochet hook size chart: metric, US and old UK | Make Do &amp; Measure</title>
+<meta name="description" content="Convert crochet hook sizes between metric, US letters and old UK numbers, for vintage patterns and unlabelled hooks.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body data-craft="crochet" data-tool="hooks">
+<header>
+  <div class="wrap top">
+    <a class="logo" href="../../">Make Do &amp; Measure</a>
+    <nav class="crafts" aria-label="Crafts">
+      <a href="../../knitting/">Knitting</a>
+      <a href="../../crochet/" aria-current="page">Crochet</a>
+      <a href="../../#soon">Cross-stitch <small>soon</small></a>
+      <a href="../../#soon">Sewing <small>soon</small></a>
+      <a href="../../#soon">Paper <small>soon</small></a>
+    </nav>
+  </div>
+  <svg class="tape" id="tape" aria-hidden="true"></svg>
+  <div class="wrap intro">
+    <p class="pill">Crochet tools</p>
+    <p>Stitch names, hooks and sums for crocheters, with UK and US side by side.</p>
+  </div>
+  <nav class="wrap tabs" aria-label="Crochet tools">
+    <a href="../uk-us-converter/">UK ⇄ US converter</a>
+    <a href="../hook-sizes/" aria-current="page">Hook sizes</a>
+    <a href="../yarn-swap/">Yarn swap</a>
+    <a href="../stripes/">Stripes</a>
+    <a href="../name-chart/">Name chart</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <p class="sample">Example numbers are filled in so you can see each tool working. Change them to yours.</p>
+
+  <section class="tool" id="hooks">
+    <div class="panel">
+      <h1>Hook sizes</h1>
+      <p>Metric, US letters and old UK numbers, for vintage patterns and hooks without labels.</p>
+      <div class="field"><label for="h-pick">Hook size</label><select id="h-pick"></select></div>
+      <div class="scroll"><table id="h-table"></table></div>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="big" id="h-big"></div>
+      <p class="sub" id="h-sub"></p>
+      <svg id="h-gauge" width="100%" height="220" aria-hidden="true"></svg>
+      <p class="note">Drawn to scale against a 25 mm circle. US letters vary a little between brands, so the millimetre size is the one to trust.</p>
+    </div>
+  </section>
+</main>
+
+<section class="soon" id="soon">
+  <div class="wrap">
+    <div>
+      <span class="pill">Coming soon</span>
+      <h2>Charts made just for you</h2>
+      <p>Custom patterns to download, drawn from the things you love. Cross-stitch, sewing and paper tools are on their way too.</p>
+    </div>
+    <ul>
+      <li><span>Your village sign as a cross-stitch chart</span><b>PDF</b></li>
+      <li><span>Your street map as a colourwork chart</span><b>PDF</b></li>
+      <li><span>A name in fair isle letters</span><b>PDF</b></li>
+    </ul>
+  </div>
+</section>
+
+<section class="ideas" id="ideas">
+  <div class="wrap">
+    <div>
+      <span class="pill">Your ideas</span>
+      <h2>What should we make next?</h2>
+      <p>Missing a tool you'd reach for? Spotted a sum that looks off, or something that's just confusing? Tell us. Every message gets read.</p>
+    </div>
+    <button class="btn" type="button" data-fb="idea">Suggest a tool or send feedback</button>
+  </div>
+</section>
+
+<dialog class="fb" id="fb" aria-labelledby="fb-h">
+  <div class="fb-in">
+    <button class="fb-x" type="button" id="fb-x" aria-label="Close">×</button>
+    <form id="fb-form" novalidate>
+      <h2 id="fb-h">Tell us what you think</h2>
+      <p>Ideas for new tools, feedback on the ones here, or anything that went wrong.</p>
+      <div class="field"><label>This is</label><div class="seg" id="fb-type"><button type="button" data-v="idea" aria-pressed="true">a tool idea</button><button type="button" data-v="feedback" aria-pressed="false">feedback</button><button type="button" data-v="bug" aria-pressed="false">a problem</button></div></div>
+      <div class="field"><label for="fb-craft">For which craft?</label><select id="fb-craft"><option>Knitting</option><option>Crochet</option><option>Cross-stitch</option><option>Sewing</option><option>Paper</option><option>Something else</option></select></div>
+      <div class="field"><label for="fb-msg" id="fb-msg-l">What would the tool do?</label><textarea id="fb-msg" rows="5" maxlength="2000" required></textarea></div>
+      <p class="fb-err" id="fb-err" role="alert" hidden>Write a few words first, then send.</p>
+      <div class="field"><label for="fb-email">Your email <span class="hint">optional, only if you'd like a reply</span></label><input id="fb-email" type="email" autocomplete="email" inputmode="email"></div>
+      <input type="checkbox" id="fb-bot" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      <div class="fb-acts"><button class="btn" type="submit" id="fb-send">Send</button><button class="btn ghost" type="button" id="fb-cancel">Cancel</button></div>
+      <p class="fb-small">We only use your email to reply to this message.</p>
+    </form>
+    <div class="fb-done" id="fb-done" tabindex="-1" hidden>
+      <span class="pill">Thank you</span>
+      <div class="big">Got it, thanks!</div>
+      <p class="sub" id="fb-done-s">Your idea is on the list. The most asked-for tools get made first.</p>
+      <button class="btn" type="button" id="fb-close">Back to the tools</button>
+    </div>
+  </div>
+</dialog>
+
+<footer>
+  <div class="wrap"><b>Make Do &amp; Measure</b><span>Little tools for knitters and makers. <button class="linkbtn" type="button" data-fb="feedback">Send feedback</button></span></div>
+</footer>
+<script src="../../assets/tools.js"></script>
+</body>
+</html>

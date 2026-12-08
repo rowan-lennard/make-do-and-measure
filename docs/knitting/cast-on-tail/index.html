@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long-tail cast-on calculator: how long a tail to leave | Make Do &amp; Measure</title>
+<meta name="description" content="Work out how long a tail to leave for a long-tail cast-on, from your stitch count and yarn weight, so you never run short.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body data-craft="knit" data-tool="cast-on">
+<header>
+  <div class="wrap top">
+    <a class="logo" href="../../">Make Do &amp; Measure</a>
+    <nav class="crafts" aria-label="Crafts">
+      <a href="../../knitting/" aria-current="page">Knitting</a>
+      <a href="../../crochet/">Crochet</a>
+      <a href="../../#soon">Cross-stitch <small>soon</small></a>
+      <a href="../../#soon">Sewing <small>soon</small></a>
+      <a href="../../#soon">Paper <small>soon</small></a>
+    </nav>
+  </div>
+  <svg class="tape" id="tape" aria-hidden="true"></svg>
+  <div class="wrap intro">
+    <p class="pill">Knitting tools</p>
+    <p>Quick sums for knitters, in metric first with US sizes alongside.</p>
+  </div>
+  <nav class="wrap tabs" aria-label="Knitting tools">
+    <a href="../enough-yarn/">Enough yarn?</a>
+    <a href="../yarn-swap/">Yarn swap</a>
+    <a href="../cast-on-tail/" aria-current="page">Cast-on tail</a>
+    <a href="../tension-converter/">Tension converter</a>
+    <a href="../increase-decrease-evenly/">Increase or decrease evenly</a>
+    <a href="../stripes/">Stripes</a>
+    <a href="../needle-sizes/">Needle sizes</a>
+    <a href="../uk-us-terms/">UK ⇄ US terms</a>
+    <a href="../name-chart/">Name chart</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <p class="sample">Example numbers are filled in so you can see each tool working. Change them to yours.</p>
+
+  <section class="tool" id="cast-on">
+    <div class="panel">
+      <h1>How long a tail?</h1>
+      <p>For a long-tail cast-on, so you don't run out three stitches from the end.</p>
+      <div class="row2">
+        <div class="field"><label for="k-n">Stitches to cast on</label><input id="k-n" type="number" inputmode="numeric" min="1" value="110"></div>
+        <div class="field"><label for="k-w">Yarn weight</label><select id="k-w"></select></div>
+      </div>
+      <div class="field"><label>Leave some spare</label><div class="seg" id="k-spare"><button type="button" data-v="5" aria-pressed="false">a little</button><button type="button" data-v="15" aria-pressed="true">some</button><button type="button" data-v="30" aria-pressed="false">lots</button></div></div>
+      <div class="row2">
+        <div class="field"><label for="k-end">End to weave in <span class="hint">cm</span></label><input id="k-end" type="number" inputmode="decimal" min="0" value="15"></div>
+        <div class="field"><label for="k-wrap">Your 10 wraps <span class="hint">cm, optional</span></label><input id="k-wrap" type="number" inputmode="decimal" min="0" placeholder="e.g. 19"></div>
+      </div>
+      <p class="hint" style="margin:0">For the 10 wraps, wind your yarn loosely round the needle 10 times, unwind it and measure. It makes the answer fit your own yarn and needles.</p>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="big" id="k-big"></div>
+      <p class="sub" id="k-sub"></p>
+      <div class="bars">
+        <div class="bar"><span>For the stitches</span><div class="track"><div class="fill" id="k-st-b"></div></div><span class="num" id="k-st"></span></div>
+        <div class="bar"><span>Spare</span><div class="track"><div class="fill" id="k-sp-b" style="background:var(--pink)"></div></div><span class="num" id="k-sp"></span></div>
+        <div class="bar"><span>To weave in</span><div class="track"><div class="fill w" id="k-end-b"></div></div><span class="num" id="k-endn"></span></div>
+      </div>
+      <p class="note" id="k-note"></p>
+      <p class="note">Casting on lots of stitches? Skip the guessing: use both ends of the ball (or two balls) instead of a tail, then cut one after the first row.</p>
+    </div>
+  </section>
+</main>
+
+<section class="soon" id="soon">
+  <div class="wrap">
+    <div>
+      <span class="pill">Coming soon</span>
+      <h2>Charts made just for you</h2>
+      <p>Custom patterns to download, drawn from the things you love. Cross-stitch, sewing and paper tools are on their way too.</p>
+    </div>
+    <ul>
+      <li><span>Your village sign as a cross-stitch chart</span><b>PDF</b></li>
+      <li><span>Your street map as a colourwork chart</span><b>PDF</b></li>
+      <li><span>A name in fair isle letters</span><b>PDF</b></li>
+    </ul>
+  </div>
+</section>
+
+<section class="ideas" id="ideas">
+  <div class="wrap">
+    <div>
+      <span class="pill">Your ideas</span>
+      <h2>What should we make next?</h2>
+      <p>Missing a tool you'd reach for? Spotted a sum that looks off, or something that's just confusing? Tell us. Every message gets read.</p>
+    </div>
+    <button class="btn" type="button" data-fb="idea">Suggest a tool or send feedback</button>
+  </div>
+</section>
+
+<dialog class="fb" id="fb" aria-labelledby="fb-h">
+  <div class="fb-in">
+    <button class="fb-x" type="button" id="fb-x" aria-label="Close">×</button>
+    <form id="fb-form" novalidate>
+      <h2 id="fb-h">Tell us what you think</h2>
+      <p>Ideas for new tools, feedback on the ones here, or anything that went wrong.</p>
+      <div class="field"><label>This is</label><div class="seg" id="fb-type"><button type="button" data-v="idea" aria-pressed="true">a tool idea</button><button type="button" data-v="feedback" aria-pressed="false">feedback</button><button type="button" data-v="bug" aria-pressed="false">a problem</button></div></div>
+      <div class="field"><label for="fb-craft">For which craft?</label><select id="fb-craft"><option>Knitting</option><option>Crochet</option><option>Cross-stitch</option><option>Sewing</option><option>Paper</option><option>Something else</option></select></div>
+      <div class="field"><label for="fb-msg" id="fb-msg-l">What would the tool do?</label><textarea id="fb-msg" rows="5" maxlength="2000" required></textarea></div>
+      <p class="fb-err" id="fb-err" role="alert" hidden>Write a few words first, then send.</p>
+      <div class="field"><label for="fb-email">Your email <span class="hint">optional, only if you'd like a reply</span></label><input id="fb-email" type="email" autocomplete="email" inputmode="email"></div>
+      <input type="checkbox" id="fb-bot" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      <div class="fb-acts"><button class="btn" type="submit" id="fb-send">Send</button><button class="btn ghost" type="button" id="fb-cancel">Cancel</button></div>
+      <p class="fb-small">We only use your email to reply to this message.</p>
+    </form>
+    <div class="fb-done" id="fb-done" tabindex="-1" hidden>
+      <span class="pill">Thank you</span>
+      <div class="big">Got it, thanks!</div>
+      <p class="sub" id="fb-done-s">Your idea is on the list. The most asked-for tools get made first.</p>
+      <button class="btn" type="button" id="fb-close">Back to the tools</button>
+    </div>
+  </div>
+</dialog>
+
+<footer>
+  <div class="wrap"><b>Make Do &amp; Measure</b><span>Little tools for knitters and makers. <button class="linkbtn" type="button" data-fb="feedback">Send feedback</button></span></div>
+</footer>
+<script src="../../assets/tools.js"></script>
+</body>
+</html>

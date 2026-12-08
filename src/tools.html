@@ -1,0 +1,239 @@
+<!-- Each tool's markup. build.py cuts this file at the <section> tags and puts one tool on each page. -->
+
+  <section class="tool" id="enough-yarn">
+    <div class="panel">
+      <h2>Have I got enough yarn?</h2>
+      <p>Pick a project, then tell it what's in your stash.</p>
+      <div class="field"><label for="y-project">Project</label><select id="y-project"></select></div>
+      <div class="field" id="y-size-f"><label for="y-size">Size <span class="hint">(chest)</span></label><select id="y-size"></select></div>
+      <div class="field"><label for="y-weight">Yarn weight</label><select id="y-weight"></select></div>
+      <div class="row2">
+        <div class="field"><label for="y-balls">Balls you have</label><input id="y-balls" type="number" inputmode="decimal" min="0" step="0.5" value="12"></div>
+        <div class="field"><label for="y-per">Length per ball</label><input id="y-per" type="number" inputmode="decimal" min="1" value="100"></div>
+      </div>
+      <div class="field"><label>Ball band says</label><div class="seg" id="y-unit"><button type="button" data-v="m" aria-pressed="true">metres</button><button type="button" data-v="yd" aria-pressed="false">yards</button></div></div>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="big" id="y-big"></div>
+      <p class="sub" id="y-sub"></p>
+      <div class="bars">
+        <div class="bar"><span>You'll need</span><div class="track"><div class="fill w" id="y-need-b"></div></div><span class="num" id="y-need"></span></div>
+        <div class="bar"><span>You have</span><div class="track"><div class="fill" id="y-have-b"></div></div><span class="num" id="y-have"></span></div>
+      </div>
+      <p class="note" id="y-note"></p>
+    </div>
+  </section>
+
+  <section class="tool" id="yarn-swap">
+    <div class="panel">
+      <h2>Swap the yarn</h2>
+      <p>Using a different yarn from the one in the pattern? Find out how many balls to buy, and whether it's the same thickness.</p>
+      <h3 class="sub-h">The pattern's yarn</h3>
+      <div class="row2">
+        <div class="field"><label for="sw-pm">Length per ball</label><input id="sw-pm" type="number" inputmode="decimal" min="1" value="112"></div>
+        <div class="field"><label for="sw-pg">Ball weight <span class="hint">g</span></label><input id="sw-pg" type="number" inputmode="decimal" min="1" value="50"></div>
+      </div>
+      <div class="field"><label for="sw-pb">Balls the pattern asks for <span class="hint">(in your size)</span></label><input id="sw-pb" type="number" inputmode="decimal" min="0" step="0.5" value="10"></div>
+      <h3 class="sub-h">Your yarn</h3>
+      <div class="row2">
+        <div class="field"><label for="sw-ym">Length per ball</label><input id="sw-ym" type="number" inputmode="decimal" min="1" value="230"></div>
+        <div class="field"><label for="sw-yg">Ball weight <span class="hint">g</span></label><input id="sw-yg" type="number" inputmode="decimal" min="1" value="100"></div>
+      </div>
+      <div class="field"><label>Ball bands say</label><div class="seg" id="sw-unit"><button type="button" data-v="m" aria-pressed="true">metres</button><button type="button" data-v="yd" aria-pressed="false">yards</button></div></div>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="big" id="sw-big"></div>
+      <p class="sub" id="sw-sub"></p>
+      <p class="sw-verdict"><span class="pill" id="sw-pill"></span></p>
+      <div class="bars" id="sw-bars">
+        <div class="bar"><span>Pattern's yarn</span><div class="track"><div class="fill w" id="sw-p-b"></div></div><span class="num" id="sw-p"></span></div>
+        <div class="bar"><span>Your yarn</span><div class="track"><div class="fill" id="sw-y-b"></div></div><span class="num" id="sw-y"></span></div>
+      </div>
+      <p class="note" id="sw-note"></p>
+      <p class="note">Thickness is only half the story. Cotton, linen and silk are heavier and less stretchy than wool, so the same pattern can drape and grow differently. Knit a swatch, and if your tension doesn't match, the <a href="{{root}}knitting/tension-converter/">tension converter</a> will sort out the numbers.</p>
+    </div>
+  </section>
+
+  <section class="tool" id="cast-on">
+    <div class="panel">
+      <h2>How long a tail?</h2>
+      <p>For a long-tail cast-on, so you don't run out three stitches from the end.</p>
+      <div class="row2">
+        <div class="field"><label for="k-n">Stitches to cast on</label><input id="k-n" type="number" inputmode="numeric" min="1" value="110"></div>
+        <div class="field"><label for="k-w">Yarn weight</label><select id="k-w"></select></div>
+      </div>
+      <div class="field"><label>Leave some spare</label><div class="seg" id="k-spare"><button type="button" data-v="5" aria-pressed="false">a little</button><button type="button" data-v="15" aria-pressed="true">some</button><button type="button" data-v="30" aria-pressed="false">lots</button></div></div>
+      <div class="row2">
+        <div class="field"><label for="k-end">End to weave in <span class="hint">cm</span></label><input id="k-end" type="number" inputmode="decimal" min="0" value="15"></div>
+        <div class="field"><label for="k-wrap">Your 10 wraps <span class="hint">cm, optional</span></label><input id="k-wrap" type="number" inputmode="decimal" min="0" placeholder="e.g. 19"></div>
+      </div>
+      <p class="hint" style="margin:0">For the 10 wraps, wind your yarn loosely round the needle 10 times, unwind it and measure. It makes the answer fit your own yarn and needles.</p>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="big" id="k-big"></div>
+      <p class="sub" id="k-sub"></p>
+      <div class="bars">
+        <div class="bar"><span>For the stitches</span><div class="track"><div class="fill" id="k-st-b"></div></div><span class="num" id="k-st"></span></div>
+        <div class="bar"><span>Spare</span><div class="track"><div class="fill" id="k-sp-b" style="background:var(--pink)"></div></div><span class="num" id="k-sp"></span></div>
+        <div class="bar"><span>To weave in</span><div class="track"><div class="fill w" id="k-end-b"></div></div><span class="num" id="k-endn"></span></div>
+      </div>
+      <p class="note" id="k-note"></p>
+      <p class="note">Casting on lots of stitches? Skip the guessing: use both ends of the ball (or two balls) instead of a tail, then cut one after the first row.</p>
+    </div>
+  </section>
+
+  <section class="tool" id="tension">
+    <div class="panel">
+      <h2>Tension converter</h2>
+      <p>Knit to a different tension from the pattern and still get the right size.</p>
+      <div class="row2">
+        <div class="field"><label for="g-ps">Pattern stitches <span class="hint">per 10 cm</span></label><input id="g-ps" type="number" inputmode="decimal" min="1" step="0.5" value="22"></div>
+        <div class="field"><label for="g-pr">Pattern rows <span class="hint">per 10 cm</span></label><input id="g-pr" type="number" inputmode="decimal" min="1" step="0.5" value="30"></div>
+        <div class="field"><label for="g-ys">Your stitches <span class="hint">per 10 cm</span></label><input id="g-ys" type="number" inputmode="decimal" min="1" step="0.5" value="20"></div>
+        <div class="field"><label for="g-yr">Your rows <span class="hint">per 10 cm</span></label><input id="g-yr" type="number" inputmode="decimal" min="1" step="0.5" value="28"></div>
+        <div class="field"><label for="g-cast">Pattern says cast on</label><input id="g-cast" type="number" inputmode="numeric" min="1" value="110"></div>
+        <div class="field"><label for="g-rows">Pattern says work <span class="hint">rows</span></label><input id="g-rows" type="number" inputmode="numeric" min="0" value="120"></div>
+      </div>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="big" id="g-big"></div>
+      <p class="sub" id="g-sub"></p>
+      <div class="bars">
+        <div class="bar"><span>Pattern width</span><div class="track"><div class="fill w" id="g-pw-b"></div></div><span class="num" id="g-pw"></span></div>
+        <div class="bar"><span>As written, yours</span><div class="track"><div class="fill" id="g-yw-b"></div></div><span class="num" id="g-yw"></span></div>
+      </div>
+      <p class="note" id="g-note"></p>
+    </div>
+  </section>
+
+  <section class="tool" id="evenly">
+    <div class="panel">
+      <h2>Increase or decrease evenly</h2>
+      <p>For "increase 8 sts evenly across the row" and its friends.</p>
+      <div class="field"><label>I want to</label><div class="seg" id="e-mode"><button type="button" data-v="inc" aria-pressed="true">increase</button><button type="button" data-v="dec" aria-pressed="false">decrease</button></div></div>
+      <div class="row2">
+        <div class="field"><label for="e-n">Stitches now</label><input id="e-n" type="number" inputmode="numeric" min="2" value="88"></div>
+        <div class="field"><label for="e-k">By how many</label><input id="e-k" type="number" inputmode="numeric" min="1" value="8"></div>
+      </div>
+      <div class="field"><label>Knitting</label><div class="seg" id="e-way"><button type="button" data-v="flat" aria-pressed="true">flat</button><button type="button" data-v="round" aria-pressed="false">in the round</button></div></div>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="big" id="e-big"></div>
+      <p class="sub" id="e-sub"></p>
+      <p class="code" id="e-code"></p>
+      <button class="copy" type="button" id="e-copy">Copy instructions</button>
+      <div class="sts" id="e-sts" aria-hidden="true"></div>
+      <div class="key"><span><b></b>stitch</span><span><b class="n"></b><span id="e-keyl">increase</span></span></div>
+      <p class="note">M1 = make one, K2tog = knit two together. On a purl row, read P for K.</p>
+    </div>
+  </section>
+
+  <section class="tool chart-tool" id="stripes">
+    <div class="panel">
+      <h2>Stripe generator</h2>
+      <p>Pick your colours and a style, and get a stripe sequence with a preview of how it'll look.</p>
+      <div class="field"><label>Colours <span class="hint">(2 to 6, tap one to change it)</span></label><div class="s-cols" id="s-cols"></div></div>
+      <div class="s-acts"><button class="copy ghost" type="button" id="s-add">Add a colour</button><button class="copy ghost" type="button" id="s-del">Take one away</button></div>
+      <div class="field"><label>Stripes</label><div class="seg" id="s-mode"><button type="button" data-v="even" aria-pressed="true">even</button><button type="button" data-v="fib" aria-pressed="false">Fibonacci</button><button type="button" data-v="random" aria-pressed="false">random</button></div></div>
+      <div class="field" id="s-w-f"><label for="s-w" id="s-w-l">Rows per stripe</label><input id="s-w" type="number" inputmode="numeric" min="1" value="6"></div>
+      <div id="s-rand" hidden>
+        <div class="row2">
+          <div class="field"><label for="s-min">Narrowest <span class="hint">rows</span></label><input id="s-min" type="number" inputmode="numeric" min="1" value="2"></div>
+          <div class="field"><label for="s-max">Widest <span class="hint">rows</span></label><input id="s-max" type="number" inputmode="numeric" min="1" value="10"></div>
+        </div>
+        <div class="field"><label>Stripe widths</label><div class="seg" id="s-even"><button type="button" data-v="yes" aria-pressed="true">even numbers only</button><button type="button" data-v="no" aria-pressed="false">any number</button></div></div>
+        <button class="copy ghost" type="button" id="s-shuffle">Shuffle again</button>
+      </div>
+      <div class="field" style="margin-top:14px"><label>Size of the striped part</label><div class="seg" id="s-by"><button type="button" data-v="cm" aria-pressed="true">I know the length</button><button type="button" data-v="rows" aria-pressed="false">I know the rows</button></div></div>
+      <div class="field" id="s-byrows" hidden><label for="s-nrows">Rows to stripe <span class="hint">from your pattern</span></label><input id="s-nrows" type="number" inputmode="numeric" min="1" value="120"></div>
+      <div id="s-bycm">
+      <div class="row2">
+        <div class="field"><label for="s-len">How long is the striped part? <span class="hint">cm</span></label><input id="s-len" type="number" inputmode="decimal" min="1" value="40"></div>
+        <div class="field"><label for="s-rt">Your rows <span class="hint">per 10 cm</span></label><input id="s-rt" type="number" inputmode="decimal" min="1" value="30"></div>
+      </div>
+      <p class="hint" style="margin:0">Measure from where the stripes start to where they stop, e.g. a scarf's full length, or a jumper body from above the rib to the armholes. Your rows per 10 cm turn that into rows to knit.</p>
+      </div>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="big" id="s-big"></div>
+      <p class="sub" id="s-sub"></p>
+      <div class="s-fig" id="s-fig"><svg id="s-svg" role="img" aria-label="Preview of the stripes, first row at the bottom"></svg></div>
+      <h3 class="sub-h" style="margin-top:20px">How much of each colour</h3>
+      <div class="bars" id="s-share"></div>
+      <p class="note" id="s-note"></p>
+      <details class="ref"><summary>Written out stripe by stripe</summary><ol class="m-rows s-rows" id="s-rows"></ol><button class="copy" type="button" id="s-copy" style="margin-top:12px">Copy the sequence</button></details>
+    </div>
+  </section>
+
+  <section class="tool" id="needles">
+    <div class="panel">
+      <h2>Needle sizes</h2>
+      <p>Metric, US and old UK sizes, for vintage patterns and needles found in a drawer.</p>
+      <div class="field"><label for="n-pick">Needle size</label><select id="n-pick"></select></div>
+      <div class="scroll"><table id="n-table"></table></div>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="big" id="n-big"></div>
+      <p class="sub" id="n-sub"></p>
+      <svg id="n-gauge" width="100%" height="220" aria-hidden="true"></svg>
+      <p class="note">Drawn to scale against a 25 mm circle, like the holes in a needle gauge.</p>
+    </div>
+  </section>
+
+  <section class="tool" id="terms">
+    <div class="panel">
+      <h2 id="c-title">UK ⇄ US pattern converter</h2>
+      <p>Paste a bit of pattern and every stitch name is swapped in one go, so nothing gets converted twice.</p>
+      <div class="field"><label>Convert</label><div class="seg" id="c-dir"><button type="button" data-v="uk" aria-pressed="true">UK to US</button><button type="button" data-v="us" aria-pressed="false">US to UK</button></div></div>
+      <div class="field"><label for="c-in">Your pattern</label><textarea id="c-in" rows="9" spellcheck="false"></textarea></div>
+      <p class="hint" id="c-hint" aria-live="polite"></p>
+      <button class="copy ghost" type="button" id="c-switch" hidden>Switch direction</button>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="big" id="c-big"></div>
+      <p class="sub" id="c-sub"></p>
+      <div class="out" id="c-out"></div>
+      <button class="copy" type="button" id="c-copy">Copy converted pattern</button>
+      <p class="note">Only the terms change. Stitch counts, hook and needle sizes stay as written, so check those with the size charts.</p>
+      <details class="ref"><summary>All the swaps it makes</summary><div class="scroll"><table id="c-ref"></table></div></details>
+    </div>
+  </section>
+
+  <section class="tool chart-tool" id="name-chart">
+    <div class="panel">
+      <h2>Name chart</h2>
+      <p>Type a name and get a two-colour chart for fair isle, intarsia, tapestry crochet or cross-stitch.</p>
+      <div class="field"><label for="m-name">Name or word <span class="hint">(up to 12 letters)</span></label><input id="m-name" maxlength="12" value="HELLO" autocomplete="off"></div>
+      <button class="copy ghost" type="button" id="m-heart">Add a heart</button>
+      <div class="field" style="margin-top:14px"><label>Border</label><div class="seg" id="m-border"><button type="button" data-v="none" aria-pressed="false">none</button><button type="button" data-v="dots" aria-pressed="true">dots</button><button type="button" data-v="checks" aria-pressed="false">checks</button><button type="button" data-v="zig" aria-pressed="false">zigzag</button></div></div>
+      <div class="field"><label>Colours</label><div class="pal" id="m-pal"></div></div>
+      <div class="row2">
+        <div class="field"><label for="m-bg">Background</label><input id="m-bg" type="color" value="#0E6E73"></div>
+        <div class="field"><label for="m-fg">Letters</label><input id="m-fg" type="color" value="#F2C230"></div>
+        <div class="field"><label for="m-ts">Your stitches <span class="hint">per 10 cm</span></label><input id="m-ts" type="number" inputmode="decimal" min="1" value="22"></div>
+        <div class="field"><label for="m-tr">Your rows <span class="hint">per 10 cm</span></label><input id="m-tr" type="number" inputmode="decimal" min="1" value="30"></div>
+      </div>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="m-head"><div class="big" id="m-big"></div><div class="seg m-view" id="m-view"><button type="button" data-v="chart" aria-pressed="true">chart</button><button type="button" data-v="knit" aria-pressed="false">knitted</button></div></div>
+      <p class="sub" id="m-sub"></p>
+      <div class="m-fig" id="m-fig"><svg id="m-svg" role="img" aria-label="Colourwork chart of the name"></svg></div>
+      <p class="note" id="m-float"></p>
+      <details class="ref"><summary>Written out row by row</summary><ol class="m-rows" id="m-rows"></ol></details>
+    </div>
+  </section>
+
+  <section class="tool" id="hooks">
+    <div class="panel">
+      <h2>Hook sizes</h2>
+      <p>Metric, US letters and old UK numbers, for vintage patterns and hooks without labels.</p>
+      <div class="field"><label for="h-pick">Hook size</label><select id="h-pick"></select></div>
+      <div class="scroll"><table id="h-table"></table></div>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="big" id="h-big"></div>
+      <p class="sub" id="h-sub"></p>
+      <svg id="h-gauge" width="100%" height="220" aria-hidden="true"></svg>
+      <p class="note">Drawn to scale against a 25 mm circle. US letters vary a little between brands, so the millimetre size is the one to trust.</p>
+    </div>
+  </section>
