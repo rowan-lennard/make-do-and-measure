@@ -1,11 +1,16 @@
 """Builds the static site into ../docs from tools.html and the lists below.
 Run:  python3 src/build.py
 Every page shares the same header, footer and feedback form; each tool gets its own page."""
-import html, pathlib, re
+import html, json, pathlib, re
+from urllib.parse import quote
+from guides import GUIDES
 
 HERE = pathlib.Path(__file__).parent
 OUT = HERE.parent / "docs"
 SITE = "Make Do & Measure"
+BASE = "https://makedoandmeasure.co.uk/"   # the live address, for the links Google and Pinterest read
+# Pinterest "claim your website" code: paste the content="..." value Pinterest gives you here, then rebuild.
+PINTEREST_VERIFY = ""
 
 # (craft, url slug, section id in tools.html, tab label, page heading, <title>, meta description, card blurb)
 TOOLS = {
@@ -82,8 +87,25 @@ SECTIONS = {m.group(1): m.group(0) for m in re.finditer(r'  <section class="tool
 
 e = lambda s: html.escape(s, quote=True)
 
-def page(path, title, desc, body, craft=None, tool=None, tabs="", intro=("Free little tools", "Quick sums for knitters and crocheters, metric first, with UK and US side by side.")):
+PAGES = []   # every page's address, for sitemap.xml
+
+def page(path, title, desc, body, craft=None, tool=None, tabs="", intro=("Free little tools", "Quick sums for knitters and crocheters, metric first, with UK and US side by side."), share="home", schema=None, index=True):
     depth = path.count("/") + 1 if path else 0
+    url = BASE + (path + "/" if path else "")
+    if index:
+        PAGES.append(url)
+        head = (f'<link rel="canonical" href="{url}">\n'
+                f'<meta property="og:type" content="website">\n<meta property="og:site_name" content="{e(SITE)}">\n'
+                f'<meta property="og:title" content="{e(title.split(" | ")[0])}">\n<meta property="og:description" content="{e(desc)}">\n'
+                f'<meta property="og:url" content="{url}">\n<meta property="og:image" content="{BASE}assets/share/{share}.png">\n'
+                f'<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+                f'<meta name="twitter:card" content="summary_large_image">\n')
+    else:
+        head = '<meta name="robots" content="noindex">\n'
+    if PINTEREST_VERIFY:
+        head += f'<meta name="p:domain_verify" content="{e(PINTEREST_VERIFY)}">\n'
+    if schema:
+        head += '<script type="application/ld+json">' + json.dumps(schema, ensure_ascii=False).replace("</", "<\\/") + '</script>\n'
     root = "../" * depth
     cur = lambda c: ' aria-current="page"' if c == craft else ""
     tag = "h1" if path == "" else "p"
@@ -95,7 +117,7 @@ def page(path, title, desc, body, craft=None, tool=None, tabs="", intro=("Free l
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
+{head}<link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -221,26 +243,57 @@ def contents(craft):
     return (f'  <section class="craftbox">\n    <div class="craftbox-head"><h2><a href="{folder}/">{label}</a></h2><a class="all" href="{folder}/">See all</a></div>\n'
             f'    <div class="craftbox-groups">\n' + "\n".join(out) + "\n    </div>\n  </section>")
 
+PIN_W, PIN_H = 1000, 1500
+
+def guide(path, g, name):
+    """The helpful guide under a tool, with its Pinterest pin beside it and a Save button."""
+    url = BASE + path + "/"
+    img = BASE + "pins/" + path.replace("/", "-") + ".png"
+    save = ("https://www.pinterest.com/pin/create/button/?url=" + html.escape(quote(url, safe=""))
+            + "&amp;media=" + quote(img, safe="") + "&amp;description=" + quote(g["save"], safe=""))
+    return (f'  <article class="guide">\n    <div class="guide-text">{g["body"].strip()}\n    </div>\n'
+            f'    <aside class="pin"><img src="../../pins/{path.replace("/", "-")}.png" width="{PIN_W}" height="{PIN_H}" loading="lazy" decoding="async"'
+            f' alt="{e(g["pin"][0])}: {e(g["pin"][1])}. {e(name)}, a free tool from {e(SITE)}." data-pin-description="{e(g["save"])}">\n'
+            f'      <a class="btn" href="{save}" target="_blank" rel="noopener">Save to Pinterest</a></aside>\n  </article>')
+
 for craft, tools in TOOLS.items():
     folder, name, label, sub = CRAFT[craft]
     for slug, sec, tab, heading, title, desc, blurb in tools:
         body = '  <p class="sample">Example numbers are filled in so you can see each tool working. Change them to yours.</p>\n\n' + SECTIONS[sec]
         # the tool's own heading becomes the page's main heading
         body = re.sub(r"<h2( id=\"c-title\")?>(.*?)</h2>", lambda m: f"<h1{m.group(1) or ''}>{e(heading) if heading else m.group(2)}</h1>", body, count=1)
-        page(f"{folder}/{slug}", f"{title} | {SITE}", desc, body, craft, sec, tabs_for(craft, slug), (label, sub))
+        path = f"{folder}/{slug}"
+        g = GUIDES.get(path)
+        if g:
+            body += "\n" + guide(path, g, heading or tab)
+        schema = [{"@context": "https://schema.org", "@type": "WebApplication", "name": heading or tab,
+                   "description": desc, "url": BASE + path + "/", "applicationCategory": "UtilitiesApplication",
+                   "operatingSystem": "Any", "inLanguage": "en-GB", "isAccessibleForFree": True,
+                   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}},
+                  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                   {"@type": "ListItem", "position": 1, "name": SITE, "item": BASE},
+                   {"@type": "ListItem", "position": 2, "name": name, "item": BASE + folder + "/"},
+                   {"@type": "ListItem", "position": 3, "name": heading or tab, "item": BASE + path + "/"}]}]
+        page(path, f"{title} | {SITE}", desc, body, craft, sec, tabs_for(craft, slug), (label, sub),
+             share=f"{folder}-{slug}" if g else "home", schema=schema)
     page(folder, f"{label}: free calculators and charts | {SITE}",
          f"Free {name.lower()} calculators: " + ", ".join(t[2].lower() for t in tools) + ".",
          f'  <section class="hub"><h1>{label}</h1>\n{grouped_list(craft)}\n  </section>',
-         craft, None, "", (label, sub))
+         craft, None, "", (label, sub), share=folder)
 
 page("", f"{SITE}: free tools for knitters and crocheters",
      "Free calculators for UK knitters and crocheters: enough yarn, yarn swaps, cast-on tails, tension, increasing evenly, stripes, needle and hook sizes, UK and US terms and name charts.",
-     '<div class="contents">\n' + "\n".join(contents(c) for c in TOOLS) + "\n</div>")
+     '<div class="contents">\n' + "\n".join(contents(c) for c in TOOLS) + "\n</div>",
+     schema={"@context": "https://schema.org", "@type": "WebSite", "name": SITE, "url": BASE, "inLanguage": "en-GB"})
 
 # 404 page: GitHub Pages serves it at any missing address, so links must be absolute from the site root.
 page("404-tmp", f"Page not found | {SITE}", "That page isn't here.",
-     '  <section class="hub"><h1>Dropped a stitch</h1><p>That page isn\'t here. <a href="/">Back to all the tools</a>.</p></section>')
+     '  <section class="hub"><h1>Dropped a stitch</h1><p>That page isn\'t here. <a href="/">Back to all the tools</a>.</p></section>', index=False)
 t = (OUT / "404-tmp/index.html").read_text().replace('="../', '="/')
 (OUT / "404.html").write_text(t)
 (OUT / "404-tmp/index.html").unlink(); (OUT / "404-tmp").rmdir()
+# sitemap.xml and robots.txt tell Google which pages exist
+(OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "".join(f"  <url><loc>{u}</loc></url>\n" for u in PAGES) + "</urlset>\n")
+(OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n")
 print("built", sum(1 for _ in OUT.rglob("index.html")), "pages")
