@@ -15,10 +15,12 @@ const tape=(W,H=56)=>{const cm=W/22;let t='';for(let i=0;i*cm/10<=W;i++){const x
 const bars=(rows)=>`<div class="bars">${rows.map(([l,w,cls,n])=>`<div class="bar"><span>${l}</span><div class="track"><div class="fill ${cls||''}" style="width:${w}%"></div></div><b>${n}</b></div>`).join('')}</div>`;
 const stitches=()=>{let h='';for(let s=0;s<9;s++){h+='<i></i>'.repeat(s<8?9:8);if(s<8)h+='<i class="n"></i>'}return `<div class="sts">${h}</div>`};
 const STRIPE_SETS={sherbet:['#0E6E73','#F2C230','#FF8FA8','#F1E8D6'],sea:['#1F3B5A','#F1E8D6','#5FA8B8','#E8B04A'],berry:['#7A2348','#FF8FA8','#F7F5F0','#22202A']};
-const stripeSVG=(W,H,cols,widths,knit=true)=>{let y=0,o='',k=0;const rh=H/widths.reduce((a,b)=>a+b,0);
-  while(y<H){for(let i=0;i<widths.length&&y<H;i++){o+=`<rect x="0" y="${y}" width="${W}" height="${widths[i]*rh+.5}" fill="${cols[i%cols.length]}"/>`;y+=widths[i]*rh}}
-  const pw=rh*1.25*1.4,ph=rh*1.4;
-  return `<svg width="${W}" height="${H}" style="display:block;border-radius:14px"><defs><pattern id="k" width="${pw}" height="${ph}" patternUnits="userSpaceOnUse"><g fill="rgba(255,255,255,.1)" stroke="rgba(0,0,0,.18)" stroke-width="1.2"><ellipse cx="${pw*.3}" cy="${ph*.5}" rx="${pw*.24}" ry="${ph*.62}" transform="rotate(-30 ${pw*.3} ${ph*.5})"/><ellipse cx="${pw*.7}" cy="${ph*.5}" rx="${pw*.24}" ry="${ph*.62}" transform="rotate(30 ${pw*.7} ${ph*.5})"/></g></pattern></defs>${o}${knit?`<rect width="${W}" height="${H}" fill="url(#k)"/>`:''}</svg>`};
+// Stripes as the generator draws them: whole rows of solid Vs on a slightly darker gap, lined up with every colour change.
+const stripeSVG=(W,H,cols,widths)=>{const sum=widths.reduce((a,b)=>a+b,0),k=Math.max(1,Math.round(H/(sum*24))),rh=H/(sum*k),pw=rh*1.25;let y=0,o='';
+  widths.forEach((w,i)=>{o+=`<rect x="0" y="${y}" width="${W}" height="${w*k*rh+.5}" fill="${cols[i%cols.length]}"/>`;y+=w*k*rh});
+  const leg=f=>{const X=v=>f?pw-v*pw:v*pw,Y=v=>v*rh;return `M${X(.5)},${Y(.97)} C${X(.16)},${Y(.82)} ${X(.02)},${Y(.36)} ${X(.1)},${Y(.04)} C${X(.34)},${Y(.1)} ${X(.5)},${Y(.48)} ${X(.5)},${Y(.97)}Z`};
+  const id='k'+Math.round(rh*100);
+  return `<svg width="${W}" height="${H}" style="display:block;border-radius:14px"><defs><pattern id="${id}" width="${pw}" height="${rh}" patternUnits="userSpaceOnUse"><path d="M0,0H${pw}V${rh}H0Z${leg(0)}${leg(1)}" fill="rgba(0,0,0,.13)" fill-rule="evenodd"/><path d="${leg(0)}${leg(1)}" fill="rgba(255,255,255,.07)"/></pattern></defs>${o}<rect width="${W}" height="${H}" fill="url(#${id})"/></svg>`};
 const nameChart=(word,cell)=>{const L=[...word].map(c=>F[c].split(' '));const cols=L.length*6+1,rows=9;let o='';
   for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const li=Math.floor((c-1)/6),lc=(c-1)%6,lr=r-1;const on=c>0&&lc<5&&lr>=0&&lr<7&&L[li]&&L[li][lr][lc]=='#';
     o+=`<rect x="${c*cell}" y="${r*cell}" width="${cell}" height="${cell}" fill="${on?INK:PINK}" stroke="rgba(34,32,42,.25)" stroke-width="1"/>`}
@@ -102,5 +104,5 @@ const stripePin=(name,cols,widths,title,sub)=>`${CSS}<div class="pg" style="widt
  await shot(hubHTML('Crochet tools','UK and US terms, hook sizes, stripes, name charts and more.'),1200,630,`${OUT}/assets/share/crochet.png`);
  await shot(stripePin('Fibonacci stripes',STRIPE_SETS.sherbet,[1,1,2,3,5,8],'Fibonacci stripes','Stripes that grow 1, 1, 2, 3, 5, 8. Planned, never boring.'),1000,1500,`${OUT}/pins/extra-fibonacci-stripes.png`);
  await shot(stripePin('Stripe idea',STRIPE_SETS.sea,[6,2,6,2,3,8,2,4],'Seaside stripes','Navy, cream, sea blue and sand, for a blanket or a Breton jumper.'),1000,1500,`${OUT}/pins/extra-seaside-stripes.png`);
- await shot(stripePin('Stripe idea',STRIPE_SETS.berry,[4,4,4,4],'Even stripes in berry and pink','Four colours, four rows each. Classic and calm.'),1000,1500,`${OUT}/pins/extra-berry-stripes.png`);
+ await shot(stripePin('Stripe idea',STRIPE_SETS.berry,[4,4,4,4,4,4,4,4],'Even stripes in berry and pink','Four colours, four rows each. Classic and calm.'),1000,1500,`${OUT}/pins/extra-berry-stripes.png`);
  await b.close()})();
