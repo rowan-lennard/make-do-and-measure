@@ -10,7 +10,7 @@ OUT = HERE.parent / "docs"
 SITE = "Make Do & Measure"
 BASE = "https://makedoandmeasure.co.uk/"   # the live address, for the links Google and Pinterest read
 # Pinterest "claim your website" code: paste the content="..." value Pinterest gives you here, then rebuild.
-PINTEREST_VERIFY = ""
+PINTEREST_VERIFY = "a1ca922e815964bb3248039beacd6de8"
 # Cloudflare Web Analytics (cookieless visitor counts): paste the token from the snippet Cloudflare gives you, then rebuild.
 CF_ANALYTICS_TOKEN = "6ba941dad64244bcb9a4bd2995ecaea8"
 
