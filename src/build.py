@@ -11,6 +11,8 @@ SITE = "Make Do & Measure"
 BASE = "https://makedoandmeasure.co.uk/"   # the live address, for the links Google and Pinterest read
 # Pinterest "claim your website" code: paste the content="..." value Pinterest gives you here, then rebuild.
 PINTEREST_VERIFY = ""
+# Cloudflare Web Analytics (cookieless visitor counts): paste the token from the snippet Cloudflare gives you, then rebuild.
+CF_ANALYTICS_TOKEN = "6ba941dad64244bcb9a4bd2995ecaea8"
 
 # (craft, url slug, section id in tools.html, tab label, page heading, <title>, meta description, card blurb)
 TOOLS = {
@@ -110,6 +112,8 @@ def page(path, title, desc, body, craft=None, tool=None, tabs="", intro=("Free l
     cur = lambda c: ' aria-current="page"' if c == craft else ""
     tag = "h1" if path == "" else "p"
     data = (f' data-craft="{craft}"' if craft else "") + (f' data-tool="{tool}"' if tool else "")
+    beacon = (f"<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{\"token\": \"{e(CF_ANALYTICS_TOKEN)}\"}}'></script>\n"
+              if CF_ANALYTICS_TOKEN and index else "")
     doc = f"""<!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -200,7 +204,7 @@ def page(path, title, desc, body, craft=None, tool=None, tabs="", intro=("Free l
   <div class="wrap"><b>Make Do &amp; Measure</b><span>Little tools for knitters and makers. <button class="linkbtn" type="button" data-fb="feedback">Send feedback</button></span></div>
 </footer>
 <script src="{root}assets/tools.js"></script>
-</body>
+{beacon}</body>
 </html>
 """
     doc = doc.replace("{{root}}", root)
