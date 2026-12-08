@@ -13,63 +13,68 @@ TOOLS = {
   ("enough-yarn", "enough-yarn", "Enough yarn?", None,
    "Have I got enough yarn? Yarn calculator for knitters",
    "Check whether the yarn in your stash is enough for a hat, socks, jumper or blanket, and how many more balls to buy. Free, metric first.",
-   "Check your stash against a hat, socks, jumper or blanket."),
+   "Check your stash against a project."),
   ("yarn-swap", "yarn-swap", "Yarn swap", None,
    "Yarn substitution calculator: how many balls to buy",
    "Using a different yarn from the pattern? Work out how many balls to buy and whether it's the same thickness.",
-   "How many balls of a different yarn, and whether it's the same thickness."),
+   "Swapping yarn? How many balls to buy."),
   ("cast-on-tail", "cast-on", "Cast-on tail", None,
    "Long-tail cast-on calculator: how long a tail to leave",
    "Work out how long a tail to leave for a long-tail cast-on, from your stitch count and yarn weight, so you never run short.",
-   "How long a tail to leave for a long-tail cast-on."),
+   "How long a tail to leave."),
   ("tension-converter", "tension", "Tension converter", None,
    "Knitting tension (gauge) converter",
    "Knit to a different tension from the pattern and still get the right size. New cast-on and row counts in seconds.",
-   "New stitch and row counts when your tension doesn't match."),
+   "New counts when your tension doesn't match."),
   ("increase-decrease-evenly", "evenly", "Increase or decrease evenly", None,
    "Increase or decrease evenly across a row calculator",
    "Written instructions for 'increase 8 sts evenly across the row' and similar, for flat or in-the-round knitting.",
-   "Clear instructions for spacing increases or decreases."),
+   "Space shaping evenly across a row."),
   ("stripes", "stripes", "Stripes", None,
    "Stripe generator for knitting, with a preview",
    "Pick colours and a style (even, Fibonacci or random) and get a stripe sequence with a preview and how much of each colour you need.",
-   "Even, Fibonacci or random stripes, with a preview."),
-  ("needle-sizes", "needles", "Needle sizes", None,
-   "Knitting needle size chart: metric, US and old UK",
-   "Convert knitting needle sizes between metric, US and old UK numbers, for vintage patterns and unlabelled needles.",
-   "Metric, US and old UK sizes side by side."),
-  ("uk-us-terms", "terms", "UK ⇄ US terms", "UK ⇄ US knitting terms",
-   "UK to US knitting terms converter",
-   "Paste a knitting pattern and swap UK and US terms in one go: stocking stitch, cast off, moss stitch, tension and more.",
-   "Swap UK and US knitting terms in a whole pattern at once."),
+   "Plan stripes, with a preview."),
   ("name-chart", "name-chart", "Name chart", None,
    "Name chart maker for colourwork knitting",
    "Type a name and get a two-colour chart for fair isle or intarsia, with the size at your tension and row-by-row instructions.",
-   "Turn a name into a two-colour colourwork chart."),
+   "A name as a colourwork chart."),
+  ("needle-sizes", "needles", "Needle sizes", None,
+   "Knitting needle size chart: metric, US and old UK",
+   "Convert knitting needle sizes between metric, US and old UK numbers, for vintage patterns and unlabelled needles.",
+   "Metric, US and old UK sizes."),
+  ("uk-us-terms", "terms", "UK ⇄ US terms", "UK ⇄ US knitting terms",
+   "UK to US knitting terms converter",
+   "Paste a knitting pattern and swap UK and US terms in one go: stocking stitch, cast off, moss stitch, tension and more.",
+   "Swap terms in a whole pattern."),
  ],
  "crochet": [
-  ("uk-us-converter", "terms", "UK ⇄ US converter", None,
-   "UK to US crochet terms converter",
-   "Paste a crochet pattern and swap UK and US stitch names in one go, so double crochet never gets converted twice.",
-   "Swap UK and US stitch names in a whole pattern at once."),
-  ("hook-sizes", "hooks", "Hook sizes", None,
-   "Crochet hook size chart: metric, US and old UK",
-   "Convert crochet hook sizes between metric, US letters and old UK numbers, for vintage patterns and unlabelled hooks.",
-   "Metric, US letters and old UK numbers side by side."),
   ("yarn-swap", "yarn-swap", "Yarn swap", None,
    "Yarn substitution calculator for crochet",
    "Using a different yarn from the crochet pattern? Work out how many balls to buy and whether it's the same thickness.",
-   "How many balls of a different yarn, and whether it's the same thickness."),
+   "Swapping yarn? How many balls to buy."),
   ("stripes", "stripes", "Stripes", None,
    "Stripe generator for crochet, with a preview",
    "Pick colours and a style (even, Fibonacci or random) and get a stripe sequence with a preview and how much of each colour you need.",
-   "Even, Fibonacci or random stripes, with a preview."),
+   "Plan stripes, with a preview."),
   ("name-chart", "name-chart", "Name chart", None,
    "Name chart maker for tapestry crochet",
    "Type a name and get a two-colour chart for tapestry crochet or cross-stitch, with row-by-row instructions.",
-   "Turn a name into a two-colour chart."),
+   "A name as a two-colour chart."),
+  ("uk-us-converter", "terms", "UK ⇄ US converter", None,
+   "UK to US crochet terms converter",
+   "Paste a crochet pattern and swap UK and US stitch names in one go, so double crochet never gets converted twice.",
+   "Swap stitch names in a whole pattern."),
+  ("hook-sizes", "hooks", "Hook sizes", None,
+   "Crochet hook size chart: metric, US and old UK",
+   "Convert crochet hook sizes between metric, US letters and old UK numbers, for vintage patterns and unlabelled hooks.",
+   "Metric, US letters and old UK sizes."),
  ],
 }
+# Tools are grouped on the home and craft pages, in this order. A group shows only if the craft has tools in it.
+GROUPS = [("Yarn", {"enough-yarn", "yarn-swap", "cast-on-tail"}),
+          ("Pattern maths", {"tension-converter", "increase-decrease-evenly"}),
+          ("Colour & charts", {"stripes", "name-chart"}),
+          ("Sizes & terms", {"needle-sizes", "uk-us-terms", "hook-sizes", "uk-us-converter"})]
 CRAFT = {"knit": ("knitting", "Knitting", "Knitting tools", "Quick sums for knitters, in metric first with US sizes alongside."),
          "crochet": ("crochet", "Crochet", "Crochet tools", "Stitch names, hooks and sums for crocheters, with UK and US side by side.")}
 
@@ -188,10 +193,33 @@ def tabs_for(craft, here):
         for slug, _, tab, *_ in TOOLS[craft])
     return f'  <nav class="wrap tabs" aria-label="{label}">\n{links}\n  </nav>\n'
 
-def cards(craft, prefix):
-    return "<ul class=\"cards\">\n" + "\n".join(
-        f'  <li><a href="{prefix}{slug}/"><b>{e(heading or tab)}</b><span>{e(blurb)}</span></a></li>'
-        for slug, _, tab, heading, _, _, blurb in TOOLS[craft]) + "\n</ul>"
+def groups(craft):
+    for name, slugs in GROUPS:
+        tools = [t for t in TOOLS[craft] if t[0] in slugs]
+        if tools:
+            yield name, tools
+
+CHEVRON = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg>'
+
+def grouped_list(craft):
+    """Craft page: each group is a pink label over slim rows with a one-line description."""
+    out = []
+    for name, tools in groups(craft):
+        rows = "\n".join(
+            f'    <li><a href="{slug}/"><span><b>{e(heading or tab)}</b><small>{e(blurb)}</small></span>{CHEVRON}</a></li>'
+            for slug, _, tab, heading, _, _, blurb in tools)
+        out.append(f'  <div class="group"><h2 class="pill">{e(name)}</h2>\n  <ul class="rows">\n{rows}\n  </ul></div>')
+    return '<div class="groups">\n' + "\n".join(out) + "\n</div>"
+
+def contents(craft):
+    """Home page: one box per craft, its groups side by side, tool names only."""
+    folder, _, label, _ = CRAFT[craft]
+    out = []
+    for name, tools in groups(craft):
+        links = "".join(f'<li><a href="{folder}/{slug}/">{e(heading or tab)}</a></li>' for slug, _, tab, heading, *_ in tools)
+        out.append(f'    <div><h3 class="pill">{e(name)}</h3><ul>{links}</ul></div>')
+    return (f'  <section class="craftbox">\n    <div class="craftbox-head"><h2><a href="{folder}/">{label}</a></h2><a class="all" href="{folder}/">See all</a></div>\n'
+            f'    <div class="craftbox-groups">\n' + "\n".join(out) + "\n    </div>\n  </section>")
 
 for craft, tools in TOOLS.items():
     folder, name, label, sub = CRAFT[craft]
@@ -202,12 +230,12 @@ for craft, tools in TOOLS.items():
         page(f"{folder}/{slug}", f"{title} | {SITE}", desc, body, craft, sec, tabs_for(craft, slug), (label, sub))
     page(folder, f"{label}: free calculators and charts | {SITE}",
          f"Free {name.lower()} calculators: " + ", ".join(t[2].lower() for t in tools) + ".",
-         f'  <section class="hub"><h1>{label}</h1>\n{cards(craft, "")}\n  </section>',
+         f'  <section class="hub"><h1>{label}</h1>\n{grouped_list(craft)}\n  </section>',
          craft, None, "", (label, sub))
 
 page("", f"{SITE}: free tools for knitters and crocheters",
      "Free calculators for UK knitters and crocheters: enough yarn, yarn swaps, cast-on tails, tension, increasing evenly, stripes, needle and hook sizes, UK and US terms and name charts.",
-     "\n".join(f'  <section class="hub"><h2><a href="{CRAFT[c][0]}/" style="color:inherit;text-decoration:none">{CRAFT[c][2]}</a></h2>\n{cards(c, CRAFT[c][0] + "/")}\n  </section>' for c in TOOLS))
+     '<div class="contents">\n' + "\n".join(contents(c) for c in TOOLS) + "\n</div>")
 
 # 404 page: GitHub Pages serves it at any missing address, so links must be absolute from the site root.
 page("404-tmp", f"Page not found | {SITE}", "That page isn't here.",
