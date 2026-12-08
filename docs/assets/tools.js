@@ -244,7 +244,9 @@ const stripes=()=>{const mode=S.smode||'even',n=SC.length,w=Math.max(1,Math.floo
   const fig=$('s-fig'),W=fig.clientWidth||320,rh=Math.min(12,420/R),H=R*rh,pw=rh*1.25,svg=$('s-svg');
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);
   let o='';full.forEach(([c,t,r0])=>{o+=`<rect x="0" y="${H-(r0-1+t)*rh}" width="${W}" height="${t*rh+.4}" fill="${SC[c]}"/>`});
-  if(rh>=4)o=`<defs><pattern id="s-knit" width="${pw}" height="${rh}" patternUnits="userSpaceOnUse"><g fill="rgba(255,255,255,.1)" stroke="rgba(0,0,0,.2)" stroke-width="1"><ellipse cx="${pw*.3}" cy="${rh*.5}" rx="${pw*.24}" ry="${rh*.62}" transform="rotate(-30 ${pw*.3} ${rh*.5})"/><ellipse cx="${pw*.7}" cy="${rh*.5}" rx="${pw*.24}" ry="${rh*.62}" transform="rotate(30 ${pw*.7} ${rh*.5})"/></g></pattern></defs>`+o+`<rect width="${W}" height="${H}" fill="url(#s-knit)"/>`;
+  // knitted look: each row is a line of solid Vs on a slightly darker gap, so stitches line up with the stripes
+  const leg=f=>{const X=v=>f?pw-v*pw:v*pw,Y=v=>v*rh;return `M${X(.5)},${Y(.97)} C${X(.16)},${Y(.82)} ${X(.02)},${Y(.36)} ${X(.1)},${Y(.04)} C${X(.34)},${Y(.1)} ${X(.5)},${Y(.48)} ${X(.5)},${Y(.97)}Z`};
+  if(rh>=3)o+=`<defs><pattern id="s-knit" width="${pw}" height="${rh}" patternUnits="userSpaceOnUse"><path d="M0,0H${pw}V${rh}H0Z${leg(0)}${leg(1)}" fill="rgba(0,0,0,.13)" fill-rule="evenodd"/><path d="${leg(0)}${leg(1)}" fill="rgba(255,255,255,.07)"/></pattern></defs><rect width="${W}" height="${H}" fill="url(#s-knit)"/>`;
   svg.innerHTML=o;
   const cnt=SC.map(()=>0);full.forEach(([c,t])=>cnt[c]+=t);const mx=Math.max(...cnt,1);
   $('s-share').innerHTML=SC.map((c,i)=>`<div class="bar"><span><i class="chip" style="background:${c}"></i>Colour ${LET[i]}</span><div class="track"><div class="fill" style="width:${cnt[i]/mx*100}%;background:${c};box-shadow:inset 0 0 0 1.5px rgba(34,32,42,.35)"></div></div><span class="num">${Math.round(cnt[i]/R*100)}%</span></div>`).join('');

@@ -178,3 +178,22 @@ dialog.fb::backdrop{background:rgba(34,32,42,.55)}
 .fb-done{text-align:left}
 .fb-done .big{font-size:clamp(30px,5vw,40px);margin:6px 0 10px}
 .fb-done:focus{outline:none}
+
+/* helpful guide under each tool, with its Pinterest pin */
+.guide{display:grid;gap:28px;margin-top:clamp(36px,5vw,64px);padding-top:clamp(28px,4vw,44px);border-top:1px solid var(--line)}
+@media(min-width:900px){.guide{grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:start}}
+.guide-text{max-width:68ch;font-size:17px}
+.guide h2{font-size:clamp(28px,3.6vw,38px);margin:0 0 14px}
+.guide h3{font-size:22px;margin:28px 0 8px}
+.guide p,.guide ul,.guide ol{margin:0 0 12px}
+.guide li{margin-bottom:6px}
+.guide li a,.guide p a{color:inherit;font-weight:700;text-decoration:underline;text-decoration-color:var(--teal);text-decoration-thickness:2px;text-underline-offset:3px}
+.guide .scroll{margin:6px 0 16px}
+.guide table{font-size:15px}
+.guide td:first-child,.guide th:first-child{text-align:left}
+.guide .code{font-size:17px}
+.pin{display:grid;gap:12px;justify-items:start;max-width:300px}
+@media(min-width:900px){.pin{position:sticky;top:16px}}
+.pin img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 0 0 1px var(--line)}
+.pin .btn{text-decoration:none;display:inline-flex;align-items:center}
+.guide th,.guide td{text-align:left}
