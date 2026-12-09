@@ -210,6 +210,11 @@ main{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;jus
 .quilt i{aspect-ratio:1;border-radius:4px;background-color:var(--q);display:grid;place-items:center;font:400 18px/1 'Young Serif',Georgia,serif;font-style:normal;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35);position:relative}
 .quilt i::after{content:"";position:absolute;inset:4px;border:1.5px dashed rgba(255,255,255,.55);border-radius:2px}
 .quilt i.dk{color:#2d2a30;text-shadow:none}.quilt i.dk::after{border-color:rgba(0,0,0,.28)}
+.k0{background-image:repeating-linear-gradient(-45deg,rgba(0,0,0,.1) 0 2px,transparent 2px 7px)}
+/* A fabric patch: printed cotton with a running stitch sewn round the edge */
+.pt{position:relative;box-shadow:0 1px 2px rgba(0,0,0,.22)}
+.pt::after{content:"";position:absolute;inset:3px;border:1.5px dashed rgba(255,255,255,.75);border-radius:3px;pointer-events:none}
+.lgd i.pt::after{inset:2px;border-width:1px;border-radius:1px}
 .k1{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.2) 0 4px,transparent 4px 9px)}
 .k2{background-image:radial-gradient(rgba(255,255,255,.34) 1.5px,transparent 2px);background-size:8px 8px}
 .k3{background-image:linear-gradient(90deg,rgba(255,255,255,.2) 50%,transparent 50%),linear-gradient(rgba(255,255,255,.2) 50%,transparent 50%);background-size:10px 10px}
@@ -217,7 +222,7 @@ main{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;jus
 .qn,.next,.sm{font-size:13px;color:var(--soft);text-align:center}
 .next{font-size:14px;margin:14px 0 0}.next b{color:var(--ink);font-variant-numeric:tabular-nums}
 .sm{text-align:left;margin-top:14px}
-.pb{text-align:center;font-weight:800}.pb span{background:var(--pink);color:var(--dark);border-radius:99px;padding:3px 12px}
+.pb{text-align:center;font-weight:800}.pb span{display:inline-block;background:var(--pink);color:var(--dark);border-radius:99px;padding:3px 12px}
 .shx{width:100%;height:112px;font:15px/1.4 ui-monospace,Menlo,monospace;margin-top:12px;border-radius:10px;padding:10px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink)}
 .set{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
 .set b{display:block}.set span{display:block;font-size:14px;color:var(--soft);line-height:1.35}
@@ -229,7 +234,7 @@ main{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;jus
 .dq i.y{border:0;background-color:var(--q)}
 .dq i.t{outline:2px solid var(--ink);outline-offset:1px}
 .lgd{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--soft);margin-top:10px;font-weight:600}
-.lgd span{display:flex;align-items:center;gap:5px}.lgd i{width:12px;height:12px;border-radius:3px;background:var(--q)}
+.lgd span{display:flex;align-items:center;gap:5px}.lgd i{width:14px;height:14px;flex:none;border-radius:3px;background:var(--q)}
 .bt{width:100%;border-collapse:collapse;font-size:15px}
 .bt td{padding:8px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
 .bt td:nth-child(2){color:var(--soft);font-size:14px}
@@ -241,6 +246,29 @@ main{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;jus
 .nex .nd{fill:color-mix(in srgb,var(--ink) 58%,var(--cloth))}
 .nex .nl text{font:600 13px 'Nunito Sans',sans-serif;fill:var(--soft);text-anchor:middle}
 .lg figure{margin:0;text-align:center;font-size:13px;color:var(--soft);font-weight:600;line-height:1.25}
+.mh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 8px}
+.mh b{font:400 20px/1.1 'Young Serif',Georgia,serif}
+.mh .ib:disabled{opacity:.25;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal>span{font-size:12px;font-weight:800;color:var(--soft);text-align:center}
+.cal button,.cal i{aspect-ratio:1;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:15px;font-style:normal;font-variant-numeric:tabular-nums;position:relative}
+.cal button{border:1.5px dashed color-mix(in srgb,var(--ink) 30%,transparent)}
+.cal button:hover{border-color:var(--teal)}
+.cal button.y{border:0;background-color:var(--q);color:#22202A}
+.cal button.ip{border:2.5px solid var(--q);background:color-mix(in srgb,var(--q) 18%,transparent)}
+.cal button.t{outline:2px solid var(--ink);outline-offset:2px}
+.cal button.dn{border:0;background:none;border-radius:0}
+.dn svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cal b{position:relative;z-index:1;background:var(--bg);color:var(--ink);border-radius:6px;padding:0 4px;line-height:1.3}
+.dq i.dn{position:relative;border:0;border-radius:0}
+.lgd i.dn{position:relative;border-radius:3px;overflow:hidden;background:color-mix(in srgb,var(--soft) 30%,transparent)}
+.lgd i.dn svg{overflow:hidden}
+
+.cal i{color:color-mix(in srgb,var(--ink) 25%,transparent);font-weight:600}
+.lgd i.ip{background:color-mix(in srgb,var(--ink) 10%,transparent);box-shadow:inset 0 0 0 2px var(--ink)}
+.lgd i.no{background:none;border:1.5px dashed color-mix(in srgb,var(--ink) 35%,transparent)}
+.cnt{margin:4px 0 0;color:var(--soft);font-weight:600}.cnt b{color:var(--ink)}
+.bt td:first-child b{font-weight:800}
 .lg .c{--cs:52px;width:52px;height:52px;margin:0 auto 6px;border:1px solid var(--line);border-radius:5px;cursor:default;overflow:hidden}
 </style>
 <div class="ov" id="ov" hidden><div class="pn" id="pn" role="dialog" aria-modal="true" aria-label="SewDoku"></div></div>
@@ -390,6 +418,14 @@ function inner(i,v,given,hint,nm){
   if(nm){let s='<div class="nt">';for(let d=1;d<10;d++)s+=`<span style="color:var(--d${d})">${nm>>d&1?d:''}</span>`;return s+'</div>'}
   return'';
 }
+// A darned patch: threads woven over and under, the way you mend a hole in a sock
+function darn(q,n){
+  // warp threads run down; weft threads go over every other one, so the patch reads as woven. Fills the square edge to edge.
+  let w='',f='';n=n||7;const a=n<6?1.7:.8,gap=(10-2*a)/(n-1),P=[...Array(n)].map((_,k)=>+(a+k*gap).toFixed(2)),sw=n<6?gap*.62:.88;
+  P.forEach((x,k)=>{w+=`M${x} .3V9.7`;P.forEach((y,r)=>{if((k+r)%2)f+=`M${x-gap/2} ${y}H${x+gap/2}`})});
+  P.forEach(y=>{f+=`M.3 ${y}H.1M9.7 ${y}H9.9`});
+  return`<svg viewBox="0 0 10 10" aria-hidden="true"><path d="${w}" stroke="${q}" stroke-width="${sw}" stroke-linecap="round"/><path d="${f}" stroke="color-mix(in srgb,${q} 62%,#fff)" stroke-width="${sw}" stroke-linecap="round"/></svg>`;
+}
 const LIGHT=new Set([2,3,4,5,6]);
 const spool=d=>`<svg viewBox="0 0 36 46" aria-hidden="true"><rect x="7" y="7" width="22" height="32" rx="2" fill="var(--d${d})"/><path d="M28 34c4 1 5.5 4.5 4 9" fill="none" stroke="var(--d${d})" stroke-width="2" stroke-linecap="round"/><rect x="3" y="2" width="30" height="6" rx="3" fill="var(--birch2)"/><rect x="3" y="38" width="30" height="6" rx="3" fill="var(--birch2)"/><text x="18" y="28" class="sn${LIGHT.has(d)?' sk':''}">${d}</text></svg>`;
 
@@ -431,17 +467,30 @@ function render(){
 }
 
 function firstEmpty(){let best=-1,bd=99;for(let i=0;i<81;i++)if(!G.v[i]){const d=Math.abs(RI[i]-4)+Math.abs(CI[i]-4);if(d<bd){bd=d;best=i}}return best}
-function build(kind,diff,seed){
-  const {p,s}=make(diff,rng32(hash(seed))),k=keyOf(new Date());
+function build(kind,diff,seed,k){
+  const {p,s}=make(diff,rng32(hash(seed)));k=k||keyOf(new Date());
   return{ver:2,k:kind,date:k,no:dayNo(k),d:diff,p,s,v:p.slice(),n:new Array(81).fill(0),h:new Array(81).fill(0),t:0,pr:0,hi:0,done:false,ord:[]};
 }
 function useSlot(kind){L.cur=kind;G=L.slots[kind];LK=linksOf(G.s);undo=[];notes=false;sel=G.done?-1:firstEmpty();setPause(false);save();render()}
 function busy(fn){const z=$('#zz');z.innerHTML='<p>Threading the needle…</p>';z.hidden=false;setTimeout(fn,30)}
-function startDaily(){
-  const dt=new Date(),k=keyOf(dt),go=()=>{useSlot('daily');if(G.done)openP('win')};
-  if(L.slots.daily&&L.slots.daily.date===k)go();
-  else busy(()=>{L.slots.daily=build('daily',WD[dt.getDay()],'sewdoku-daily-'+k);go()});
+// Every daily pattern comes from its date, so any past day can be made again exactly as it was.
+// Each day you start is kept in its own slot ('d:2026-12-09'), so several can be on the go at once.
+const FIRST='2026-12-06';
+const dow=k=>new Date(utc(k)).getUTCDay();
+const today=()=>keyOf(new Date());
+const fromUtc=t=>new Date(t).toISOString().slice(0,10);
+function startDay(k){
+  k=k||today();
+  const id='d:'+k,go=()=>{useSlot(id);if(G.done)openP('win')};
+  if(L.slots[id])go();
+  else busy(()=>{
+    const g=build('daily',WD[dow(k)],'sewdoku-daily-'+k,k),R=L.st.daily[k];
+    // Finished before this browser kept boards: show it sewn, with the time it took
+    if(R){g.v=g.s.slice();g.done=true;g.t=R.t;g.hi=R.h;g.pr=R.p;g.ord=[0,1,2,3,4,5,6,7,8]}
+    L.slots[id]=g;go();
+  });
 }
+const startDaily=()=>startDay(today());
 function startFree(d){busy(()=>{L.slots.free=build('free',d,'free-'+Date.now()+'-'+Math.random());useSlot('free')})}
 function setPause(p){
   if(!G||G.done)p=false;
@@ -480,11 +529,14 @@ function win(){
   G.done=true;sel=-1;notes=false;
   const st=L.st;st.fin[G.d]++;
   const nb=st.best[G.d]==null||G.t<st.best[G.d];if(nb)st.best[G.d]=G.t;
-  if(G.k==='daily')st.daily[G.date]={t:G.t,h:G.hi,p:G.pr,d:G.d};
+  // t = sewing time in seconds (the clock stops while paused or a panel is open), at = when finished,
+  // late = finished after its own day, i.e. darned (mends the streak, but can sit apart on a leaderboard)
+  const dn=G.k==='daily'&&G.date<today();
+  if(G.k==='daily')st.daily[G.date]={t:G.t,h:G.hi,p:G.pr,d:G.d,at:Date.now(),late:G.date<today()};
   for(let b=0;b<9;b++)if(!G.ord.includes(b))G.ord.push(b);
   for(let j=0;j<81;j++)flash[j]=(RI[j]+CI[j])*40;
   snd('win');buzz([20,40,20]);save();
-  setTimeout(()=>openP('win',{nb}),1150);
+  setTimeout(()=>openP('win',{nb,dn}),1150);
 }
 function erase(){
   if(!G||G.done||paused||sel<0)return;
@@ -569,6 +621,7 @@ function hint(){
 }
 
 function streaks(){
+  // Darned (caught-up) days mend the streak too
   const D=L.st.daily,dt=new Date();let cur=0;
   if(!D[keyOf(dt)])dt.setDate(dt.getDate()-1);
   while(D[keyOf(dt)]){cur++;dt.setDate(dt.getDate()-1)}
@@ -590,14 +643,41 @@ function share(btn){
 
 const VIEWS={
   menu(){
-    const dt=new Date(),k=keyOf(dt),dd=WD[dt.getDay()],D=L.slots.daily&&L.slots.daily.date===k?L.slots.daily:null,F=L.slots.free,R=L.st.daily[k];
+    const dt=new Date(),k=keyOf(dt),dd=WD[dt.getDay()],D=L.slots['d:'+k],F=L.slots.free,R=L.st.daily[k];
+    let miss=0;for(let t=utc(FIRST);t<utc(k);t+=864e5)if(!L.st.daily[fromUtc(t)])miss++;
     const chip=R?`Finished in ${fmt(R.t)}`:D&&D.v.some((v,i)=>v&&!D.p[i])?'In progress':'Ready';
     return`<h2>Pick a pattern</h2>
 <button class="today" data-act="daily"><span><strong>Today's pattern</strong><span>No. ${dayNo(k)}, ${DAYS[dt.getDay()]}, ${DN[dd]}</span></span><span class="chip">${chip}</span></button>
+<button class="cont" data-act="past">Past patterns<span>${miss?miss+(miss===1?' hole':' holes')+' to darn':'No holes'}</span></button>
 ${F&&!F.done&&L.cur!=='free'?`<button class="cont" data-act="free">Carry on with your ${DN[F.d]} pattern<span>${fmt(F.t)}</span></button>`:''}
 <h3>Start a new pattern</h3>
 <div class="diffs">${DN.map((n,j)=>`<button data-act="new" data-d="${j}"><strong><i style="background:${DQ[j]}"></i>${n}</strong><span>${DD[j]}</span></button>`).join('')}</div>
 <div class="links"><button data-act="how">How to play</button><button data-act="stats">Stats</button><button data-act="settings">Settings</button></div>`;
+  },
+  past(){
+    const now=today(),[y0,m0]=FIRST.split('-').map(Number),[y1,m1]=now.split('-').map(Number);
+    const last=(y1-y0)*12+m1-m0;pastM=Math.max(0,Math.min(last,pastM==null?last:pastM));
+    const y=y0+((m0-1+pastM)/12|0),m=(m0-1+pastM)%12,days=new Date(Date.UTC(y,m+1,0)).getUTCDate(),lead=(new Date(Date.UTC(y,m,1)).getUTCDay()+6)%7;
+    const MON=new Date(Date.UTC(y,m,1)).toLocaleDateString('en-GB',{month:'long',year:'numeric',timeZone:'UTC'});
+    let cells=['M','T','W','T','F','S','S'].map(d=>`<span aria-hidden="true">${d}</span>`).join('')+'<i></i>'.repeat(lead),rows='',done=0,open=0;
+    for(let n=1;n<=days;n++){
+      const k=`${y}-${String(m+1).padStart(2,'0')}-${String(n).padStart(2,'0')}`;
+      if(k<FIRST||k>now){cells+=`<i>${n}</i>`;continue}
+      const lv=WD[dow(k)],R=L.st.daily[k],S=L.slots['d:'+k],ip=!R&&S&&S.v.some((v,i)=>v&&!S.p[i]),no=dayNo(k);
+      const when=new Date(utc(k)).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',timeZone:'UTC'});
+      open++;if(R)done++;
+      const what=R?`finished in ${fmt(R.t)}`:ip?`started, ${fmt(S.t)} so far`:'not started';
+      const dn=R&&R.late;
+      cells+=`<button class="${dn?'dn':R?'y pt k'+(utc(k)/864e5%5):ip?'ip':''}${k===now?' t':''}" style="--q:${DQ[R?R.d:lv]}" data-act="day" data-k="${k}" aria-label="${DAYS[dow(k)]} ${n}, No. ${no}, ${DN[lv]}, ${dn?'darned, ':''}${what}">${dn?darn(DQ[R.d])+'<b>'+n+'</b>':R?'<b>'+n+'</b>':n}</button>`;
+      if(R||ip)rows=`<tr><td><b>No. ${no}</b> ${when}</td><td>${DN[lv]}${dn?', darned':''}</td><td>${R?fmt(R.t):`<span class="sub">${fmt(S.t)} so far</span>`}</td></tr>`+rows;
+    }
+    return`<h2>Past patterns</h2>
+<p class="cnt">Missed a day? Darn the hole: sew it now and your streak is mended. <b>${done}</b> of ${open} finished this month.</p>
+<div class="mh"><button class="ib" data-act="pastm" data-d="-1" aria-label="Earlier month"${pastM?'':' disabled'}><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><b>${MON}</b><button class="ib" data-act="pastm" data-d="1" aria-label="Later month"${pastM<last?'':' disabled'}><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<div class="cal">${cells}</div>
+<div class="lgd"><span><i class="pt k3" style="--q:var(--soft)"></i>Finished</span><span><i class="ip"></i>Started</span><span><i class="no"></i>Not started</span><span><i class="dn">${darn('var(--soft)',4)}</i>Darned</span></div>
+<div class="lgd">${DN.map((n,j)=>`<span><i style="--q:${DQ[j]}"></i>${n}</span>`).join('')}</div>
+${rows?`<h3>Your times</h3><table class="bt"><tbody>${rows}</tbody></table>`:''}`;
   },
   how(){
     const cells=[['<b>5</b>','Stamped, fixed'],[stitch(7),'Your stitch'],[stitch(3)+'<i class="knot"></i>','Thimble stitch'],[inner(0,0,0,0,2|16|512),'Basting']];
@@ -614,17 +694,20 @@ ${F&&!F.done&&L.cur!=='free'?`<button class="cont" data-act="free">Carry on with
 <li><b>Pricks</b> count wrong stitches while checking is on in Settings.</li>
 <li>Finish a box and it gets a gold backstitch border. Finish the cloth for a patchwork quilt you can share.</li>
 <li><b>Today's pattern</b> is the same for everyone and changes at midnight. Mondays are Tacking, Saturdays are Couture.</li>
+<li><b>Past patterns</b> in the menu lets you go back and sew any day you missed. Sewing a missed day darns the hole, so your streak is mended and the day gets a darned patch on the calendar.</li>
+<li>The <b>clock</b> only runs while you sew. It stops when you pause, open the menu or leave the page.</li>
 </ul>`;
   },
   stats(){
     const st=L.st,fin=st.fin.reduce((a,b)=>a+b,0),[cur,best]=streaks();
     let q='';
-    for(let j=27;j>=0;j--){const dt=new Date();dt.setDate(dt.getDate()-j);const k=keyOf(dt),r=st.daily[k];q+=`<i class="${r?'y k'+(utc(k)/864e5%5):''}${j===0?' t':''}"${r?` style="--q:${DQ[r.d]}"`:''} title="${k}${r?', '+DN[r.d]+' in '+fmt(r.t):''}"></i>`}
+    for(let j=27;j>=0;j--){const dt=new Date();dt.setDate(dt.getDate()-j);const k=keyOf(dt),r=st.daily[k];q+=`<i class="${r?r.late?'dn':'y pt k'+(utc(k)/864e5%5):''}${j===0?' t':''}"${r?` style="--q:${DQ[r.d]}"`:''} title="${k}${r?', '+DN[r.d]+' in '+fmt(r.t)+(r.late?', darned':''):''}">${r&&r.late?darn(DQ[r.d]):''}</i>`}
     return`<h2>Your stats</h2>
 <div class="figs"><div><b>${fin}</b><span>finished</span></div><div><b>${cur}</b><span>day streak</span></div><div><b>${best}</b><span>best streak</span></div></div>
 <h3>Daily quilt, last four weeks</h3>
 <div class="dq">${q}</div>
 <div class="lgd">${DN.map((n,j)=>`<span><i style="--q:${DQ[j]}"></i>${n}</span>`).join('')}</div>
+<div class="links"><button data-act="past">Past patterns and times</button></div>
 <h3>Best times</h3>
 <table class="bt"><tbody>${DN.map((n,j)=>`<tr><td>${n}</td><td>${st.fin[j]} finished</td><td>${st.best[j]==null?'–':fmt(st.best[j])}</td></tr>`).join('')}</tbody></table>`;
   },
@@ -642,14 +725,14 @@ ${F&&!F.done&&L.cur!=='free'?`<button class="cont" data-act="free">Carry on with
 <div class="quilt">${[0,1,2,3,4,5,6,7,8].map(b=>{const n=Math.max(0,G.ord.indexOf(b));return`<i class="k${b%5}${n===2||n===8?' dk':''}" style="--q:${QC[n]}">${n+1}</i>`}).join('')}</div>
 <p class="qn">Each patch is one box, coloured by the order you finished it.</p>
 <div class="figs"><div><b>${fmt(G.t)}</b><span>time</span></div><div><b>${G.hi}</b><span>${G.hi===1?'thimble':'thimbles'}</span></div><div><b>${G.pr}</b><span>${G.pr===1?'prick':'pricks'}</span></div></div>
-${o.nb?`<p class="pb"><span>New best time for ${DN[G.d]}.</span></p>`:''}
-<div class="row"><button class="btn pri" data-act="share">Copy result</button><button class="btn" data-act="menu">New pattern</button></div>
+${o.dn?`<p class="pb"><span>Darned! Your streak is mended.</span></p>`:o.nb?`<p class="pb"><span>New best time for ${DN[G.d]}.</span></p>`:''}
+<div class="row"><button class="btn pri" data-act="share">Copy result</button><button class="btn" data-act="${daily&&G.date<today()?'past':'menu'}">${daily&&G.date<today()?'Past patterns':'New pattern'}</button></div>
 <div id="shw"></div>
-${daily?`<p class="next">Next daily pattern in <b id="cd">–</b></p>`:''}`;
+${daily&&G.date===today()?`<p class="next">Next daily pattern in <b id="cd">–</b></p>`:''}`;
   }
 };
 function updCd(){const cd=$('#cd');if(cd){const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);cd.textContent=fmt(Math.round((m-n)/1000))}}
-let opener=null;
+let opener=null,pastM=null;
 function openP(view,o){if(!panel)opener=document.activeElement;panel=view;$('.app').inert=true;$('#toast').classList.remove('on');const pn=$('#pn');pn.innerHTML=`<button class="ib x" data-act="close" aria-label="Close">${XI}</button>`+VIEWS[view](o||{});$('#ov').hidden=false;pn.scrollTop=0;updCd();pn.querySelector('.x').focus({preventScroll:true})}
 function closeP(){
   panel=null;$('#ov').hidden=true;$('.app').inert=false;render();
@@ -659,7 +742,10 @@ function closeP(){
 
 const ACT={
   close:closeP,resume:()=>setPause(false),menu:()=>openP('menu'),how:()=>openP('how'),stats:()=>openP('stats'),settings:()=>openP('settings'),
-  daily:()=>{closeP();if(L.cur==='daily'&&G&&G.date===keyOf(new Date())){if(G.done)openP('win');return}startDaily()},
+  past:()=>{pastM=null;openP('past')},
+  pastm:(a,d)=>{pastM+=d;openP('past');const b=$(`#pn [data-act=pastm][data-d="${d}"]`);if(b&&!b.disabled)b.focus()},
+  day:a=>{const k=a.dataset.k;closeP();if(L.cur==='d:'+k&&G){if(G.done)openP('win');return}startDay(k)},
+  daily:()=>{closeP();const k=today();if(L.cur==='d:'+k&&G){if(G.done)openP('win');return}startDaily()},
   free:()=>{closeP();useSlot('free')},
   new:(a,d)=>{const F=L.slots.free;if(F&&!F.done&&F.v.some((v,i)=>v&&!F.p[i]))openP('confirm',{d});else{closeP();startFree(d)}},
   go:(a,d)=>{closeP();startFree(d)},
@@ -728,11 +814,13 @@ function boot(data){
   try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1)L=s}catch(e){}
   if(data&&data.L&&data.L.v===1)L=data.L;
   L.set=Object.assign(fresh().set,L.set||{});L.slots=L.slots||{};
-  const k=keyOf(new Date());
-  if(L.slots.daily&&L.slots.daily.date!==k)delete L.slots.daily;
-  for(const sk of ['daily','free'])if(L.slots[sk]&&L.slots[sk].ver!==2)delete L.slots[sk];
-  const F=L.slots.free,D=L.slots.daily,first=!L.seen;L.seen=1;
-  if(L.cur==='free'&&F&&!F.done)useSlot('free');
+  const k=today();
+  for(const sk in L.slots)if(L.slots[sk].ver!==2)delete L.slots[sk];
+  // Older saves kept one daily slot that was thrown away at midnight: give it its own day slot instead
+  if(L.slots.daily){const o=L.slots.daily;delete L.slots.daily;L.slots['d:'+o.date]=o;if(L.cur==='daily')L.cur='d:'+o.date}
+  const F=L.slots.free,D=L.slots['d:'+k],C=L.slots[L.cur],first=!L.seen,sameDay=L.last===k;L.seen=1;L.last=k;
+  // Same day: carry on with whatever was open. New day: today's pattern first.
+  if(sameDay&&C&&!C.done)useSlot(L.cur);
   else if(!D||!D.done)startDaily();
   else if(F&&!F.done)useSlot('free');
   else{startFree(1);setTimeout(()=>toast("Today's pattern is finished, so here's a fresh Hemming one."),400)}
