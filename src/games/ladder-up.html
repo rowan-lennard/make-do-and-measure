@@ -148,6 +148,7 @@ main{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;gap
 .peek:focus-visible{outline:3px solid var(--teal,#0E6E73);outline-offset:-3px}
 body{padding-bottom:84px}body:has(.peek.fin){padding-bottom:130px}
 .pn .next{margin-top:14px;color:var(--soft)}
+.pn .streak{margin:-2px 0 14px;color:var(--soft)}.pn .streak b{color:var(--ink)}.pn .cnt{color:var(--soft);font-size:14px;margin:-2px 0 10px}
 </style>
 </head>
 <body>
@@ -189,8 +190,10 @@ body{padding-bottom:84px}body:has(.peek.fin){padding-bottom:130px}
 <div class="ov" id="menuOv" hidden><div class="pn" role="dialog" aria-modal="true" aria-labelledby="menuH">
  <button class="ib x" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
  <h2 id="menuH">Pick a pattern</h2>
+ <p class="streak" id="streakLine"></p>
  <button class="today" id="todayBtn"><span><strong>Today's pattern</strong><span id="todaySub"></span></span><span class="chip" id="todayChip"></span></button>
  <h3>Past patterns</h3>
+ <p class="cnt">Missed a day? Mend it now and your streak is mended too.</p>
  <div class="days" id="days"></div>
  <div class="links"><button id="howBtn">How to play</button><button id="resetBtn">Start again</button></div>
 </div></div>
@@ -217,7 +220,7 @@ body{padding-bottom:84px}body:has(.peek.fin){padding-bottom:130px}
  <p class="sub" id="doneSub"></p>
  <div class="sw" id="doneSw"></div>
  <p class="qn">Your latched stitches are the outlined ones.</p>
- <div class="figs"><div><b id="fT"></b><span>time</span></div><div><b id="fL"></b><span>ladders</span></div><div><b id="fH"></b><span>lifelines</span></div></div>
+ <div class="figs"><div><b id="fT"></b><span>time</span></div><div><b id="fL"></b><span>day streak</span></div><div><b id="fH"></b><span>lifelines</span></div></div>
  <span class="badge" id="doneBadge" hidden>Invisible mend: no lifelines!</span>
  <div class="row"><button class="btn pri" id="copyBtn">Copy result</button><button class="btn" id="pickBtn">Pick a pattern</button></div>
  <p class="next" id="doneNext"></p>
@@ -379,7 +382,7 @@ function draw(){
  if(u){const r=L>=0?L:u.r0,k=fw/(sv.getBoundingClientRect().width||fw),i=1.5*k;s+=`<rect x="${u.c*W+i}" y="${r*H+i}" width="${W-2*i}" height="${H-2*i}" fill="none" stroke="#0E6E73" stroke-width="3" vector-effect="non-scaling-stroke"/>`}
  if(flash){const {ln,r,c}=flash;if(ln){const a=ln[0],b=ln[ln.length-1],k=fw/(sv.getBoundingClientRect().width||fw),i=2.5*k;s+=`<rect x="${a[1]*W+i}" y="${a[0]*H+i}" width="${(b[1]-a[1]+1)*W-2*i}" height="${(b[0]-a[0]+1)*H-2*i}" rx="${7*k}" fill="none" stroke="#0E6E73" stroke-width="2.5" stroke-dasharray="7 5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`}
   s+=`<rect class="pulse" x="${c*W}" y="${r*H}" width="${W}" height="${H}" rx="5" fill="none" stroke="var(--pink)" stroke-width="3.4"/>`}
- sv.innerHTML=s;updPeek(S.done,S.done?'Swatch mended in '+fmt(S.el):'Past patterns',S.done?'Swipe up for your result and past patterns':'');
+ sv.innerHTML=s;updPeek(S.done,S.done?'Swatch mended in '+fmt(S.el):'Past patterns',S.done?(c=>`Streak ${c} day${c==1?'':'s'} · Swipe up for your result and past patterns`)(streaks()[0]):'');
  const done=P.runs.filter(v=>loopRow(v)<0).length;
  $('lk').textContent=`${done}/${P.runs.length}`;$('hk').textContent=S.hints;
  const can=u&&L>=0&&!S.done&&!paused;$('kb').disabled=$('pb').disabled=!can;
@@ -449,7 +452,9 @@ document.querySelectorAll('.ov').forEach(o=>{o.addEventListener('click',e=>{if(e
 document.addEventListener('keydown',e=>{if(e.key=='Escape'){const o=document.querySelector('.ov:not([hidden])');if(o)closeOv(o)}});
 $('mb').onclick=()=>openOv('menuOv');
 function status(i){const s=store.get('lu-'+i);if(!s)return'';if(s.done)return`Finished in ${fmt(s.el)}`;if(s.cur&&s.el)return'In progress';return''}
+function streaks(){const dn=i=>i==P.idx?!!S.done:!!(store.get('lu-'+i)||{}).done;let i=todayIdx,cur=0,best=0,run=0;if(!dn(i))i--;while(i>=0&&dn(i)){cur++;i--}for(let j=0;j<=todayIdx;j++){run=dn(j)?run+1:0;best=Math.max(best,run)}return[cur,best]}
 function fillMenu(){
+ {const[c,b]=streaks();$('streakLine').innerHTML=`Streak: <b>${c} day${c==1?'':'s'}</b> · Best: <b>${b}</b>`}
  $('todaySub').textContent=`No. ${todayIdx+1}, ${DAYS[todayIdx%7]}, ${LV[todayIdx%7].name}`;
  const st=status(todayIdx);$('todayChip').textContent=st||'Start';
  const list=[];for(let i=todayIdx-1;i>=Math.max(0,todayIdx-14);i--)list.push(i);
@@ -465,7 +470,7 @@ function fillHow(){const K=cols(YARNS[6]);$('howR1').innerHTML=swatch([[0,1,1,0,
 function finish(){
  $('doneSub').textContent=`Daily No. ${P.idx+1}, ${DAYS[P.idx%7]}, ${P.L.name}`;
  $('doneSw').innerHTML=`<svg viewBox="0 0 ${P.n*W} ${P.n*H}">${swatch(S.cur,P.K,'dn',P.given)}</svg>`;
- $('fT').textContent=fmt(S.el);$('fL').textContent=P.runs.length;$('fH').textContent=S.hints;
+ $('fT').textContent=fmt(S.el);$('fL').textContent=streaks()[0];$('fH').textContent=S.hints;
  $('doneBadge').hidden=!!S.hints;
  $('doneNext').innerHTML=P.idx%7==6?'Tomorrow the week starts again with a small one.':`Tomorrow: <b>${LV[(P.idx+1)%7].name}</b>, a little trickier.`;
  $('copyBtn').textContent='Copy result';openOv('doneOv')}
