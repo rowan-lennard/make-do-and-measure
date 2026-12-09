@@ -1,0 +1,172 @@
+[
+ {
+  "n": 1,
+  "image": "knitting-enough-yarn.png",
+  "feed": "knitting",
+  "date": "2026-12-09",
+  "title": "Have I got enough yarn? Yarn calculator for knitters",
+  "description": "How much yarn do you need for a jumper, hat, socks or blanket? Free calculator for knitters: check your stash in metres and see how many more balls to buy.",
+  "link": "https://makedoandmeasure.co.uk/knitting/enough-yarn/",
+  "auto": false
+ },
+ {
+  "n": 2,
+  "image": "crochet-uk-us-converter.png",
+  "feed": "crochet",
+  "date": "2026-12-10",
+  "title": "UK to US crochet terms converter",
+  "description": "Free UK to US crochet terms converter. Paste a pattern and swap stitch names in one go, so double crochet never gets converted twice.",
+  "link": "https://makedoandmeasure.co.uk/crochet/uk-us-converter/",
+  "auto": false
+ },
+ {
+  "n": 3,
+  "image": "extra-fibonacci-stripes.png",
+  "feed": "stripes",
+  "date": "2026-12-11",
+  "title": "Fibonacci stripes: a stripe plan that never looks boring",
+  "description": "Stripes that grow 1, 1, 2, 3, 5, 8 rows. Plan your own Fibonacci stripes for a blanket or jumper with the free stripe generator.",
+  "link": "https://makedoandmeasure.co.uk/knitting/stripes/",
+  "auto": false
+ },
+ {
+  "n": 4,
+  "image": "knitting-yarn-swap.png",
+  "feed": "knitting",
+  "date": "2026-12-12",
+  "title": "Yarn substitution calculator: how many balls to buy",
+  "description": "Using a different yarn from the one in your knitting pattern? Free yarn substitution calculator: how many balls to buy and whether the thickness matches.",
+  "link": "https://makedoandmeasure.co.uk/knitting/yarn-swap/",
+  "auto": true
+ },
+ {
+  "n": 5,
+  "image": "crochet-hook-sizes.png",
+  "feed": "crochet",
+  "date": "2026-12-12",
+  "title": "Crochet hook size chart: metric, US and old UK",
+  "description": "Crochet hook size conversion chart: metric mm, US letters and old UK numbers side by side. Handy for vintage patterns and unlabelled hooks.",
+  "link": "https://makedoandmeasure.co.uk/crochet/hook-sizes/",
+  "auto": true
+ },
+ {
+  "n": 6,
+  "image": "knitting-tension-converter.png",
+  "feed": "knitting",
+  "date": "2026-12-13",
+  "title": "Knitting tension (gauge) converter",
+  "description": "Your tension square doesn't match the pattern? Free knitting tension (gauge) converter: new cast-on and row counts so it still comes out the right size.",
+  "link": "https://makedoandmeasure.co.uk/knitting/tension-converter/",
+  "auto": true
+ },
+ {
+  "n": 7,
+  "image": "crochet-stripes.png",
+  "feed": "stripes",
+  "date": "2026-12-13",
+  "title": "Stripe generator for crochet, with a preview",
+  "description": "Free stripe generator for crochet blankets and more. Pick colours, try even, Fibonacci or random stripes, see a preview and get the row list.",
+  "link": "https://makedoandmeasure.co.uk/crochet/stripes/",
+  "auto": true
+ },
+ {
+  "n": 8,
+  "image": "knitting-cast-on-tail.png",
+  "feed": "knitting",
+  "date": "2026-12-14",
+  "title": "Long-tail cast-on calculator: how long a tail to leave",
+  "description": "Never run out of tail on a long-tail cast-on again. Free calculator: how long a tail to leave for your stitch count and yarn weight.",
+  "link": "https://makedoandmeasure.co.uk/knitting/cast-on-tail/",
+  "auto": true
+ },
+ {
+  "n": 9,
+  "image": "crochet-name-chart.png",
+  "feed": "crochet",
+  "date": "2026-12-15",
+  "title": "Name chart maker for tapestry crochet",
+  "description": "Free name chart maker for tapestry crochet: type a name and get a two-colour chart with row-by-row instructions. Works for cross-stitch too.",
+  "link": "https://makedoandmeasure.co.uk/crochet/name-chart/",
+  "auto": true
+ },
+ {
+  "n": 10,
+  "image": "knitting-increase-decrease-evenly.png",
+  "feed": "knitting",
+  "date": "2026-12-16",
+  "title": "Increase or decrease evenly across a row calculator",
+  "description": "\"Increase 8 stitches evenly across the row\" made easy. Free calculator writes out where to increase or decrease, flat or in the round.",
+  "link": "https://makedoandmeasure.co.uk/knitting/increase-decrease-evenly/",
+  "auto": true
+ },
+ {
+  "n": 11,
+  "image": "extra-seaside-stripes.png",
+  "feed": "stripes",
+  "date": "2026-12-17",
+  "title": "Seaside stripes: navy, cream, sea blue and sand",
+  "description": "A seaside stripe palette for a blanket or Breton jumper. Try it in your own colours with the free stripe generator.",
+  "link": "https://makedoandmeasure.co.uk/knitting/stripes/",
+  "auto": true
+ },
+ {
+  "n": 12,
+  "image": "knitting-uk-us-terms.png",
+  "feed": "knitting",
+  "date": "2026-12-18",
+  "title": "UK to US knitting terms converter",
+  "description": "Free UK to US knitting terms converter. Paste a pattern and swap stocking stitch, cast off, moss stitch, tension and more in one go.",
+  "link": "https://makedoandmeasure.co.uk/knitting/uk-us-terms/",
+  "auto": true
+ },
+ {
+  "n": 13,
+  "image": "crochet-yarn-swap.png",
+  "feed": "crochet",
+  "date": "2026-12-19",
+  "title": "Yarn substitution calculator for crochet",
+  "description": "Using a different yarn from your crochet pattern? Free yarn substitution calculator: how many balls to buy and whether the thickness matches.",
+  "link": "https://makedoandmeasure.co.uk/crochet/yarn-swap/",
+  "auto": true
+ },
+ {
+  "n": 14,
+  "image": "knitting-needle-sizes.png",
+  "feed": "knitting",
+  "date": "2026-12-19",
+  "title": "Knitting needle size chart: metric, US and old UK",
+  "description": "Knitting needle size conversion chart: metric mm, US sizes and old UK numbers side by side. Handy for vintage patterns and unlabelled needles.",
+  "link": "https://makedoandmeasure.co.uk/knitting/needle-sizes/",
+  "auto": true
+ },
+ {
+  "n": 15,
+  "image": "knitting-stripes.png",
+  "feed": "stripes",
+  "date": "2026-12-20",
+  "title": "Stripe generator for knitting, with a preview",
+  "description": "Free stripe generator for knitting. Pick your colours, try even, Fibonacci or random stripes, see a preview and get the row-by-row list.",
+  "link": "https://makedoandmeasure.co.uk/knitting/stripes/",
+  "auto": true
+ },
+ {
+  "n": 16,
+  "image": "knitting-name-chart.png",
+  "feed": "knitting",
+  "date": "2026-12-21",
+  "title": "Name chart maker for colourwork knitting",
+  "description": "Free name chart maker for knitting: type a name and get a two-colour chart for fair isle or intarsia, sized to your tension, with row-by-row instructions.",
+  "link": "https://makedoandmeasure.co.uk/knitting/name-chart/",
+  "auto": true
+ },
+ {
+  "n": 17,
+  "image": "extra-berry-stripes.png",
+  "feed": "stripes",
+  "date": "2026-12-22",
+  "title": "Even stripes in berry and pink",
+  "description": "Four colours, four rows each. Plan even stripes and see how much of each colour you need, free.",
+  "link": "https://makedoandmeasure.co.uk/knitting/stripes/",
+  "auto": true
+ }
+]
