@@ -12,6 +12,8 @@ BASE = "https://makedoandmeasure.co.uk/"   # the live address, for the links Goo
 # Pinterest "claim your website" code: paste the content="..." value Pinterest gives you here, then rebuild.
 PINTEREST_VERIFY = "a1ca922e815964bb3248039beacd6de8"
 # Cloudflare Web Analytics (cookieless visitor counts): paste the token from the snippet Cloudflare gives you, then rebuild.
+# Shows Awin (affiliate network) that this site is Rowan's. Hidden; safe to remove once approved.
+AWIN_VERIFY = "Awin"
 CF_ANALYTICS_TOKEN = "6ba941dad64244bcb9a4bd2995ecaea8"
 # Tips: the address of the Ko-fi page, e.g. "https://ko-fi.com/makedoandmeasure". Left empty, no tip buttons show anywhere.
 KOFI = ""
@@ -113,6 +115,8 @@ def page(path, title, desc, body, craft=None, tool=None, tabs="", intro=("Free l
         head = '<meta name="robots" content="noindex">\n'
     if PINTEREST_VERIFY:
         head += f'<meta name="p:domain_verify" content="{e(PINTEREST_VERIFY)}">\n'
+    if AWIN_VERIFY:
+        head += f'<meta name="verification" content="{e(AWIN_VERIFY)}">\n'
     if schema:
         head += '<script type="application/ld+json">' + json.dumps(schema, ensure_ascii=False).replace("</", "<\\/") + '</script>\n'
     root = "../" * depth
