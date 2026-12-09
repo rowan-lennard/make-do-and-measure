@@ -204,10 +204,11 @@ dialog.fb::backdrop{background:rgba(34,32,42,.55)}
 .daily-name{font:400 clamp(30px,4vw,40px)/1.05 'Young Serif',Georgia,serif;margin:12px 0 6px}
 .daily-text p:not(.daily-name){margin:0 0 18px;color:var(--muted);max-width:55ch}
 .daily .btn{display:inline-flex;align-items:center;text-decoration:none}
-.daily-pic{width:min(220px,60vw);justify-self:center;border:8px solid #EBD3A8;border-radius:12px;background:#EBD3A8}
-.daily-pic .cloth{fill:#fffdf9}
-.daily-pic text{font:700 .56px 'Nunito Sans',sans-serif;fill:#22202A;text-anchor:middle}
+.daily-pic{width:min(220px,60vw);height:auto;justify-self:center;border:8px solid light-dark(#EBD3A8,#6f5a40);border-radius:12px;background:light-dark(#EBD3A8,#6f5a40)}
+.daily-pic .cloth{fill:light-dark(#fffdf9,#1d1a21)}
+.daily-pic text{font:700 .56px 'Nunito Sans',sans-serif;fill:light-dark(#22202A,#f3f1ee);text-anchor:middle}
 .daily-pic .st{fill:none;stroke-width:.035;stroke-linecap:round}
-.daily-pic .grid{stroke:#E2DEDA;stroke-width:.02}
-.daily-pic .notch{fill:#8a8790;stroke:none}
+.daily-pic .t4{stroke:light-dark(#8CC63F,#B5E27A)}.daily-pic .t6{stroke:light-dark(#27B5C0,#71D8E0)}.daily-pic .t7{stroke:light-dark(#4F8BFF,#8CB4FF)}
+.daily-pic .grid{stroke:light-dark(#E2DEDA,#3d3846);stroke-width:.02}
+.daily-pic .notch{fill:light-dark(#8a8790,#9a95a3);stroke:none}
 @media(max-width:480px){.crafts{gap:2px 12px}.crafts a{font-size:14px}.crafts .wide{display:none}}
