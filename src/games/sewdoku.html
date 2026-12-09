@@ -222,7 +222,7 @@ main{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;jus
 .dq i.y{border:0;background-color:var(--q)}
 .dq i.t{outline:2px solid var(--ink);outline-offset:1px}
 .lgd{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--soft);margin-top:10px;font-weight:600}
-.lgd span{display:flex;align-items:center;gap:5px}.lgd i{width:12px;height:12px;border-radius:3px;background:var(--q)}
+.lgd span{display:flex;align-items:center;gap:5px}.lgd i{width:14px;height:14px;flex:none;border-radius:3px;background:var(--q)}
 .bt{width:100%;border-collapse:collapse;font-size:15px}
 .bt td{padding:8px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
 .bt td:nth-child(2){color:var(--soft);font-size:14px}
@@ -249,8 +249,9 @@ main{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;jus
 .dn svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .cal b{position:relative;z-index:1;background:var(--bg);color:var(--ink);border-radius:6px;padding:0 4px;line-height:1.3}
 .dq i.dn{position:relative;border:0;border-radius:0}
-.lgd i.dn{position:relative;width:15px;height:15px;border-radius:0;background:none}
-.lgd i.pt{width:15px;height:15px}
+.lgd i.dn{position:relative;border-radius:3px;overflow:hidden;background:color-mix(in srgb,var(--soft) 30%,transparent)}
+.lgd i.dn svg{overflow:hidden}
+
 .cal i{color:color-mix(in srgb,var(--ink) 25%,transparent);font-weight:600}
 .lgd i.ip{background:color-mix(in srgb,var(--ink) 10%,transparent);box-shadow:inset 0 0 0 2px var(--ink)}
 .lgd i.no{background:none;border:1.5px dashed color-mix(in srgb,var(--ink) 35%,transparent)}
@@ -408,8 +409,8 @@ function inner(i,v,given,hint,nm){
 // A darned patch: threads woven over and under, the way you mend a hole in a sock
 function darn(q,n){
   // warp threads run down; weft threads go over every other one, so the patch reads as woven. Fills the square edge to edge.
-  let w='',f='';n=n||7;const P=[...Array(n)].map((_,k)=>+(.8+k*8.4/(n-1)).toFixed(2)),sw=n<6?1.5:.88;
-  P.forEach((x,k)=>{w+=`M${x} .3V9.7`;P.forEach((y,r)=>{if((k+r)%2)f+=`M${x-sw*.8} ${y}H${x+sw*.8}`})});
+  let w='',f='';n=n||7;const a=n<6?1.7:.8,gap=(10-2*a)/(n-1),P=[...Array(n)].map((_,k)=>+(a+k*gap).toFixed(2)),sw=n<6?gap*.62:.88;
+  P.forEach((x,k)=>{w+=`M${x} .3V9.7`;P.forEach((y,r)=>{if((k+r)%2)f+=`M${x-gap/2} ${y}H${x+gap/2}`})});
   P.forEach(y=>{f+=`M.3 ${y}H.1M9.7 ${y}H9.9`});
   return`<svg viewBox="0 0 10 10" aria-hidden="true"><path d="${w}" stroke="${q}" stroke-width="${sw}" stroke-linecap="round"/><path d="${f}" stroke="color-mix(in srgb,${q} 62%,#fff)" stroke-width="${sw}" stroke-linecap="round"/></svg>`;
 }
