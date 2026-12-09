@@ -10,7 +10,8 @@ Keys are page paths. Each entry:
 GUIDES = {
 
 "knitting/enough-yarn": dict(
- pin=("Have I got enough yarn?", "Check your stash before you cast on", "Not quite", "Get 2 more balls, from the same dye lot"),
+ ex=[('Project', 'Adult jumper, M'), ('Yarn', 'DK'), ('You have', '12 balls of 100 m')],
+ pin=("Have I got enough yarn?", "Check your stash before you cast on", "Not quite", "You're 200 m short. Get 2 more balls."),
  save="How much yarn do you need for a jumper, hat, socks or blanket? Free calculator for knitters: check your stash in metres and see how many more balls to buy.",
  body="""
 <h2>How much yarn do I need?</h2>
@@ -39,7 +40,8 @@ GUIDES = {
 """),
 
 "knitting/yarn-swap": dict(
- pin=("Swapping yarn?", "How many balls to buy, and will it match", "Buy 5 balls", "Good match: same thickness"),
+ ex=[("Pattern's yarn", '10 balls of 112 m'), ('Your yarn', '230 m per 100 g')],
+ pin=("Swapping yarn?", "How many balls to buy, and will it match", "Buy 5 balls", "of your yarn. It's a good match: the same thickness."),
  save="Using a different yarn from the one in your knitting pattern? Free yarn substitution calculator: how many balls to buy and whether the thickness matches.",
  body="""
 <h2>How to substitute yarn in a knitting pattern</h2>
@@ -62,7 +64,8 @@ GUIDES = {
 """),
 
 "knitting/cast-on-tail": dict(
- pin=("How long a tail?", "Long-tail cast-on, worked out for you", "Leave 1.9 m", "For 80 stitches in DK, with spare"),
+ ex=[('Cast on', '80 stitches'), ('Yarn', 'DK')],
+ pin=("How long a tail?", "Long-tail cast-on, worked out for you", "Leave a 1.9 m tail", "including spare and an end to weave in"),
  save="Never run out of tail on a long-tail cast-on again. Free calculator: how long a tail to leave for your stitch count and yarn weight.",
  body="""
 <h2>How long a tail for a long-tail cast-on?</h2>
@@ -90,7 +93,8 @@ GUIDES = {
 """),
 
 "knitting/tension-converter": dict(
- pin=("Tension doesn't match?", "New stitch and row counts in seconds", "Cast on 100", "Instead of 110, at your tension"),
+ ex=[('Pattern', '22 sts per 10 cm, cast on 110'), ('Your swatch', '20 sts per 10 cm')],
+ pin=("Tension doesn't match?", "New stitch and row counts in seconds", "Cast on 100", "instead of 110, so it still comes out 50 cm wide"),
  save="Your tension square doesn't match the pattern? Free knitting tension (gauge) converter: new cast-on and row counts so it still comes out the right size.",
  body="""
 <h2>What to do when your tension doesn't match the pattern</h2>
@@ -111,7 +115,8 @@ GUIDES = {
 """),
 
 "knitting/increase-decrease-evenly": dict(
- pin=("Increase evenly across a row", "Written instructions, worked out for you", "(K9, M1) 8 times, K8", "80 to 88 stitches, spaced evenly"),
+ ex=[('On the needle', '80 stitches'), ('Increase', '8, knitting flat')],
+ pin=("Increase evenly across a row", "Written instructions, worked out for you", "(K9, M1) 8 times, K8", "80 stitches become 88, spaced evenly"),
  save="\"Increase 8 stitches evenly across the row\" made easy. Free calculator writes out where to increase or decrease, flat or in the round.",
  body="""
 <h2>How to increase or decrease evenly across a row</h2>
@@ -134,7 +139,8 @@ GUIDES = {
 """),
 
 "knitting/stripes": dict(
- pin=("Plan your stripes", "Even, Fibonacci or random, with a preview", "Repeat every 18 rows", "and how much of each colour you need"),
+ ex=[('Colours', '3'), ('Stripes', 'Even, 6 rows each'), ('Length', '120 rows')],
+ pin=("Plan your stripes", "Even, Fibonacci or random, with a preview", "Repeat every 18 rows", "with a preview and how much of each colour"),
  save="Free stripe generator for knitting. Pick your colours, try even, Fibonacci or random stripes, see a preview and get the row-by-row list.",
  body="""
 <h2>How to plan stripes in knitting</h2>
@@ -154,7 +160,8 @@ GUIDES = {
 """),
 
 "knitting/name-chart": dict(
- pin=("Knit a name", "Free colourwork name chart maker", "ROSE", "Chart and row-by-row instructions"),
+ ex=[('Name', 'ROSE'), ('Colours', 'Pink and charcoal')],
+ pin=("Knit a name", "Free colourwork name chart maker", "Your chart", "plus row-by-row instructions"),
  save="Free name chart maker for knitting: type a name and get a two-colour chart for fair isle or intarsia, sized to your tension, with row-by-row instructions.",
  body="""
 <h2>How to knit a name into a jumper, hat or blanket</h2>
@@ -173,7 +180,8 @@ GUIDES = {
 """),
 
 "knitting/needle-sizes": dict(
- pin=("Needle size chart", "Metric, US and old UK numbers", "4 mm", "is US 6, or old UK 8"),
+ ex=[('Your needle', '4 mm')],
+ pin=("Needle size chart", "Metric, US and old UK numbers", "US 6 or old UK 8", "and it suits DK yarn"),
  save="Knitting needle size conversion chart: metric mm, US sizes and old UK numbers side by side. Handy for vintage patterns and unlabelled needles.",
  body="""
 <h2>Knitting needle sizes: metric, US and old UK</h2>
@@ -198,7 +206,8 @@ GUIDES = {
 """),
 
 "knitting/uk-us-terms": dict(
- pin=("UK ⇄ US knitting terms", "Convert a whole pattern in one go", "Swapped in one go", "Every change highlighted"),
+ ex=[('Paste in', 'A UK knitting pattern')],
+ pin=("UK ⇄ US knitting terms", "Convert a whole pattern in one go", "3 terms changed", "each one highlighted"),
  save="Free UK to US knitting terms converter. Paste a pattern and swap stocking stitch, cast off, moss stitch, tension and more in one go.",
  body="""
 <h2>UK and US knitting terms: what's different</h2>
@@ -228,7 +237,8 @@ GUIDES = {
 """),
 
 "crochet/yarn-swap": dict(
- pin=("Swapping yarn?", "How many balls to buy for your crochet pattern", "Buy 5 balls", "Good match: same thickness"),
+ ex=[("Pattern's yarn", '10 balls of 112 m'), ('Your yarn', '230 m per 100 g')],
+ pin=("Swapping yarn?", "How many balls to buy for your crochet pattern", "Buy 5 balls", "of your yarn. It's a good match: the same thickness."),
  save="Using a different yarn from your crochet pattern? Free yarn substitution calculator: how many balls to buy and whether the thickness matches.",
  body="""
 <h2>How to substitute yarn in a crochet pattern</h2>
@@ -253,7 +263,8 @@ GUIDES = {
 """),
 
 "crochet/stripes": dict(
- pin=("Plan your stripes", "Crochet stripes: even, Fibonacci or random", "Repeat every 18 rows", "and how much of each colour you need"),
+ ex=[('Colours', '3'), ('Stripes', 'Even, 6 rows each'), ('Length', '120 rows')],
+ pin=("Plan your stripes", "Crochet stripes: even, Fibonacci or random", "Repeat every 18 rows", "with a preview and how much of each colour"),
  save="Free stripe generator for crochet blankets and more. Pick colours, try even, Fibonacci or random stripes, see a preview and get the row list.",
  body="""
 <h2>How to plan stripes in crochet</h2>
@@ -273,7 +284,8 @@ GUIDES = {
 """),
 
 "crochet/name-chart": dict(
- pin=("Crochet a name", "Free tapestry crochet name chart maker", "ROSE", "Chart and row-by-row instructions"),
+ ex=[('Name', 'ROSE'), ('Colours', 'Pink and charcoal')],
+ pin=("Crochet a name", "Free tapestry crochet name chart maker", "Your chart", "plus row-by-row instructions"),
  save="Free name chart maker for tapestry crochet: type a name and get a two-colour chart with row-by-row instructions. Works for cross-stitch too.",
  body="""
 <h2>How to crochet a name with a chart</h2>
@@ -294,7 +306,8 @@ GUIDES = {
 """),
 
 "crochet/uk-us-converter": dict(
- pin=("UK ⇄ US crochet terms", "Convert a whole pattern in one go", "Swapped in one go", "Every change highlighted"),
+ ex=[('Paste in', 'A UK crochet pattern')],
+ pin=("UK ⇄ US crochet terms", "Convert a whole pattern in one go", "3 terms changed", "each one highlighted"),
  save="Free UK to US crochet terms converter. Paste a pattern and swap stitch names in one go, so double crochet never gets converted twice.",
  body="""
 <h2>UK and US crochet terms: the difference</h2>
@@ -323,7 +336,8 @@ GUIDES = {
 """),
 
 "crochet/hook-sizes": dict(
- pin=("Crochet hook size chart", "Metric, US letters and old UK numbers", "4 mm", "is US G/6, or old UK 8"),
+ ex=[('Your hook', '4 mm')],
+ pin=("Crochet hook size chart", "Metric, US letters and old UK numbers", "US G/6 or old UK 8", "and it suits DK yarn"),
  save="Crochet hook size conversion chart: metric mm, US letters and old UK numbers side by side. Handy for vintage patterns and unlabelled hooks.",
  body="""
 <h2>Crochet hook sizes: metric, US and old UK</h2>
