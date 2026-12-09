@@ -212,7 +212,7 @@ def page(path, title, desc, body, craft=None, tool=None, tabs="", intro=("Free l
 </dialog>
 
 <footer>
-  <div class="wrap"><b>Make Do &amp; Measure</b><span>Little tools for knitters and makers. <span class="flinks"><button class="linkbtn" type="button" data-fb="feedback">Send feedback</button>{tipfoot}</span></span></div>
+  <div class="wrap"><b>Make Do &amp; Measure</b><span>Little tools for knitters and makers. <span class="flinks"><button class="linkbtn" type="button" data-fb="feedback">Send feedback</button> &middot; <a class="tiplink" href="{root}about/">About &amp; contact</a>{tipfoot}</span></span></div>
 </footer>
 <script src="{root}assets/tools.js?v={JS_V}"></script>
 {beacon}</body>
@@ -373,6 +373,24 @@ page("", f"{SITE}: free tools for knitters and crocheters",
      "Free calculators for UK knitters and crocheters: enough yarn, yarn swaps, cast-on tails, tension, increasing evenly, stripes, needle and hook sizes, UK and US terms and name charts.",
      '<div class="contents">\n' + "\n".join(contents(c) for c in TOOLS) + "\n</div>\n" + DAILY.replace("{cells}", daily_pic()),
      schema={"@context": "https://schema.org", "@type": "WebSite", "name": SITE, "url": BASE, "inLanguage": "en-GB"})
+
+# About & contact: who runs the site, how to get in touch, and the tips and refunds policy (Stripe asks for these on the site).
+EMAIL = "hello@makedoandmeasure.co.uk"
+ABOUT = f"""  <article class="hub about">
+    <h1>About &amp; contact</h1>
+    <h2>What this is</h2>
+    <p>{e(SITE)} is a small website of free tools for knitters and crocheters: yarn calculators, tension and needle size converters, stripe and name chart makers, UK and US terms, and SewDoku, a daily sewing-themed puzzle. Everything on the site is free to use, with no account needed.</p>
+    <h2>Get in touch</h2>
+    <p>Email <a href="mailto:{EMAIL}">{EMAIL}</a>, or use the <button class="linkbtn inline" type="button" data-fb="feedback">feedback form</button>. We aim to reply within a few days.</p>
+    <h2 id="tips">Tips</h2>
+    <p>If a tool has helped you, you can leave a tip through our Ko-fi page. Tips are entirely optional and don't buy anything: every tool stays free whether you tip or not. Ko-fi takes the payment through Stripe or PayPal, so we never see your card details.</p>
+    <h2 id="refunds">Refunds and disputes</h2>
+    <p>Tipped by mistake, or tipped the wrong amount? Email <a href="mailto:{EMAIL}">{EMAIL}</a> within 14 days with the date, the amount and the name or email you used on Ko-fi, and we'll refund it in full to the way you paid. Refunds usually show up within 5 to 10 working days, depending on your bank.</p>
+    <p>If something about a payment doesn't look right, please email us first and we'll sort it out with you. You can still raise a dispute with your bank or card provider at any time.</p>
+    <p>We don't sell goods, so there are no deliveries, returns or cancellations to manage.</p>
+  </article>"""
+page("about", f"About & contact | {SITE}", f"Who runs {SITE}, how to get in touch, and how tips and refunds work.", ABOUT,
+     intro=("About", "Free little tools for knitters and crocheters."))
 
 # 404 page: GitHub Pages serves it at any missing address, so links must be absolute from the site root.
 page("404-tmp", f"Page not found | {SITE}", "That page isn't here.",

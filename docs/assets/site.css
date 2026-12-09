@@ -222,3 +222,8 @@ dialog.fb::backdrop{background:rgba(34,32,42,.55)}
 .tip-ball{flex:none}
 footer .tiplink{color:inherit;text-underline-offset:3px}
 footer .flinks{white-space:nowrap}
+.about{max-width:68ch;font-size:17px}
+.about h1{font-size:clamp(32px,4.5vw,42px);margin:8px 0 16px}
+.about h2{font-size:23px;margin:28px 0 8px}
+.about p{margin:0 0 12px}
+.about .linkbtn.inline{font-weight:700;text-decoration-color:var(--teal);text-decoration-thickness:2px;min-height:0}
