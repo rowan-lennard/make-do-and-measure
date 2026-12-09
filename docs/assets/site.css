@@ -228,3 +228,4 @@ footer .flinks{white-space:nowrap}
 .about p{margin:0 0 12px}
 .about .linkbtn.inline{font-weight:700;text-decoration-color:var(--teal);text-decoration-thickness:2px;min-height:0}
 .tip-ball .tail{stroke:light-dark(var(--dark),var(--pink))}
+.tip-ball .base{stroke:light-dark(var(--dark),#D9607E)}
