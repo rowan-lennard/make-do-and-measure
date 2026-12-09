@@ -151,6 +151,16 @@ main{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;gap
 .badge{display:block;width:max-content;max-width:100%;margin:10px auto 0;background:var(--pink);color:var(--dark);font-weight:800;padding:6px 16px;border-radius:99px}
 .badge[hidden]{display:none}
 .proto{font-size:13px;color:var(--soft);margin:12px 0 0}
+.peek{position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:15;width:min(240px,64vw);background:light-dark(#fff,#25222c);color:var(--ink);border:0;border-radius:20px 20px 0 0;box-shadow:0 -3px 18px rgba(34,32,42,.13);padding:20px 18px calc(12px + env(safe-area-inset-bottom,0px));font:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;touch-action:none;transition:width .25s}
+.peek::before{content:"";position:absolute;top:8px;left:50%;width:36px;height:4px;border-radius:2px;background:var(--line);transform:translateX(-50%)}
+.peek b{font-weight:700;font-size:16px}.peek small{display:none}
+.peek svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.peek.fin{width:min(100%,470px);flex-direction:row-reverse;justify-content:space-between;text-align:left;padding:26px 22px calc(18px + env(safe-area-inset-bottom,0px))}
+.peek.fin b{font:400 23px/1.1 'Young Serif',Georgia,serif;display:block}.peek.fin small{display:block;color:var(--soft);font-size:14px;margin-top:4px}
+.peek:focus-visible{outline:3px solid var(--teal,#0E6E73);outline-offset:-3px}
+body{padding-bottom:84px}body:has(.peek.fin){padding-bottom:130px}
+.pn .next{margin-top:14px;color:var(--soft)}
+.pn .streak{margin:-2px 0 14px;color:var(--soft)}.pn .streak b{color:var(--ink)}.pn .cnt{color:var(--soft);font-size:14px;margin:-2px 0 10px}
 </style>
 </head>
 <body>
@@ -166,7 +176,7 @@ main{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;gap
  <div class="stage">
   <div class="status">
    <span><b id="lbl">Daily No. 1</b><em class="dchip" id="dc"></em></span>
-   <span><span title="Ladders mended"><svg class="i" viewBox="0 0 24 24"><path d="M8 3v18M16 3v18M8 7h8M8 12h8M8 17h8"/></svg><b id="lk">0/0</b></span><span title="Hints used"><svg class="i" viewBox="0 0 24 24"><path d="M12 3.5a5.5 5.5 0 0 1 5.5 5.5c0 2.6-1.7 4.6-4 5.3L12 20.5 10.5 14.3c-2.3-.7-4-2.7-4-5.3A5.5 5.5 0 0 1 12 3.5z"/></svg><b id="hk">0</b></span></span>
+   <span><span title="Ladders mended"><svg class="i" viewBox="0 0 24 24"><path d="M8 3v18M16 3v18M8 7h8M8 12h8M8 17h8"/></svg><b id="lk">0/0</b></span><span title="Lifelines used"><svg class="i" viewBox="0 0 24 24"><path d="M12 3.5a5.5 5.5 0 0 1 5.5 5.5c0 2.6-1.7 4.6-4 5.3L12 20.5 10.5 14.3c-2.3-.7-4-2.7-4-5.3A5.5 5.5 0 0 1 12 3.5z"/></svg><b id="hk">0</b></span></span>
   </div>
   <div class="frame"><div class="bw" id="bw"><svg id="fab" role="img" aria-label="Knitted swatch with ladders. Tap a ladder to pick it, then latch Knit or Purl."></svg><div class="zz" id="zz" hidden><p>Paused</p><button class="btn pri" id="rs">Carry on knitting</button></div></div></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -176,23 +186,26 @@ main{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;gap
    <button class="tl" id="ub"><svg class="i" viewBox="0 0 24 24"><path d="M9 7L5 11l4 4"/><path d="M5 11h9a5 5 0 0 1 0 10h-3" stroke-dasharray="2.6 2.2"/></svg><span>Undo</span></button>
    <button class="tl" id="eb"><svg class="i" viewBox="0 0 24 24"><path d="M5 20.5L17.2 6.2"/><path d="M17.2 6.2c.8-1.1 2.6-.9 2.6.5 0 1-.9 1.5-1.8 1.2"/><path d="M8.6 16.3l2 1.7" stroke-width="3.2"/></svg><span>Unpick</span></button>
    <button class="tl" id="rb"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9l2 3 2-3M13 14h4" /></svg><span>Rules</span></button>
-   <button class="tl" id="hb"><svg class="i" viewBox="0 0 24 24"><path d="M12 3.5a5.5 5.5 0 0 1 5.5 5.5c0 2.6-1.7 4.6-4 5.3L12 20.5 10.5 14.3c-2.3-.7-4-2.7-4-5.3A5.5 5.5 0 0 1 12 3.5z"/><circle cx="12" cy="9" r="1.9" fill="var(--yellow)" stroke="var(--dark)" stroke-width="1.1"/></svg><span>Hint</span></button>
+   <button class="tl" id="hb"><svg class="i" viewBox="0 0 24 24"><path d="M12 3.5a5.5 5.5 0 0 1 5.5 5.5c0 2.6-1.7 4.6-4 5.3L12 20.5 10.5 14.3c-2.3-.7-4-2.7-4-5.3A5.5 5.5 0 0 1 12 3.5z"/><circle cx="12" cy="9" r="1.9" fill="var(--yellow)" stroke="var(--dark)" stroke-width="1.1"/></svg><span>Lifeline</span></button>
   </div>
   <div class="pad" id="pad">
    <button class="sp" id="kb"><svg id="kIco" viewBox="-2 -2 28 28"></svg><span>Knit<small>a V</small></span></button>
    <button class="sp" id="pb"><svg id="pIco" viewBox="-2 -2 28 28"></svg><span>Purl<small>a bump</small></span></button>
   </div>
   <p class="why" id="why" hidden></p>
-  <p class="keys">On a keyboard: arrows pick a ladder, K knit, P purl, Backspace unpick, Z undo, H hint.</p>
+  <p class="keys">On a keyboard: arrows pick a ladder, K knit, P purl, Backspace unpick, Z undo, H lifeline.</p>
  </div>
 </main>
 </div>
 
+<button class="peek" id="peek" type="button" aria-label="Past patterns"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg><span><b id="peekT">Past patterns</b><small id="peekS"></small></span></button>
 <div class="ov" id="menuOv" hidden><div class="pn" role="dialog" aria-modal="true" aria-labelledby="menuH">
  <button class="ib x" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
  <h2 id="menuH">Pick a pattern</h2>
+ <p class="streak" id="streakLine"></p>
  <button class="today" id="todayBtn"><span><strong>Today's pattern</strong><span id="todaySub"></span></span><span class="chip" id="todayChip"></span></button>
  <h3>Past patterns</h3>
+ <p class="cnt">Missed a day? Mend it now and your streak is mended too.</p>
  <div class="days" id="days"></div>
  <div class="links"><button id="howBtn">How to play</button><button id="resetBtn">Start again</button></div>
 </div></div>
@@ -204,10 +217,10 @@ main{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;gap
  <div class="rl"><svg id="howR1" viewBox="0 0 144 24" aria-hidden="true"></svg><div><b>Balanced</b><br><span class="sub" id="howBal"></span></div></div>
  <div class="rl"><svg id="howR2" viewBox="0 0 144 24" aria-hidden="true"></svg><div><b>No three in a line</b><br><span class="sub">Never three of the same stitch side by side, or one above another.</span></div></div>
  <ul>
-  <li>Tap a ladder to pick it. Then press <b>Knit</b> or <b>Purl</b> to latch the loop at the bottom. The loop moves up as you go.</li>
+  <li>Tap a ladder to pick it. Then press <b>Knit</b> or <b>Purl</b> to latch the arched bar at the bottom. The arch moves up as you go.</li>
   <li>To change a stitch, <b>Unpick</b> from the top down, just like the real thing.</li>
   <li>Your stitches have a darker outline, so you can tell them from the original fabric.</li>
-  <li>Nothing tells you you've gone wrong until every ladder is latched. Stuck? A <b>Hint</b> mends one stitch and tells you why.</li>
+  <li>Nothing tells you you've gone wrong until every ladder is latched. Stuck? Throw in a <b>Lifeline</b>: it mends one stitch and tells you why.</li>
   <li>Every pattern has one answer and never needs a guess. Monday is small and gentle, Sunday is big and tricky.</li>
  </ul>
  <div class="row"><button class="btn pri" data-close>Start knitting</button></div>
@@ -219,8 +232,8 @@ main{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;gap
  <p class="sub" id="doneSub"></p>
  <div class="sw" id="doneSw"></div>
  <p class="qn">Your latched stitches are the outlined ones.</p>
- <div class="figs"><div><b id="fT"></b><span>time</span></div><div><b id="fL"></b><span>ladders</span></div><div><b id="fH"></b><span>hints</span></div></div>
- <span class="badge" id="doneBadge" hidden>Invisible mend: no hints!</span>
+ <div class="figs"><div><b id="fT"></b><span>time</span></div><div><b id="fL"></b><span>day streak</span></div><div><b id="fH"></b><span>lifelines</span></div></div>
+ <span class="badge" id="doneBadge" hidden>Invisible mend: no lifelines!</span>
  <div class="row"><button class="btn pri" id="copyBtn">Copy result</button><button class="btn" id="pickBtn">Pick a pattern</button></div>
  <p class="next" id="doneNext"></p>
 </div></div>
@@ -378,10 +391,10 @@ function draw(){
  if(u){ // tint the selected loop's row and column, like SewDoku
   const r=L>=0?L:u.r0;s+=`<rect x="0" y="${r*H}" width="${fw}" height="${H}" fill="${K.dk}" opacity=".12"/><rect x="${u.c*W}" y="0" width="${W}" height="${fh}" fill="${K.dk}" opacity=".12"/>`}
  for(const v of P.runs){const r=loopRow(v);if(r>=0)s+=loopPath(v.c*W+W/2,r*H+H*.55,K)}
- if(u){const r=L>=0?L:u.r0;s+=`<rect x="${u.c*W+1.5}" y="${r*H+1.5}" width="${W-3}" height="${H-3}" rx="4" fill="none" stroke="#fff" stroke-width="5"/><rect x="${u.c*W+1.5}" y="${r*H+1.5}" width="${W-3}" height="${H-3}" rx="4" fill="none" stroke="#0E6E73" stroke-width="3"/>`}
- if(flash){const {ln,r,c}=flash;if(ln){const a=ln[0],b=ln[ln.length-1];s+=`<rect x="${a[1]*W+1}" y="${a[0]*H+1}" width="${(b[1]-a[1]+1)*W-2}" height="${(b[0]-a[0]+1)*H-2}" rx="4" fill="none" stroke="#22202A" stroke-width="3.4"/><rect x="${a[1]*W+1}" y="${a[0]*H+1}" width="${(b[1]-a[1]+1)*W-2}" height="${(b[0]-a[0]+1)*H-2}" rx="4" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 3"/>`}
+ if(u){const r=L>=0?L:u.r0,k=fw/(sv.getBoundingClientRect().width||fw),i=1.5*k;s+=`<rect x="${u.c*W+i}" y="${r*H+i}" width="${W-2*i}" height="${H-2*i}" fill="none" stroke="#0E6E73" stroke-width="3" vector-effect="non-scaling-stroke"/>`}
+ if(flash){const {ln,r,c}=flash;if(ln){const a=ln[0],b=ln[ln.length-1],k=fw/(sv.getBoundingClientRect().width||fw),i=2.5*k;s+=`<rect x="${a[1]*W+i}" y="${a[0]*H+i}" width="${(b[1]-a[1]+1)*W-2*i}" height="${(b[0]-a[0]+1)*H-2*i}" rx="${7*k}" fill="none" stroke="#0E6E73" stroke-width="2.5" stroke-dasharray="7 5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`}
   s+=`<rect class="pulse" x="${c*W}" y="${r*H}" width="${W}" height="${H}" rx="5" fill="none" stroke="var(--pink)" stroke-width="3.4"/>`}
- sv.innerHTML=s;
+ sv.innerHTML=s;updPeek(S.done,S.done?'Swatch mended in '+fmt(S.el):'Past patterns',S.done?(c=>`Streak ${c} day${c==1?'':'s'} · Swipe up for your result and past patterns`)(streaks()[0]):'');
  const done=P.runs.filter(v=>loopRow(v)<0).length;
  $('lk').textContent=`${done}/${P.runs.length}`;$('hk').textContent=S.hints;
  const can=u&&L>=0&&!S.done&&!paused;$('kb').disabled=$('pb').disabled=!can;
@@ -396,7 +409,7 @@ function setCell(r,c,v,rec=true){if(rec)undo.push([r,c,S.cur[r][c],sel]);S.cur[r
 function after(){
  if(flash&&S.cur[flash.r][flash.c]!=-1&&!flash.keep)flash=null;
  if(won()){bank();S.done=1;runFrom=0;clearInterval(tick);save();draw();showTime();setTimeout(finish,600);return}
- if(full())why('Hmm','Every ladder is latched, but something doesn’t follow the rules yet. Unpick and have another look, or try a hint.');
+ if(full())why('Hmm','Every ladder is latched, but something doesn’t follow the rules yet. Unpick and have another look, or try a lifeline.');
  else if(!$('why').hidden&&$('why').textContent.startsWith('Hmm'))$('why').hidden=true;
  const u=P.runs[sel];if(u&&loopRow(u)<0){const m=P.runs.length;for(let k=1;k<m;k++){const j=(sel+k)%m;if(loopRow(P.runs[j])>=0){sel=j;break}}}
  draw()}
@@ -429,12 +442,12 @@ $('hb').onclick=()=>{if(S.done)return;if(paused)pause(false);
  for(const u of P.runs)for(let k=u.r1;k>=u.r0&&!hit;k--)if(g[k][u.c]!=-1&&g[k][u.c]!=P.sol[k][u.c])hit={r:k,c:u.c,u};
  if(hit){let m=0;for(let k=hit.u.r0;k<=hit.r;k++)if(g[k][hit.c]!=-1){setCell(k,hit.c,-1);m++}
   sel=P.runs.indexOf(hit.u);flash={r:hit.r,c:hit.c,keep:1};
-  why('Hint',m>1?`This ${NM(1-P.sol[hit.r][hit.c])} doesn't fit, so I've unpicked the ladder back down to it.`:`This ${NM(1-P.sol[hit.r][hit.c])} doesn't fit, so I've pulled it back out.`)}
+  why('Lifeline',m>1?`This ${NM(1-P.sol[hit.r][hit.c])} doesn't fit, so I've unpicked the ladder back down to it.`:`This ${NM(1-P.sol[hit.r][hit.c])} doesn't fit, so I've pulled it back out.`)}
  else{let best=null;
   const order=P.runs.map((u,i)=>i).sort((a,b)=>(a==sel?-1:0)-(b==sel?-1:0));
   for(const i of order){const u=P.runs[i],L=loopRow(u);if(L<0)continue;const R=reasonFor(g,L,u.c);if(R&&(!best||(!best.R.ln&&R.ln))){best={i,r:L,c:u.c,R};if(R.ln)break}}
   if(!best){const i=P.runs.findIndex(u=>loopRow(u)>=0),u=P.runs[i],L=loopRow(u);best={i,r:L,c:u.c,R:{v:P.sol[L][u.c],msg:`This loop needs a ${NM(P.sol[L][u.c])}. It's worked out from stitches further up, so it's hard to see from here.`}}}
-  sel=best.i;setCell(best.r,best.c,best.R.v);flash={r:best.r,c:best.c,ln:best.R.ln,keep:1};why('Hint',best.R.msg)}
+  sel=best.i;setCell(best.r,best.c,best.R.v);flash={r:best.r,c:best.c,ln:best.R.ln,keep:1};why('Lifeline',best.R.msg)}
  S.hints++;save();clearTimeout(flashT);flashT=setTimeout(()=>{flash=null;draw()},4000);after()};
 
 /* keyboard */
@@ -451,7 +464,9 @@ document.querySelectorAll('.ov').forEach(o=>{o.addEventListener('click',e=>{if(e
 document.addEventListener('keydown',e=>{if(e.key=='Escape'){const o=document.querySelector('.ov:not([hidden])');if(o)closeOv(o)}});
 $('mb').onclick=()=>openOv('menuOv');
 function status(i){const s=store.get('lu-'+i);if(!s)return'';if(s.done)return`Finished in ${fmt(s.el)}`;if(s.cur&&s.el)return'In progress';return''}
+function streaks(){const dn=i=>i==P.idx?!!S.done:!!(store.get('lu-'+i)||{}).done;let i=todayIdx,cur=0,best=0,run=0;if(!dn(i))i--;while(i>=0&&dn(i)){cur++;i--}for(let j=0;j<=todayIdx;j++){run=dn(j)?run+1:0;best=Math.max(best,run)}return[cur,best]}
 function fillMenu(){
+ {const[c,b]=streaks();$('streakLine').innerHTML=`Streak: <b>${c} day${c==1?'':'s'}</b> · Best: <b>${b}</b>`}
  $('todaySub').textContent=`No. ${todayIdx+1}, ${DAYS[todayIdx%7]}, ${LV[todayIdx%7].name}`;
  const st=status(todayIdx);$('todayChip').textContent=st||'Start';
  const list=[];for(let i=todayIdx-1;i>=Math.max(0,todayIdx-14);i--)list.push(i);
@@ -467,16 +482,23 @@ function fillHow(){const K=cols(YARNS[6]);$('howR1').innerHTML=swatch([[0,1,1,0,
 function finish(){
  $('doneSub').textContent=`Daily No. ${P.idx+1}, ${DAYS[P.idx%7]}, ${P.L.name}`;
  $('doneSw').innerHTML=`<svg viewBox="0 0 ${P.n*W} ${P.n*H}">${swatch(S.cur,P.K,'dn',P.given)}</svg>`;
- $('fT').textContent=fmt(S.el);$('fL').textContent=P.runs.length;$('fH').textContent=S.hints;
+ $('fT').textContent=fmt(S.el);$('fL').textContent=streaks()[0];$('fH').textContent=S.hints;
  $('doneBadge').hidden=!!S.hints;
  $('doneNext').innerHTML=P.idx%7==6?'Tomorrow the week starts again with a small one.':`Tomorrow: <b>${LV[(P.idx+1)%7].name}</b>, a little trickier.`;
  $('copyBtn').textContent='Copy result';openOv('doneOv')}
-$('copyBtn').onclick=async()=>{const h=S.hints,t=`Ladder Up No. ${P.idx+1} · ${P.L.name}\n🧶 ${P.n}×${P.n} swatch mended in ${fmt(S.el)}\n${h?`📍 ${h} hint${h==1?'':'s'}`:'✨ invisible mend, no hints'}\nmakedoandmeasure.co.uk`;
+$('copyBtn').onclick=async()=>{const h=S.hints,t=`Ladder Up No. ${P.idx+1} · ${P.L.name}\n🧶 ${P.n}×${P.n} swatch mended in ${fmt(S.el)}\n${h?`🧵 ${h} lifeline${h==1?'':'s'}`:'✨ invisible mend, no lifelines'}\nmakedoandmeasure.co.uk`;
  try{await navigator.clipboard.writeText(t);$('copyBtn').textContent='Copied'}catch(e){toast(t)}};
 
 fillHow();load(todayIdx);
 if(S.done)setTimeout(finish,300);
 else if(!store.get('lu-seen')){store.set('lu-seen',1);openOv('howOv')}
+function peekOpen(){ if(S.done)finish();else openOv('menuOv'); }
+(()=>{const p=document.getElementById('peek');let y0=null,sw=0;
+p.addEventListener('pointerdown',e=>{y0=e.clientY;sw=0});
+p.addEventListener('pointermove',e=>{if(y0!=null&&y0-e.clientY>24&&!sw){sw=1;y0=null;peekOpen()}});
+p.addEventListener('pointerup',()=>{y0=null});
+p.addEventListener('click',()=>{if(sw){sw=0;return}peekOpen()})})();
+function updPeek(fin,title,sub){const p=document.getElementById('peek');p.classList.toggle('fin',!!fin);document.getElementById('peekT').textContent=title;document.getElementById('peekS').textContent=sub||'';p.setAttribute('aria-label',fin?title+'. '+sub:title)}
 }
 </script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6ba941dad64244bcb9a4bd2995ecaea8"}'></script>
