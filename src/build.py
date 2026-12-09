@@ -134,6 +134,7 @@ def page(path, title, desc, body, craft=None, tool=None, tabs="", intro=("Free l
     <nav class="crafts" aria-label="Crafts">
       <a href="{root}knitting/"{cur('knit')}>Knitting</a>
       <a href="{root}crochet/"{cur('crochet')}>Crochet</a>
+      <a href="{root}games/sewdoku/">SewDoku <small>daily puzzle</small></a>
       <a href="{root}#soon">Cross-stitch <small>soon</small></a>
       <a href="{root}#soon">Sewing <small>soon</small></a>
       <a href="{root}#soon">Paper <small>soon</small></a>
@@ -285,9 +286,64 @@ for craft, tools in TOOLS.items():
          f'  <section class="hub"><h1>{label}</h1>\n{grouped_list(craft)}\n  </section>',
          craft, None, "", (label, sub), share=folder)
 
+# SewDoku, the daily puzzle. src/games/sewdoku.html is a whole page of its own (its own look and layout, made to fit a phone screen);
+# the build only adds the address, share tags, icon and visitor counts.
+def game_page(path, src, title, desc, share):
+    url = BASE + path + "/"
+    PAGES.append(url)
+    head = (f'<meta name="description" content="{e(desc)}">\n<link rel="canonical" href="{url}">\n'
+            f'<meta property="og:type" content="website">\n<meta property="og:site_name" content="{e(SITE)}">\n'
+            f'<meta property="og:title" content="{e(title)}">\n<meta property="og:description" content="{e(desc)}">\n'
+            f'<meta property="og:url" content="{url}">\n<meta property="og:image" content="{BASE}assets/share/{share}.png">\n'
+            f'<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+            f'<meta name="twitter:card" content="summary_large_image">\n<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">')
+    if PINTEREST_VERIFY:
+        head += f'\n<meta name="p:domain_verify" content="{e(PINTEREST_VERIFY)}">'
+    beacon = (f"<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{\"token\": \"{e(CF_ANALYTICS_TOKEN)}\"}}'></script>\n"
+              if CF_ANALYTICS_TOKEN else "")
+    doc = (HERE / src).read_text().replace("<!--HEAD-->", head, 1).replace("<!--BEACON-->", beacon, 1)
+    f = OUT / path / "index.html"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(doc)
+
+game_page("games/sewdoku", "games/sewdoku.html", "SewDoku: a daily sewing puzzle",
+          "A new number puzzle every day, cross-stitched onto aida cloth. Notches between squares mean next-door numbers. Free, with hints that explain each move.",
+          "sewdoku")
+
+DAILY = """  <section class="daily">
+    <div class="daily-text">
+      <h2 class="pill">Daily puzzle</h2>
+      <p class="daily-name">SewDoku</p>
+      <p>A new number puzzle every day, cross-stitched onto aida cloth. A notch between two squares means next-door numbers. Gentle on Mondays, fiendish by Saturday.</p>
+      <a class="btn" href="games/sewdoku/">Play today's puzzle</a>
+    </div>
+    <svg class="daily-pic" viewBox="0 0 3 3" aria-hidden="true">{cells}</svg>
+  </section>"""
+
+def daily_pic():
+    """A 3 x 3 corner of a SewDoku board: stamped numbers in ink, the rest cross-stitched in the game's threads."""
+    font = {4: '...#. ..##. .#.#. #..#. ##### ...#. ...#.', 6: '..##. .#... #.... ####. #...# #...# .###.', 7: '##### ....# ...#. ..#.. .#... .#... .#...'}
+    col = {4: '#8CC63F', 6: '#27B5C0', 7: '#4F8BFF'}
+    board = [[5, 0, -7], [-6, 9, 0], [0, -4, 1]]
+    out = ['<rect width="3" height="3" class="cloth"/>', '<path class="grid" d="M1 0V3M2 0V3M0 1H3M0 2H3"/>']
+    for r, row in enumerate(board):
+        for c, v in enumerate(row):
+            if v > 0:
+                out.append(f'<text x="{c + .5}" y="{r + .72}">{v}</text>')
+            elif v < 0:
+                f = font[-v].replace(' ', ''); p = ''; s = 1 / 9
+                for k, ch in enumerate(f):
+                    if ch == '#':
+                        x = c + (2 + k % 5) / 9; y = r + (1 + k // 5) / 9
+                        p += f'M{x+s*.14:.3f} {y+s*.14:.3f}L{x+s*.86:.3f} {y+s*.86:.3f}M{x+s*.86:.3f} {y+s*.14:.3f}L{x+s*.14:.3f} {y+s*.86:.3f}'
+                out.append(f'<path class="st" d="{p}" stroke="{col[-v]}"/>')
+    # a notch: the 5 and the 6 under it are next-door numbers
+    out.append('<path class="notch" d="M.5 .93L.57 1L.5 1.07L.43 1Z"/>')
+    return "".join(out)
+
 page("", f"{SITE}: free tools for knitters and crocheters",
      "Free calculators for UK knitters and crocheters: enough yarn, yarn swaps, cast-on tails, tension, increasing evenly, stripes, needle and hook sizes, UK and US terms and name charts.",
-     '<div class="contents">\n' + "\n".join(contents(c) for c in TOOLS) + "\n</div>",
+     '<div class="contents">\n' + "\n".join(contents(c) for c in TOOLS) + "\n</div>\n" + DAILY.replace("{cells}", daily_pic()),
      schema={"@context": "https://schema.org", "@type": "WebSite", "name": SITE, "url": BASE, "inLanguage": "en-GB"})
 
 # 404 page: GitHub Pages serves it at any missing address, so links must be absolute from the site root.

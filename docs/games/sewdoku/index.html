@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SewDoku: a daily sewing puzzle | Make Do &amp; Measure</title>
+<meta name="description" content="A new number puzzle every day, cross-stitched onto aida cloth. Notches between squares mean next-door numbers. Free, with hints that explain each move.">
+<link rel="canonical" href="https://makedoandmeasure.co.uk/games/sewdoku/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Make Do &amp; Measure">
+<meta property="og:title" content="SewDoku: a daily sewing puzzle">
+<meta property="og:description" content="A new number puzzle every day, cross-stitched onto aida cloth. Notches between squares mean next-door numbers. Free, with hints that explain each move.">
+<meta property="og:url" content="https://makedoandmeasure.co.uk/games/sewdoku/">
+<meta property="og:image" content="https://makedoandmeasure.co.uk/assets/share/sewdoku.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta name="p:domain_verify" content="a1ca922e815964bb3248039beacd6de8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday game, warm and crafty, calm enough for a long sit
+   IDEA a cross-stitch kit on a clean worktable: aida in a birch frame, under the Make Do & Measure yellow tape
+   PICTURE the 9x9 aida board in a birch frame; your numbers cross-stitched in jewel threads, the pattern's in ink
+   COLOUR white page, ink text, yellow tape, teal for anything you can press, pink highlighter only behind dark text
+   TYPE Young Serif headings + Nunito Sans text (matches the site)
+   LAYOUT phone: title bar, board, tools, spool tray in one screen; wide: board left, tools and a 3x3 spool tray right */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#17161c);
+--ink:light-dark(#22202A,#f3f1ee);--soft:light-dark(#57535F,#b6b1bd);
+--teal:light-dark(#0E6E73,#62c6cb);--on-teal:light-dark(#ffffff,#0d1a1b);--yellow:#F2C230;--pink:#FF8FA8;--dark:#22202A;--wash:light-dark(#F7F5F0,#221f28);--rule:light-dark(#E2DEDA,#3b3843);
+--cloth:light-dark(#fffdf9,#1d1a21);--hole:light-dark(#e3ddd4,#38343f);--line:light-dark(#dcd4ce,#3d3846);
+--seam:light-dark(#22202A,#8d8796);--stamp:light-dark(#22202A,#f3f1ee);--sel:var(--teal);
+--tint:light-dark(#F4F2EC,#26232d);--acc:var(--teal);--on:var(--on-teal);
+--w1:light-dark(#efd5a8,#977352);--w2:light-dark(#c8975c,#5e432b);--gold:light-dark(#D9A21B,#F2C230);--bad:light-dark(#c8323c,#ff6874);--panel:light-dark(#ffffff,#1d1b22);
+--d1:light-dark(#FF5C6C,#FF8A96);--d2:light-dark(#FF9142,#FFB27A);--d3:light-dark(#E9AE10,#FFD25C);--d4:light-dark(#8CC63F,#B5E27A);--d5:light-dark(#3DBE8B,#7FDDB4);--d6:light-dark(#27B5C0,#71D8E0);--d7:light-dark(#4F8BFF,#8CB4FF);--d8:light-dark(#9D7BFF,#C2AEFF);--d9:light-dark(#FF6FAE,#FFA3CB);--birch:light-dark(#EBD3A8,#6f5a40);--birch2:light-dark(#DDBF8C,#8a7252);
+--bs:max(270px,min(calc(100vw - 48px),calc(100vh - 286px),560px))}
+@supports (height:100dvh){:root{--bs:max(270px,min(calc(100vw - 48px),calc(100dvh - 286px),560px))}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background-color:var(--bg);color:var(--ink);font:16px/1.5 'Nunito Sans',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation;padding:0}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+</style>
+</head>
+<body>
+
+<style>
+.app{min-height:100%;display:flex;flex-direction:column;align-items:center;gap:10px;max-width:1120px;margin:0 auto;padding:8px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px))}
+header{width:100%;display:flex;align-items:center;gap:6px;height:44px}
+.wm{font:400 27px/1 'Young Serif',Georgia,serif;letter-spacing:-.01em;margin:0 auto 0 0;display:flex;align-items:center;gap:4px}
+.wm svg{width:32px;height:32px;flex:none}
+.pill{display:flex;align-items:center;gap:6px;height:40px;padding:0 14px 0 10px;border-radius:20px;background:var(--wash);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill svg.i{width:20px;height:20px}
+.ib{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;flex:none}
+.ib:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.tape{display:block;width:100vw;max-width:none;height:26px;margin:0 calc(50% - 50vw);flex:none}
+main{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;padding-top:max(0px,min(56px,calc((100dvh - 300px - var(--bs)) * .3)))}
+</style>
+<style>
+.site{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;height:26px;margin-bottom:-4px;font-size:13px;font-weight:700}
+.site a{color:var(--soft);text-decoration:none;display:flex;align-items:center;min-height:26px}
+.site a:hover{color:var(--ink);text-decoration:underline}
+</style>
+<div class="app">
+<nav class="site" aria-label="Make Do &amp; Measure"><a href="../../">← Make Do &amp; Measure tools</a></nav>
+<header>
+  <h1 class="wm"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M22 9c4.5-4 9-.5 6 4.5S15 19 11.5 27.5" fill="none" stroke="var(--pink)" stroke-width="2.4" stroke-linecap="round"/><path d="M5 28L24.5 7.5" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="22.6" cy="9.5" rx=".9" ry="2" transform="rotate(43 22.6 9.5)" fill="var(--bg)"/></svg>SewDoku</h1>
+  <button class="pill" id="tmb" aria-label="Pause or resume"><span id="tmi"><svg class="i" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></span><span id="tm">0:00</span></button>
+  <button class="ib" id="mb" aria-label="Menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke-dasharray="3.2 2.2"/></svg></button>
+</header>
+<svg class="tape" id="tape" aria-hidden="true"></svg>
+
+<style>
+.stage{position:relative;display:flex;flex-direction:column;gap:6px;align-items:center}
+.status{width:100%;display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--soft);font-weight:600;height:24px;gap:8px;padding:0 2px}
+.status>span{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.status b{color:var(--ink)}
+.status svg.i{width:17px;height:17px}
+.status [title]{display:flex;align-items:center;gap:3px}
+.dchip{font-style:normal;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:99px;background:var(--pink);color:var(--dark)}
+.frame{padding:8px;border-radius:12px;background:var(--birch)}
+.bw{position:relative;width:var(--bs);height:var(--bs)}
+.board{--cs:calc(var(--bs) / 9);position:absolute;inset:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:repeat(9,minmax(0,1fr));background:var(--cloth);border-radius:3px;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.c{position:relative;background-color:var(--cloth);background-image:radial-gradient(circle at 0 0,var(--hole) 1px,transparent 1.5px);background-size:11.111% 11.111%;cursor:pointer}
+.board .rw{display:contents}
+.c:focus{outline:none}
+.c:focus-visible{box-shadow:inset 0 0 0 3px var(--sel),0 0 0 3px var(--acc);z-index:2}
+.c.hl{background-color:var(--tint)}
+.c.same{background-color:color-mix(in srgb,var(--t) 20%,var(--cloth))}
+.c.bad{background-color:color-mix(in srgb,var(--bad) 18%,var(--cloth))}
+.c.bad::after{content:"";position:absolute;inset:3px;border:2px dashed var(--bad);border-radius:4px}
+.c.s{box-shadow:inset 0 0 0 3px var(--sel);z-index:2}
+.c b{position:absolute;inset:0;display:grid;place-items:center;font:700 calc(var(--cs) * .56)/1 'Nunito Sans',system-ui,sans-serif;color:var(--stamp)}
+.c em{position:absolute;inset:0;display:grid;place-items:center;font:400 calc(var(--cs) * .6)/1 'Young Serif',Georgia,serif;font-style:normal}
+.c svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:.34;stroke-linecap:round}
+.c svg .u{opacity:.7}
+.nt{position:absolute;inset:4%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font:800 calc(var(--cs) * .25)/1 'Nunito Sans',system-ui,sans-serif}
+.nt span{display:grid;place-items:center}
+.knot{position:absolute;right:7%;top:7%;width:calc(var(--cs) * .18);height:calc(var(--cs) * .18);border-radius:50%;background:var(--yellow);box-shadow:0 0 0 1.2px var(--dark)}
+.fl{animation:fl .65s ease-out}
+@keyframes fl{0%{background-color:color-mix(in srgb,var(--gold) 55%,var(--cloth))}}
+.grd{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.grd .t{stroke:var(--line);stroke-width:1px}.grd .k{stroke:var(--seam);stroke-width:2.5px}
+.ov9{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.ov9 rect{fill:none;stroke:var(--gold);stroke-width:.085;stroke-dasharray:.2 .11;stroke-linecap:round}
+.ov9 .nw{animation:pop .8s ease-out}
+.nts{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.nts path{fill:color-mix(in srgb,var(--ink) 58%,var(--cloth))}
+.bw.p .nts{visibility:hidden}
+@keyframes pop{from{opacity:0;stroke-width:.2}}
+.zz{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:color-mix(in srgb,var(--cloth) 90%,transparent);border-radius:3px;text-align:center;z-index:3;padding:16px}
+.zz[hidden]{display:none}
+.zz p{margin:0;font:400 26px/1.1 'Young Serif',Georgia,serif}
+.bw.p .board .c>*{visibility:hidden}
+.toast{position:fixed;left:50%;top:max(8px,env(safe-area-inset-top,0px));transform:translateX(-50%);width:max-content;max-width:min(92%,420px);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;font-size:15px;font-weight:600;line-height:1.35;z-index:30;pointer-events:none;opacity:0;transition:opacity .25s;box-shadow:0 6px 18px rgba(0,0,0,.25);text-align:center}
+.toast.on{opacity:1}
+</style>
+<main>
+ <div class="stage">
+  <div class="status">
+   <span><b id="lbl">Daily pattern</b><em class="dchip" id="dc"></em></span>
+   <span><span title="Pricked fingers"><svg class="i" viewBox="0 0 24 24"><path d="M11 11l8 9"/><circle cx="8.5" cy="8" r="4" fill="var(--bad)" stroke="none"/></svg><b id="pk">0</b></span><span title="Thimbles used"><svg class="i" viewBox="0 0 24 24"><path d="M6.5 19.5L7.6 10a4.4 4.4 0 0 1 8.8 0l1.1 9.5M5 19.5h14"/></svg><b id="hk">0</b></span></span>
+  </div>
+  <div class="frame"><div class="bw" id="bw"><div class="board" id="bd" role="grid" aria-label="SewDoku board"></div><svg class="grd" viewBox="0 0 9 9" preserveAspectRatio="none" aria-hidden="true"><path class="t" vector-effect="non-scaling-stroke" d="M1 0V9M0 1H9"/><path class="t" vector-effect="non-scaling-stroke" d="M2 0V9M0 2H9"/><path class="t" vector-effect="non-scaling-stroke" d="M4 0V9M0 4H9"/><path class="t" vector-effect="non-scaling-stroke" d="M5 0V9M0 5H9"/><path class="t" vector-effect="non-scaling-stroke" d="M7 0V9M0 7H9"/><path class="t" vector-effect="non-scaling-stroke" d="M8 0V9M0 8H9"/><path class="k" vector-effect="non-scaling-stroke" d="M3 0V9M0 3H9"/><path class="k" vector-effect="non-scaling-stroke" d="M6 0V9M0 6H9"/></svg><svg class="ov9" id="ov9" viewBox="0 0 9 9" aria-hidden="true"></svg><svg class="nts" id="nts" viewBox="0 0 9 9" aria-hidden="true"></svg><div class="zz" id="zz"><p>Threading the needle…</p></div></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+ </div>
+
+<style>
+.side{width:min(100%,calc(var(--bs) + 14px));display:flex;flex-direction:column;gap:8px}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tl{height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:14px;background:var(--bg);border:1.5px solid var(--rule);color:var(--ink);font-size:13px;font-weight:700;white-space:nowrap}
+.tl:hover:not(:disabled){border-color:var(--teal)}
+.tl svg.i{width:22px;height:22px}
+.tl[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--on-teal)}
+.tl:disabled{opacity:.4;cursor:default}
+.tl:active,.sp:active{transform:translateY(1px)}
+.pad{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px;padding:6px;border-radius:20px;background:var(--wash);outline:2px dashed transparent;outline-offset:-4px}
+.pad.bst{outline-color:var(--teal)}
+.sp{height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;border-radius:10px}
+.sp:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.sp svg{width:100%;max-width:34px;height:auto;overflow:visible;transition:transform .15s}
+.pad.bst .sp svg{transform:scale(.8) translateY(4px)}
+.sp small{font-size:13px;font-weight:800;color:var(--ink);line-height:1}
+.sp.out{opacity:.3}
+.sn{font:800 14px 'Nunito Sans',sans-serif;fill:light-dark(#fff,#22202A);text-anchor:middle}.sn.sk{fill:#22202A}
+.keys{display:none}
+@media (min-width:900px) and (min-height:620px){
+ :root{--bs:min(calc(100vw - 480px),calc(100vh - 170px),640px)}
+ main{flex-direction:row;gap:40px;justify-content:center;padding-top:0}
+ .side{width:340px;gap:14px}
+ .tl{height:64px;font-size:14px}
+ .pad{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px}
+ .sp{height:104px;justify-content:center}
+ .sp svg{max-width:58px}
+ .keys{display:block;font-size:13px;color:var(--soft);margin:0;font-weight:600}
+}
+</style>
+ <div class="side">
+  <div class="tools">
+   <button class="tl" id="ub" aria-label="Undo"><svg class="i" viewBox="0 0 24 24"><path d="M9 7L5 11l4 4"/><path d="M5 11h9a5 5 0 0 1 0 10h-3" stroke-dasharray="2.6 2.2"/></svg><span>Undo</span></button>
+   <button class="tl" id="eb" aria-label="Unpick"><svg class="i" viewBox="0 0 24 24"><path d="M4 20l5-5" stroke-width="4"/><path d="M9 15l4-4M13 11l6.5-7M13 11c1.6.6 3.2.3 4.3-.8"/><circle cx="17.6" cy="9.9" r="1.5" fill="var(--bad)" stroke="none"/></svg><span>Unpick</span></button>
+   <button class="tl" id="nb" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M3 19.5h3.5M9.5 19.5H13M16 19.5h3.5"/><path d="M5 15.5L17 5.2"/><ellipse cx="17.8" cy="4.6" rx=".7" ry="1.5" transform="rotate(50 17.8 4.6)" stroke-width="1.2"/></svg><span id="nbl">Basting</span></button>
+   <button class="tl" id="hb" aria-label="Thimble hint"><svg class="i" viewBox="0 0 24 24"><path d="M6.5 19.5L7.6 10a4.4 4.4 0 0 1 8.8 0l1.1 9.5M5 19.5h14"/><g fill="currentColor" stroke="none"><circle cx="10" cy="11" r=".8"/><circle cx="13.5" cy="10.6" r=".8"/><circle cx="11.6" cy="14" r=".8"/><circle cx="14.6" cy="14.2" r=".8"/><circle cx="9.1" cy="15.2" r=".8"/><circle cx="10.6" cy="17.4" r=".8"/><circle cx="13.6" cy="17.4" r=".8"/></g></svg><span>Thimble</span></button>
+  </div>
+  <div class="pad" id="pad"></div>
+  <p class="keys">On a keyboard: Tab to reach the board, arrows move, 1 to 9 stitch, N for basting, Z to undo, H for the thimble, P to pause.</p>
+ </div>
+</main>
+</div>
+
+<style>
+.ov{position:fixed;inset:0;z-index:20;background:rgba(34,32,42,.42);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+.ov[hidden]{display:none}
+@media (min-width:600px){.ov{align-items:center}}
+.pn{width:min(100%,470px);max-height:calc(100% - 12px);overflow:auto;background:var(--bg);color:var(--ink);border-radius:20px;padding:26px 22px 22px;position:relative;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.pn h2{font:400 32px/1.05 'Young Serif',Georgia,serif;letter-spacing:-.01em;margin:0 44px 6px 0;text-wrap:balance}
+.pn h3{font-size:16px;margin:20px 0 8px}
+.pn p{margin:0 0 10px}
+.pn ul{padding-left:20px;margin:8px 0 0}.pn li{margin:7px 0}
+.x{position:absolute;top:12px;right:12px}
+.today{width:100%;display:flex;align-items:center;gap:12px;justify-content:space-between;text-align:left;padding:14px 16px;border-radius:16px;background:var(--teal);color:var(--on-teal);margin-top:14px}
+.today strong{display:block;font:400 22px/1.1 'Young Serif',Georgia,serif}
+.today>span>span{display:block;font-size:14px;opacity:.85;margin-top:2px}
+.chip{flex:none;font-size:13px;font-weight:800;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--on-teal) 22%,transparent);white-space:nowrap}
+.cont{width:100%;display:flex;justify-content:space-between;gap:10px;padding:12px 16px;margin-top:8px;border-radius:14px;background:var(--wash);font-weight:700;text-align:left}
+.cont span{font-variant-numeric:tabular-nums;color:var(--soft)}
+.diffs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.diffs button{text-align:left;padding:12px 14px;border-radius:14px;border:1.5px solid var(--rule);min-height:66px}
+.diffs button:hover{border-color:var(--teal)}
+.diffs strong{display:flex;align-items:center;gap:8px;font:400 18px/1.1 'Young Serif',Georgia,serif}
+.diffs strong i{width:10px;height:10px;border-radius:50%;flex:none}
+.diffs span{display:block;font-size:13px;color:var(--soft);margin-top:4px;line-height:1.3}
+.links{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.links button,.btn{flex:1;min-height:46px;border-radius:999px;background:var(--wash);font-weight:800;font-size:15px;padding:0 16px;white-space:nowrap}
+.btn.pri{background:var(--acc);color:var(--on)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.sub{color:var(--soft);font-weight:600}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;margin:10px 0}
+.figs b{display:block;font:400 30px/1.1 'Young Serif',Georgia,serif;font-variant-numeric:tabular-nums}
+.figs span{font-size:13px;color:var(--soft);font-weight:600}
+.quilt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;width:min(200px,60%);margin:14px auto 6px;padding:5px;border-radius:8px;background:color-mix(in srgb,var(--ink) 14%,transparent)}
+.quilt i{aspect-ratio:1;border-radius:4px;background-color:var(--q);display:grid;place-items:center;font:400 18px/1 'Young Serif',Georgia,serif;font-style:normal;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35);position:relative}
+.quilt i::after{content:"";position:absolute;inset:4px;border:1.5px dashed rgba(255,255,255,.55);border-radius:2px}
+.quilt i.dk{color:#2d2a30;text-shadow:none}.quilt i.dk::after{border-color:rgba(0,0,0,.28)}
+.k1{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.2) 0 4px,transparent 4px 9px)}
+.k2{background-image:radial-gradient(rgba(255,255,255,.34) 1.5px,transparent 2px);background-size:8px 8px}
+.k3{background-image:linear-gradient(90deg,rgba(255,255,255,.2) 50%,transparent 50%),linear-gradient(rgba(255,255,255,.2) 50%,transparent 50%);background-size:10px 10px}
+.k4{background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.12) 0 3px,transparent 3px 8px)}
+.qn,.next,.sm{font-size:13px;color:var(--soft);text-align:center}
+.next{font-size:14px;margin:14px 0 0}.next b{color:var(--ink);font-variant-numeric:tabular-nums}
+.sm{text-align:left;margin-top:14px}
+.pb{text-align:center;font-weight:800}.pb span{background:var(--pink);color:var(--dark);border-radius:99px;padding:3px 12px}
+.shx{width:100%;height:112px;font:15px/1.4 ui-monospace,Menlo,monospace;margin-top:12px;border-radius:10px;padding:10px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink)}
+.set{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+.set b{display:block}.set span{display:block;font-size:14px;color:var(--soft);line-height:1.35}
+.sw{flex:none;width:52px;height:30px;border-radius:15px;background:color-mix(in srgb,var(--ink) 24%,transparent);position:relative;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+.sw[aria-checked=true]{background:var(--acc)}.sw[aria-checked=true]::after{transform:translateX(22px)}
+.dq{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.dq i{aspect-ratio:1;border-radius:5px;border:1.5px dashed color-mix(in srgb,var(--ink) 24%,transparent)}
+.dq i.y{border:0;background-color:var(--q)}
+.dq i.t{outline:2px solid var(--ink);outline-offset:1px}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--soft);margin-top:10px;font-weight:600}
+.lgd span{display:flex;align-items:center;gap:5px}.lgd i{width:12px;height:12px;border-radius:3px;background:var(--q)}
+.bt{width:100%;border-collapse:collapse;font-size:15px}
+.bt td{padding:8px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+.bt td:nth-child(2){color:var(--soft);font-size:14px}
+.bt td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:800}
+.lg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 4px}
+.nex{display:block;width:100%;max-width:300px;margin:4px 0 10px}
+.nex .nc rect{fill:var(--cloth);stroke:var(--line);stroke-width:1.5}
+.nex .nn text{font:700 24px 'Nunito Sans',sans-serif;fill:var(--stamp);text-anchor:middle}
+.nex .nd{fill:color-mix(in srgb,var(--ink) 58%,var(--cloth))}
+.nex .nl text{font:600 13px 'Nunito Sans',sans-serif;fill:var(--soft);text-anchor:middle}
+.lg figure{margin:0;text-align:center;font-size:13px;color:var(--soft);font-weight:600;line-height:1.25}
+.lg .c{--cs:52px;width:52px;height:52px;margin:0 auto 6px;border:1px solid var(--line);border-radius:5px;cursor:default;overflow:hidden}
+</style>
+<div class="ov" id="ov" hidden><div class="pn" id="pn" role="dialog" aria-modal="true" aria-label="SewDoku"></div></div>
+
+<script>
+{
+// ===== ENGINE START =====
+const ALL=0x3FE;
+const pc=m=>{let n=0;while(m){m&=m-1;n++}return n};
+const bits=m=>{const a=[];for(let d=1;d<10;d++)if(m>>d&1)a.push(d);return a};
+const RI=[],CI=[],BI=[];
+for(let i=0;i<81;i++){RI[i]=i/9|0;CI[i]=i%9;BI[i]=(RI[i]/3|0)*3+(CI[i]/3|0)}
+const ROWS=[],COLS=[],BOXES=[];
+for(let k=0;k<9;k++){ROWS.push([]);COLS.push([]);BOXES.push([])}
+for(let i=0;i<81;i++){ROWS[RI[i]].push(i);COLS[CI[i]].push(i);BOXES[BI[i]].push(i)}
+const UNITS=[...ROWS,...COLS,...BOXES];
+const PEERS=[];
+for(let i=0;i<81;i++){const s=new Set([...ROWS[RI[i]],...COLS[CI[i]],...BOXES[BI[i]]]);s.delete(i);PEERS.push([...s])}
+const INTER=[];
+for(const bx of BOXES)for(const ln of [...ROWS,...COLS]){const it=bx.filter(i=>ln.includes(i));if(it.length===3)INTER.push([it,bx.filter(i=>!it.includes(i)),ln.filter(i=>!it.includes(i))])}
+const rng32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const hash=s=>{let h=2166136261;for(let k=0;k<s.length;k++){h^=s.charCodeAt(k);h=Math.imul(h,16777619)}return h>>>0};
+const shuffle=(a,r)=>{for(let k=a.length-1;k>0;k--){const j=r()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a};
+// Notches: a notch between two side-by-side squares means their numbers are next-door (like 4 and 5).
+// No notch means they are not. LK[i] lists each neighbour j of square i as [j, notched?].
+const ORTH=[];for(let i=0;i<81;i++){const a=[];if(CI[i]>0)a.push(i-1);if(CI[i]<8)a.push(i+1);if(RI[i]>0)a.push(i-9);if(RI[i]<8)a.push(i+9);ORTH.push(a)}
+const adj=v=>((1<<(v-1))|(1<<(v+1)))&ALL;
+const linksOf=s=>ORTH.map((a,i)=>a.map(j=>[j,Math.abs(s[i]-s[j])===1]));
+const nfilter=(m,g,i,LK)=>{if(LK)for(const[j,n] of LK[i])if(g[j])m&=n?adj(g[j]):~adj(g[j]);return m};
+// budget caps the work; if it runs out, the answer counts as "not unique" so the clue stays in
+function search(g0,limit,r,LK,budget){
+  const g=g0.slice(),rm=[0,0,0,0,0,0,0,0,0],cm=rm.slice(),bm=rm.slice();
+  for(let i=0;i<81;i++){const v=g[i];if(v){const x=1<<v;if((rm[RI[i]]|cm[CI[i]]|bm[BI[i]])&x)return{n:0,first:null};rm[RI[i]]|=x;cm[CI[i]]|=x;bm[BI[i]]|=x}}
+  let n=0,first=null,nodes=0;
+  const rec=()=>{
+    if(budget&&++nodes>budget){n=limit;return}
+    let bi=-1,bk=10,mk=0;
+    for(let i=0;i<81;i++)if(!g[i]){const m=nfilter(ALL&~(rm[RI[i]]|cm[CI[i]]|bm[BI[i]]),g,i,LK),k=pc(m);if(k<bk){bk=k;bi=i;mk=m;if(k<2)break}}
+    if(bi<0){n++;if(!first)first=g.slice();return}
+    if(!bk)return;
+    const ds=r?shuffle(bits(mk),r):bits(mk),a=RI[bi],c=CI[bi],b=BI[bi];
+    for(const d of ds){const x=1<<d;g[bi]=d;rm[a]|=x;cm[c]|=x;bm[b]|=x;rec();g[bi]=0;rm[a]&=~x;cm[c]&=~x;bm[b]&=~x;if(n>=limit)return}
+  };
+  rec();return{n,first};
+}
+function cands(g,LK){const cd=new Array(81).fill(0);for(let i=0;i<81;i++)if(!g[i]){let m=ALL;for(const q of PEERS[i])if(g[q])m&=~(1<<g[q]);cd[i]=nfilter(m,g,i,LK)}return cd}
+// Can square i be d, given the candidates of its neighbour j and whether they share a notch?
+const arcOK=(d,cj,n)=>n?(cj&adj(d)):(cj&~adj(d)&~(1<<d));
+// Human-style solver. lvl 1: singles, counting notches next to placed numbers.
+// lvl 2: also follows notches between empty squares. lvl 3: also pointing, claiming, naked and hidden pairs.
+function logic(p,lvl,LK){
+  const g=p.slice(),cd=cands(g,LK);
+  const put=(i,d)=>{g[i]=d;cd[i]=0;for(const q of PEERS[i])cd[q]&=~(1<<d);for(const[j,n] of LK[i])if(!g[j])cd[j]&=n?adj(d):~adj(d)};
+  for(let guard=0;guard<600;guard++){
+    let prog=false;
+    for(let i=0;i<81;i++)if(!g[i]){if(!cd[i])return false;if(pc(cd[i])===1){put(i,bits(cd[i])[0]);prog=true}}
+    if(prog)continue;
+    for(const u of UNITS)for(let d=1;d<10;d++){let at=-1,k=0;for(const i of u){if(g[i]===d){k=9;break}if(!g[i]&&cd[i]>>d&1){k++;at=i}}if(k===1){put(at,d);prog=true}}
+    if(prog)continue;
+    if(lvl<2)break;
+    for(let i=0;i<81;i++)if(!g[i])for(const[j,n] of LK[i])if(!g[j]){let ok=0;for(const d of bits(cd[i]))if(arcOK(d,cd[j],n))ok|=1<<d;if(ok!==cd[i]){cd[i]=ok;prog=true}}
+    if(prog)continue;
+    if(lvl<3)break;
+    const el=(i,m)=>{if(!g[i]&&cd[i]&m){cd[i]&=~m;prog=true}};
+    for(const [it,br,lr] of INTER)for(let d=1;d<10;d++){const x=1<<d,h=a=>a.some(i=>!g[i]&&cd[i]&x);if(!h(it))continue;const inB=h(br),inL=h(lr);if(!inB&&inL)lr.forEach(i=>el(i,x));else if(!inL&&inB)br.forEach(i=>el(i,x))}
+    for(const u of UNITS){
+      const e=u.filter(i=>!g[i]);
+      for(let a=0;a<e.length;a++)if(pc(cd[e[a]])===2)for(let b=a+1;b<e.length;b++)if(cd[e[b]]===cd[e[a]]){const m=cd[e[a]];e.forEach(i=>{if(i!==e[a]&&i!==e[b])el(i,m)})}
+      for(let d1=1;d1<9;d1++)for(let d2=d1+1;d2<10;d2++){const p1=e.filter(i=>cd[i]>>d1&1),p2=e.filter(i=>cd[i]>>d2&1);if(p1.length===2&&p2.length===2&&p1[0]===p2[0]&&p1[1]===p2[1]){const m=(1<<d1)|(1<<d2);p1.forEach(i=>{if(cd[i]&~m){cd[i]&=m;prog=true}})}}
+    }
+    if(prog)continue;
+    break;
+  }
+  return g.every(v=>v);
+}
+const grade=(p,LK)=>logic(p,1,LK)?1:logic(p,2,LK)?2:logic(p,3,LK)?3:0;
+// Starting numbers to aim for, and the solving level each puzzle must need
+const TARGET=[22,14,8,0],NEED=[1,1,2,3];
+function make(diff,r){
+  let fb=null;
+  for(let a=0;a<(diff===3?400:40);a++){
+    const sol=search(new Array(81).fill(0),1,r).first,p=sol.slice(),LK=linksOf(sol);
+    let clues=81;
+    for(const i of shuffle([...Array(41).keys()],r)){
+      if(clues<=TARGET[diff])break;
+      const j=80-i,x=p[i],y=p[j];p[i]=0;p[j]=0;
+      if(search(p,2,null,LK,4000).n!==1){p[i]=x;p[j]=y}else clues-=i===j?1:2;
+    }
+    let lv=grade(p,LK);
+    for(const i of shuffle([...Array(41).keys()],r)){
+      if(lv===NEED[diff])break;
+      if(p[i])continue;
+      p[i]=sol[i];p[80-i]=sol[80-i];lv=grade(p,LK);
+      // Skip any clue that would make the puzzle easier than its level
+      if(lv>0&&lv<NEED[diff]){p[i]=0;p[80-i]=0;lv=0}
+    }
+    if(lv===NEED[diff])return{p,s:sol};
+    if(lv&&!fb)fb={p,s:sol};
+  }
+  return fb;
+}
+// ===== ENGINE END =====
+
+const $=s=>document.querySelector(s);
+const DN=['Tacking','Hemming','Quilting','Couture'];
+const DD=['Gentle, with plenty stamped','Steady, a good daily sew','Tricky, follow the notches','Fiendish, for bold needles'];
+const DQ=['var(--d4)','var(--d6)','var(--d8)','var(--d7)'];
+const WD=[1,0,1,1,2,2,3];
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const QC=['#d8463d','#ee8a2e','#f0c23b','#5aa64c','#3b7dd0','#8d59c2','#8a5a3b','#2d2a30','#f3efe8'];
+const EM=['🟥','🟧','🟨','🟩','🟦','🟪','🟫','⬛','⬜'];
+const PAUSE='<svg class="i" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg>';
+const PLAY='<svg class="i" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></svg>';
+const XI='<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const FONT=['','..#.. .##.. ..#.. ..#.. ..#.. ..#.. .###.','.###. #...# ....# ...#. ..#.. .#... #####','##### ...#. ..#.. ...#. ....# #...# .###.','...#. ..##. .#.#. #..#. ##### ...#. ...#.','##### #.... ####. ....# ....# #...# .###.','..##. .#... #.... ####. #...# #...# .###.','##### ....# ...#. ..#.. .#... .#... .#...','.###. #...# #...# .###. #...# #...# .###.','.###. #...# #...# .#### ....# ...#. .##..'].map(s=>s.replace(/ /g,''));
+const XU=[],XT=[];
+FONT.forEach((f,d)=>{let u='',t='';for(let k=0;k<f.length;k++)if(f[k]==='#'){const x=2+k%5,y=1+(k/5|0);u+=`M${x}.14 ${y}.14L${x}.86 ${y}.86`;t+=`M${x}.86 ${y}.14L${x}.14 ${y}.86`}XU[d]=u;XT[d]=t});
+
+const KEY='sewdoku-v1';
+const fresh=()=>({v:1,set:{check:true,match:true,auto:true,plain:false,sound:false},st:{fin:[0,0,0,0],best:[null,null,null,null],daily:{}},slots:{},cur:'daily',seen:0});
+let LK=null,L=fresh(),G=null,sel=-1,notes=false,paused=false,undo=[],flash={},newBox=new Set(),toastT=0,panel=null,ac=null;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(L))}catch(e){}};
+const keyOf=dt=>`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+const utc=k=>{const[a,b,c]=k.split('-').map(Number);return Date.UTC(a,b-1,c)};
+const dayNo=k=>Math.round((utc(k)-Date.UTC(2026,11,6))/864e5)+1;
+const fmt=t=>{const h=t/3600|0,m=(t%3600)/60|0,s=t%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0')};
+const uname=u=>u<9?`row ${u+1}`:u<18?`column ${u-8}`:`the ${BXN[u-18]} box`;
+
+function snd(kind){
+  if(!L.set.sound)return;
+  try{
+    ac=ac||new(window.AudioContext||window.webkitAudioContext)();
+    const t=ac.currentTime,tone=(f,s,dur,type,vol)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,s);g.gain.setValueAtTime(vol||.07,s);g.gain.exponentialRampToValueAtTime(.0008,s+dur);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+dur+.02)};
+    if(kind==='win')[523,659,784,1047].forEach((f,k)=>tone(f,t+k*.12,.5));
+    else if(kind==='bad')tone(170,t,.18,'triangle',.09);
+    else tone(1250,t,.06,'triangle',.05);
+  }catch(e){}
+}
+const buzz=p=>{try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}};
+const tick=()=>{snd();buzz(8)};
+function toast(msg,ms){const el=$('#toast');el.textContent=msg;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),ms||3800)}
+
+const stitch=v=>L.set.plain?`<em style="color:var(--d${v})">${v}</em>`:`<svg viewBox="0 0 9 9" style="color:var(--d${v})" aria-hidden="true"><path class="u" d="${XU[v]}"/><path d="${XT[v]}"/></svg>`;
+function inner(i,v,given,hint,nm){
+  if(given)return`<b>${v}</b>`;
+  if(v)return stitch(v)+(hint?'<i class="knot"></i>':'');
+  if(nm){let s='<div class="nt">';for(let d=1;d<10;d++)s+=`<span style="color:var(--d${d})">${nm>>d&1?d:''}</span>`;return s+'</div>'}
+  return'';
+}
+const LIGHT=new Set([2,3,4,5,6]);
+const spool=d=>`<svg viewBox="0 0 36 46" aria-hidden="true"><rect x="7" y="7" width="22" height="32" rx="2" fill="var(--d${d})"/><path d="M28 34c4 1 5.5 4.5 4 9" fill="none" stroke="var(--d${d})" stroke-width="2" stroke-linecap="round"/><rect x="3" y="2" width="30" height="6" rx="3" fill="var(--birch2)"/><rect x="3" y="38" width="30" height="6" rx="3" fill="var(--birch2)"/><text x="18" y="28" class="sn${LIGHT.has(d)?' sk':''}">${d}</text></svg>`;
+
+// A notch is drawn as a small diamond on the line between two squares
+const dia=(x,y,r)=>`<path d="M${x-r} ${y}L${x} ${y-r*1.15}L${x+r} ${y}L${x} ${y+r*1.15}Z"/>`;
+function notchSVG(sol){let o='';for(let i=0;i<81;i++){if(CI[i]<8&&Math.abs(sol[i]-sol[i+1])===1)o+=dia(CI[i]+1,RI[i]+.5,.11);if(RI[i]<8&&Math.abs(sol[i]-sol[i+9])===1)o+=dia(CI[i]+.5,RI[i]+1,.11)}return o}
+function render(){
+  if(!G)return;
+  const S=L.set,sv=sel>=0?G.v[sel]:0,peer=new Set(sel>=0?PEERS[sel]:[]);
+  const bd=$('#bd'),hadFocus=bd.contains(document.activeElement),tab=sel>=0?sel:40;
+  let h='';
+  for(let i=0;i<81;i++){
+    const v=G.v[i],cl=['c'];let st='';
+    if(peer.has(i))cl.push('hl');
+    if(S.match&&sv&&v===sv){cl.push('same');st=`--t:var(--d${v});`}
+    if(S.check&&v&&!G.p[i]&&v!==G.s[i])cl.push('bad');
+    if(i===sel)cl.push('s');
+    if(flash[i]!=null){cl.push('fl');st+=`animation-delay:${flash[i]}ms;`}
+    if(CI[i]===0)h+='<div class="rw" role="row">';
+    const what=G.p[i]?`${v}, stamped`:v?`${v}, stitched`:G.n[i]?`empty, basting ${bits(G.n[i]).join(' ')}`:'empty';
+    h+=`<div class="${cl.join(' ')}" data-i="${i}"${st?` style="${st}"`:''} role="gridcell" tabindex="${i===tab?0:-1}"${i===sel?' aria-selected="true"':''} aria-label="Row ${RI[i]+1}, column ${CI[i]+1}, ${what}">${inner(i,v,G.p[i],G.h[i],G.n[i])}</div>`;
+    if(CI[i]===8)h+='</div>';
+  }
+  bd.innerHTML=h;flash={};
+  if(hadFocus&&!panel)bd.querySelector(`[data-i="${tab}"]`).focus({preventScroll:true});
+  let o='';
+  for(let b=0;b<9;b++)if(BOXES[b].every(i=>G.v[i]===G.s[i]))o+=`<rect${newBox.has(b)?' class="nw"':''} x="${b%3*3+.05}" y="${(b/3|0)*3+.05}" width="2.9" height="2.9" rx=".1"/>`;
+  $('#ov9').innerHTML=o;newBox.clear();
+  $('#nts').innerHTML=notchSVG(G.s);
+  $('#lbl').textContent=G.k==='daily'?`Daily No. ${G.no}`:'Free pattern';
+  const dc=$('#dc');dc.textContent=DN[G.d];dc.style.setProperty('--q',DQ[G.d]);
+  $('#pk').textContent=G.pr;$('#hk').textContent=G.hi;$('#tm').textContent=fmt(G.t);
+  const cnt=new Array(10).fill(0);for(let i=0;i<81;i++)if(G.v[i])cnt[G.v[i]]++;
+  $('#pad').innerHTML=[1,2,3,4,5,6,7,8,9].map(d=>{const left=9-cnt[d];return`<button class="sp${left<=0?' out':''}" data-d="${d}" aria-label="Thread ${d}, ${left>0?left+' left':'all used'}">${spool(d)}</button>`}).join('');
+  $('#pad').classList.toggle('bst',notes);
+  $('#nb').setAttribute('aria-pressed',String(notes));$('#nbl').textContent=notes?'Basting on':'Basting';
+  $('#ub').disabled=!undo.length||G.done;
+  $('#hb').disabled=$('#eb').disabled=G.done;
+}
+
+function firstEmpty(){let best=-1,bd=99;for(let i=0;i<81;i++)if(!G.v[i]){const d=Math.abs(RI[i]-4)+Math.abs(CI[i]-4);if(d<bd){bd=d;best=i}}return best}
+function build(kind,diff,seed){
+  const {p,s}=make(diff,rng32(hash(seed))),k=keyOf(new Date());
+  return{ver:2,k:kind,date:k,no:dayNo(k),d:diff,p,s,v:p.slice(),n:new Array(81).fill(0),h:new Array(81).fill(0),t:0,pr:0,hi:0,done:false,ord:[]};
+}
+function useSlot(kind){L.cur=kind;G=L.slots[kind];LK=linksOf(G.s);undo=[];notes=false;sel=G.done?-1:firstEmpty();setPause(false);save();render()}
+function busy(fn){const z=$('#zz');z.innerHTML='<p>Threading the needle…</p>';z.hidden=false;setTimeout(fn,30)}
+function startDaily(){
+  const dt=new Date(),k=keyOf(dt),go=()=>{useSlot('daily');if(G.done)openP('win')};
+  if(L.slots.daily&&L.slots.daily.date===k)go();
+  else busy(()=>{L.slots.daily=build('daily',WD[dt.getDay()],'sewdoku-daily-'+k);go()});
+}
+function startFree(d){busy(()=>{L.slots.free=build('free',d,'free-'+Date.now()+'-'+Math.random());useSlot('free')})}
+function setPause(p){
+  if(!G||G.done)p=false;
+  paused=p;$('#bw').classList.toggle('p',p);$('#tmi').innerHTML=p?PLAY:PAUSE;
+  const z=$('#zz');
+  if(p){z.innerHTML='<p>Needle parked</p><button class="btn pri" data-act="resume">Carry on sewing</button>';z.hidden=false}else z.hidden=true;
+}
+
+const tidy=(i,d,u)=>{for(const q of PEERS[i])if(G.n[q]>>d&1){u.q.push([q,G.n[q]]);G.n[q]&=~(1<<d)}};
+function put(d){
+  if(!G||G.done||paused)return;
+  if(sel<0){toast('Pick a square first.');return}
+  const i=sel;
+  if(G.p[i]){toast('That number is stamped on the pattern.');return}
+  if(G.h[i]){toast('The thimble stitched that one for you.');return}
+  if(notes){if(G.v[i])return;undo.push({i,v:0,n:G.n[i],h:0,q:[]});G.n[i]^=1<<d;tick();save();render();return}
+  if(G.v[i]===d)return;
+  const u={i,v:G.v[i],n:G.n[i],h:0,q:[]};
+  G.v[i]=d;G.n[i]=0;
+  if(L.set.auto)tidy(i,d,u);
+  undo.push(u);
+  if(d!==G.s[i]){if(L.set.check){G.pr++;snd('bad');buzz(30)}else tick()}
+  else{tick();after(i)}
+  if(!G.done&&G.v.every(v=>v))toast("Every square is stitched, but a thread or two is wrong. The thimble can find them.",5000);
+  save();render();
+}
+function after(i){
+  [ROWS[RI[i]],COLS[CI[i]],BOXES[BI[i]]].forEach((u,k)=>{
+    if(!u.every(j=>G.v[j]===G.s[j]))return;
+    u.forEach((j,n)=>{flash[j]=n*45});
+    if(k===2){const b=BI[i];if(!G.ord.includes(b))G.ord.push(b);newBox.add(b)}
+  });
+  if(G.v.every((v,j)=>v===G.s[j]))win();
+}
+function win(){
+  G.done=true;sel=-1;notes=false;
+  const st=L.st;st.fin[G.d]++;
+  const nb=st.best[G.d]==null||G.t<st.best[G.d];if(nb)st.best[G.d]=G.t;
+  if(G.k==='daily')st.daily[G.date]={t:G.t,h:G.hi,p:G.pr,d:G.d};
+  for(let b=0;b<9;b++)if(!G.ord.includes(b))G.ord.push(b);
+  for(let j=0;j<81;j++)flash[j]=(RI[j]+CI[j])*40;
+  snd('win');buzz([20,40,20]);save();
+  setTimeout(()=>openP('win',{nb}),1150);
+}
+function erase(){
+  if(!G||G.done||paused||sel<0)return;
+  const i=sel;
+  if(G.p[i]||G.h[i]||(!G.v[i]&&!G.n[i]))return;
+  undo.push({i,v:G.v[i],n:G.n[i],h:0,q:[]});G.v[i]=0;G.n[i]=0;tick();save();render();
+}
+function doUndo(){
+  if(!G||G.done||paused)return;
+  const u=undo.pop();if(!u)return;
+  G.v[u.i]=u.v;G.n[u.i]=u.n;G.h[u.i]=u.h;u.q.forEach(([q,m])=>{G.n[q]=m});sel=u.i;save();render();
+}
+function near(list){if(sel<0)return list[0];let b=list[0],bd=99;for(const i of list){const d=Math.abs(RI[i]-RI[sel])+Math.abs(CI[i]-CI[sel]);if(d<bd){bd=d;b=i}}return b}
+const BXN=['top-left','top-middle','top-right','middle-left','centre','middle-right','bottom-left','bottom-middle','bottom-right'];
+const dirn=(i,j)=>j===i-9?'above':j===i+9?'below':j===i-1?'to its left':'to its right';
+const an=d=>(d===8?'an ':'a ')+d;
+const orList=a=>a.length<2?String(a[0]):a.slice(0,-1).join(', ')+' or '+a[a.length-1];
+// A hidden single: a number with only one possible square left in a row, column or box
+function hidden(g,cd){for(let u=0;u<27;u++)for(let d=1;d<10;d++){let at=-1,k=0;for(const i of UNITS[u]){if(g[i]===d){k=9;break}if(!g[i]&&cd[i]>>d&1){k++;at=i}}if(k===1)return{at,d,u}}return null}
+// One step of harder reasoning on candidates w. Applies the first step that rules something out, and says why.
+function deeper(g,w){
+  for(let i=0;i<81;i++)if(!g[i])for(const[j,n] of LK[i])if(!g[j]){
+    let R=0;for(const d of bits(w[i]))if(!arcOK(d,w[j],n))R|=1<<d;
+    if(R){w[i]&=~R;return{i,kind:'arc',why:n?`This square has a notch with the empty square ${dirn(i,j)}, which can only be ${orList(bits(w[j]))}. So this one can't be ${orList(bits(R))}.`:`There's no notch between this square and the empty one ${dirn(i,j)}, which can only be ${orList(bits(w[j]))}. So this one can't be ${orList(bits(R))}.`}}
+  }
+  for(const [it,br,lr] of INTER)for(let d=1;d<10;d++){
+    const x=1<<d,h=a=>a.some(i=>!g[i]&&w[i]&x);if(!h(it))continue;
+    const box=`the ${BXN[BI[it[0]]]} box`,line=RI[it[0]]===RI[it[1]]?`row ${RI[it[0]]+1}`:`column ${CI[it[0]]+1}`,inB=h(br),inL=h(lr);
+    if(!inB&&inL){lr.forEach(i=>{if(!g[i])w[i]&=~x});return{kind:'unit',why:`Every square that could be ${an(d)} in ${box} sits in ${line}, so nowhere else in ${line} can be ${an(d)}.`}}
+    if(!inL&&inB){br.forEach(i=>{if(!g[i])w[i]&=~x});return{kind:'unit',why:`Every square that could be ${an(d)} in ${line} sits in ${box}, so nowhere else in that box can be ${an(d)}.`}}
+  }
+  for(let u=0;u<27;u++){
+    const e=UNITS[u].filter(i=>!g[i]);
+    for(let a=0;a<e.length;a++)if(pc(w[e[a]])===2)for(let b=a+1;b<e.length;b++)if(w[e[b]]===w[e[a]]){
+      const m=w[e[a]];if(!e.some(i=>i!==e[a]&&i!==e[b]&&w[i]&m))continue;
+      e.forEach(i=>{if(i!==e[a]&&i!==e[b])w[i]&=~m});
+      const [x,y]=bits(m);return{kind:'unit',why:`Two squares in ${uname(u)} can only be ${x} or ${y}, so those two numbers are used up there.`}
+    }
+    for(let d1=1;d1<9;d1++)for(let d2=d1+1;d2<10;d2++){
+      const p1=e.filter(i=>w[i]>>d1&1),p2=e.filter(i=>w[i]>>d2&1),m=(1<<d1)|(1<<d2);
+      if(p1.length===2&&p2.length===2&&p1[0]===p2[0]&&p1[1]===p2[1]&&p1.some(i=>w[i]&~m)){p1.forEach(i=>{w[i]&=m});return{kind:'unit',why:`In ${uname(u)}, the ${d1} and the ${d2} can only go in the same two squares, so those two squares can't hold anything else.`}}
+    }
+  }
+  return null;
+}
+function hint(){
+  if(!G||G.done||paused)return;
+  const wr=[];for(let i=0;i<81;i++)if(G.v[i]&&G.v[i]!==G.s[i])wr.push(i);
+  const g=G.v.map((v,i)=>v===G.s[i]?v:0),plain=cands(g,null),cd=cands(g,LK);
+  let pick=-1,why='';
+  const choose=list=>list.includes(sel)?sel:near(list);
+  if(wr.length){pick=choose(wr);why=`That ${G.v[pick]} was the wrong thread here, so the thimble re-stitched it.`}
+  // 1. Plain Sudoku moves first
+  if(pick<0){const ns=[];for(let i=0;i<81;i++)if(!g[i]&&pc(plain[i])===1)ns.push(i);if(ns.length){pick=choose(ns);why=`Every other thread is already in this square's row, column or box, so it can only be ${G.s[pick]}.`}}
+  if(pick<0){const h=hidden(g,plain);if(h){pick=h.at;why=`The ${h.d} has only one place left in ${uname(h.u)}.`}}
+  // 2. Notches next to numbers already sewn
+  if(pick<0){const ns=[];for(let i=0;i<81;i++)if(!g[i]&&pc(cd[i])===1)ns.push(i);if(ns.length){
+    pick=choose(ns);const d=G.s[pick],facts=[];
+    for(const[j,n] of LK[pick])if(g[j]){
+      if(n)facts.push(`has a notch with the ${g[j]} ${dirn(pick,j)}, so it must be ${orList(bits(adj(g[j])))}.`);
+      else if(plain[pick]&adj(g[j]))facts.push(`has no notch with the ${g[j]} ${dirn(pick,j)}, so it can't be ${orList(bits(adj(g[j])&plain[pick]))}.`);
+    }
+    why=facts.map((f,k)=>(k?'It ':'This square ')+f).join(' ')+` Its row, column and box rule out the rest, so it's ${an(d)}.`;
+  }}
+  if(pick<0){const h=hidden(g,cd);if(h){pick=h.at;why=`Counting the notches, the ${h.d} has only one place left in ${uname(h.u)}.`}}
+  // 3. Harder steps, one at a time, until a square is down to one thread
+  if(pick<0){
+    const w=cd.slice();
+    for(let n=0;n<200&&pick<0;n++){
+      const st=deeper(g,w);if(!st)break;
+      const one=[];for(let i=0;i<81;i++)if(!g[i]&&pc(w[i])===1)one.push(i);
+      if(st.kind==='arc'&&one.includes(st.i)){pick=st.i;why=`${st.why} That leaves ${an(G.s[pick])}.`}
+      else if(one.length){pick=choose(one);why=st.kind==='unit'?`${st.why} That leaves only ${an(G.s[pick])} for this square.`:`Following the notches between empty squares leaves only ${an(G.s[pick])} here.`}
+      else{const h=hidden(g,w);if(h){pick=h.at;why=st.kind==='unit'?`${st.why} Now the ${h.d} has only one place left in ${uname(h.u)}.`:`Following the notches between empty squares, the ${h.d} has only one place left in ${uname(h.u)}.`}}
+    }
+  }
+  if(pick<0){let bk=10;for(let i=0;i<81;i++)if(!g[i]&&pc(cd[i])<bk){bk=pc(cd[i]);pick=i}why='No easy stitch left, so the thimble pushed this one through for you.'}
+  if(pick<0)return;
+  const i=pick,d=G.s[i],u={i,v:G.v[i],n:G.n[i],h:0,q:[]};
+  G.hi++;G.v[i]=d;G.n[i]=0;G.h[i]=1;if(L.set.auto)tidy(i,d,u);undo.push(u);sel=i;
+  tick();toast(why,Math.max(5200,why.length*65));after(i);save();render();
+}
+
+function streaks(){
+  const D=L.st.daily,dt=new Date();let cur=0;
+  if(!D[keyOf(dt)])dt.setDate(dt.getDate()-1);
+  while(D[keyOf(dt)]){cur++;dt.setDate(dt.getDate()-1)}
+  let best=0,run=0,prev=null;
+  for(const k of Object.keys(D).sort()){const t=utc(k);run=prev!=null&&t-prev===864e5?run+1:1;best=Math.max(best,run);prev=t}
+  return[cur,Math.max(best,cur)];
+}
+function shareText(){
+  const head=G.k==='daily'?`SewDoku No. ${G.no}, ${DN[G.d]}`:`SewDoku, ${DN[G.d]}`;
+  const line=`🧵 ${fmt(G.t)} · ${G.hi} thimble${G.hi===1?'':'s'} · ${G.pr} prick${G.pr===1?'':'s'}`;
+  const q=[0,1,2].map(r=>[0,1,2].map(c=>EM[Math.max(0,G.ord.indexOf(r*3+c))]).join('')).join('\n');
+  return`${head}\n${line}\n${q}\nmakedoandmeasure.co.uk/games/sewdoku`;
+}
+function share(btn){
+  const txt=shareText();
+  const fallback=()=>{const w=$('#shw');w.innerHTML='<textarea class="shx" readonly></textarea><p class="sm">Copying is blocked here, so select the text and copy it yourself.</p>';const ta=w.querySelector('textarea');ta.value=txt;ta.focus();ta.select()};
+  try{navigator.clipboard.writeText(txt).then(()=>{btn.textContent='Copied';setTimeout(()=>{btn.textContent='Copy result'},2000)},fallback)}catch(e){fallback()}
+}
+
+const VIEWS={
+  menu(){
+    const dt=new Date(),k=keyOf(dt),dd=WD[dt.getDay()],D=L.slots.daily&&L.slots.daily.date===k?L.slots.daily:null,F=L.slots.free,R=L.st.daily[k];
+    const chip=R?`Finished in ${fmt(R.t)}`:D&&D.v.some((v,i)=>v&&!D.p[i])?'In progress':'Ready';
+    return`<h2>Pick a pattern</h2>
+<button class="today" data-act="daily"><span><strong>Today's pattern</strong><span>No. ${dayNo(k)}, ${DAYS[dt.getDay()]}, ${DN[dd]}</span></span><span class="chip">${chip}</span></button>
+${F&&!F.done&&L.cur!=='free'?`<button class="cont" data-act="free">Carry on with your ${DN[F.d]} pattern<span>${fmt(F.t)}</span></button>`:''}
+<h3>Start a new pattern</h3>
+<div class="diffs">${DN.map((n,j)=>`<button data-act="new" data-d="${j}"><strong><i style="background:${DQ[j]}"></i>${n}</strong><span>${DD[j]}</span></button>`).join('')}</div>
+<div class="links"><button data-act="how">How to play</button><button data-act="stats">Stats</button><button data-act="settings">Settings</button></div>`;
+  },
+  how(){
+    const cells=[['<b>5</b>','Stamped, fixed'],[stitch(7),'Your stitch'],[stitch(3)+'<i class="knot"></i>','Thimble stitch'],[inner(0,0,0,0,2|16|512),'Basting']];
+    return`<h2>How to play</h2>
+<p>Fill the cloth so every row, column and 3 × 3 box holds each thread from 1 to 9 exactly once.</p>
+<p><b>Notches</b> are the twist. A notch on the line between two squares means their numbers are next-door, like 4 and 5 or 8 and 9. No notch means they aren't. Every notch is shown, so the gaps are clues too.</p>
+<svg class="nex" viewBox="0 0 300 74" role="img" aria-label="A 4 and a 5 with a notch between them. A 4 and a 7 with no notch."><g class="nc"><rect x="6" y="4" width="44" height="44"/><rect x="50" y="4" width="44" height="44"/><rect x="170" y="4" width="44" height="44"/><rect x="214" y="4" width="44" height="44"/></g><g class="nn"><text x="28" y="35">4</text><text x="72" y="35">5</text><text x="192" y="35">4</text><text x="236" y="35">7</text></g><path class="nd" d="M44.5 26L50 19.7L55.5 26L50 32.3Z"/><g class="nl"><text x="50" y="68">Notch: next-door</text><text x="214" y="68">No notch: not next-door</text></g></svg>
+<div class="lg">${cells.map(([h,t])=>`<figure><div class="c">${h}</div>${t}</figure>`).join('')}</div>
+<ul>
+<li><b>Stitch</b> by tapping a square, then a spool. A spool fades once all nine of its threads are sewn.</li>
+<li><b>Basting</b> tacks in small notes for threads that might fit. Tap it again to go back to stitching.</li>
+<li><b>Unpick</b> takes a stitch out with the seam ripper. <b>Undo</b> steps back one move.</li>
+<li><b>Thimble</b> sews one square for you and tells you why it had to be that thread. It marks the stitch with a yellow French knot.</li>
+<li><b>Pricks</b> count wrong stitches while checking is on in Settings.</li>
+<li>Finish a box and it gets a gold backstitch border. Finish the cloth for a patchwork quilt you can share.</li>
+<li><b>Today's pattern</b> is the same for everyone and changes at midnight. Mondays are Tacking, Saturdays are Couture.</li>
+</ul>`;
+  },
+  stats(){
+    const st=L.st,fin=st.fin.reduce((a,b)=>a+b,0),[cur,best]=streaks();
+    let q='';
+    for(let j=27;j>=0;j--){const dt=new Date();dt.setDate(dt.getDate()-j);const k=keyOf(dt),r=st.daily[k];q+=`<i class="${r?'y k'+(utc(k)/864e5%5):''}${j===0?' t':''}"${r?` style="--q:${DQ[r.d]}"`:''} title="${k}${r?', '+DN[r.d]+' in '+fmt(r.t):''}"></i>`}
+    return`<h2>Your stats</h2>
+<div class="figs"><div><b>${fin}</b><span>finished</span></div><div><b>${cur}</b><span>day streak</span></div><div><b>${best}</b><span>best streak</span></div></div>
+<h3>Daily quilt, last four weeks</h3>
+<div class="dq">${q}</div>
+<div class="lgd">${DN.map((n,j)=>`<span><i style="--q:${DQ[j]}"></i>${n}</span>`).join('')}</div>
+<h3>Best times</h3>
+<table class="bt"><tbody>${DN.map((n,j)=>`<tr><td>${n}</td><td>${st.fin[j]} finished</td><td>${st.best[j]==null?'–':fmt(st.best[j])}</td></tr>`).join('')}</tbody></table>`;
+  },
+  settings(){
+    const rows=[['check','Check stitches as I go','Wrong stitches show in red and prick your finger.'],['match','Highlight matching threads','Tint every square sewn in the same thread as the one you pick.'],['auto','Tidy basting','Pull out basting notes that a new stitch rules out.'],['plain','Plain numbers','Show your stitches as printed numbers instead of cross-stitch.'],['sound','Sound','A soft click with each stitch.']];
+    return`<h2>Settings</h2>${rows.map(([k,t,s])=>`<div class="set"><div><b>${t}</b><span>${s}</span></div><button class="sw" role="switch" aria-checked="${!!L.set[k]}" aria-label="${t}" data-act="set" data-k="${k}"></button></div>`).join('')}<p class="sm">Your progress and stats are kept in this browser only.</p>`;
+  },
+  confirm(o){
+    const F=L.slots.free;
+    return`<h2>Start a fresh ${DN[o.d]} pattern?</h2><p>Your ${DN[F.d]} pattern in progress (${fmt(F.t)}) will be unpicked. Today's daily pattern is kept.</p><div class="row"><button class="btn pri" data-act="go" data-d="${o.d}">Start fresh</button><button class="btn" data-act="menu">Keep it</button></div>`;
+  },
+  win(o){
+    const daily=G.k==='daily';
+    return`<h2>Pattern finished</h2><p class="sub">${daily?`Daily No. ${G.no}, ${DN[G.d]}`:`${DN[G.d]} pattern`}</p>
+<div class="quilt">${[0,1,2,3,4,5,6,7,8].map(b=>{const n=Math.max(0,G.ord.indexOf(b));return`<i class="k${b%5}${n===2||n===8?' dk':''}" style="--q:${QC[n]}">${n+1}</i>`}).join('')}</div>
+<p class="qn">Each patch is one box, coloured by the order you finished it.</p>
+<div class="figs"><div><b>${fmt(G.t)}</b><span>time</span></div><div><b>${G.hi}</b><span>${G.hi===1?'thimble':'thimbles'}</span></div><div><b>${G.pr}</b><span>${G.pr===1?'prick':'pricks'}</span></div></div>
+${o.nb?`<p class="pb"><span>New best time for ${DN[G.d]}.</span></p>`:''}
+<div class="row"><button class="btn pri" data-act="share">Copy result</button><button class="btn" data-act="menu">New pattern</button></div>
+<div id="shw"></div>
+${daily?`<p class="next">Next daily pattern in <b id="cd">–</b></p>`:''}`;
+  }
+};
+function updCd(){const cd=$('#cd');if(cd){const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);cd.textContent=fmt(Math.round((m-n)/1000))}}
+let opener=null;
+function openP(view,o){if(!panel)opener=document.activeElement;panel=view;$('.app').inert=true;$('#toast').classList.remove('on');const pn=$('#pn');pn.innerHTML=`<button class="ib x" data-act="close" aria-label="Close">${XI}</button>`+VIEWS[view](o||{});$('#ov').hidden=false;pn.scrollTop=0;updCd();pn.querySelector('.x').focus({preventScroll:true})}
+function closeP(){
+  panel=null;$('#ov').hidden=true;$('.app').inert=false;render();
+  const back=opener&&opener.isConnected&&opener!==document.body?opener:G&&!G.done?$(`#bd [data-i="${sel>=0?sel:40}"]`):$('#mb');
+  opener=null;if(back)back.focus({preventScroll:true});
+}
+
+const ACT={
+  close:closeP,resume:()=>setPause(false),menu:()=>openP('menu'),how:()=>openP('how'),stats:()=>openP('stats'),settings:()=>openP('settings'),
+  daily:()=>{closeP();if(L.cur==='daily'&&G&&G.date===keyOf(new Date())){if(G.done)openP('win');return}startDaily()},
+  free:()=>{closeP();useSlot('free')},
+  new:(a,d)=>{const F=L.slots.free;if(F&&!F.done&&F.v.some((v,i)=>v&&!F.p[i]))openP('confirm',{d});else{closeP();startFree(d)}},
+  go:(a,d)=>{closeP();startFree(d)},
+  share:a=>share(a),
+  set:a=>{const k=a.dataset.k;L.set[k]=!L.set[k];a.setAttribute('aria-checked',String(L.set[k]));save();render();if(k==='sound')snd()}
+};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;const f=ACT[a.dataset.act];if(f)f(a,+a.dataset.d)});
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeP()});
+$('#bd').addEventListener('pointerdown',e=>{const c=e.target.closest('.c');if(!c||paused||!G)return;sel=+c.dataset.i;render()});
+$('#bd').addEventListener('focusin',e=>{const c=e.target.closest('.c');if(!c||paused||!G)return;const i=+c.dataset.i;if(i!==sel){sel=i;render()}});
+$('#pad').addEventListener('click',e=>{const b=e.target.closest('.sp');if(b)put(+b.dataset.d)});
+$('#ub').addEventListener('click',doUndo);
+$('#eb').addEventListener('click',erase);
+$('#nb').addEventListener('click',()=>{if(G&&!G.done){notes=!notes;render()}});
+$('#hb').addEventListener('click',hint);
+$('#tmb').addEventListener('click',()=>setPause(!paused));
+$('#mb').addEventListener('click',()=>openP('menu'));
+document.addEventListener('keydown',e=>{
+  if(panel){
+    if(e.key==='Escape')closeP();
+    else if(e.key==='Tab'){
+      // Keep Tab inside the open panel, wrapping from last to first and back
+      const f=[...$('#pn').querySelectorAll('button,textarea,[href],[tabindex]:not([tabindex="-1"])')].filter(x=>!x.disabled&&x.offsetParent!==null);
+      if(!f.length)return;
+      const a=f.indexOf(document.activeElement);
+      if(e.shiftKey&&a<=0){f[f.length-1].focus();e.preventDefault()}
+      else if(!e.shiftKey&&(a===-1||a===f.length-1)){f[0].focus();e.preventDefault()}
+    }
+    return;
+  }
+  if(e.metaKey||e.altKey)return;
+  const k=e.key;
+  if(e.ctrlKey){if(k==='z'){doUndo();e.preventDefault()}return}
+  if(/^[1-9]$/.test(k))put(+k);
+  else if(k==='Backspace'||k==='Delete'||k==='0')erase();
+  else if(k.startsWith('Arrow')){if(!G||paused)return;if(sel<0)sel=40;else{const r=RI[sel],c=CI[sel];sel=k==='ArrowUp'?(r+8)%9*9+c:k==='ArrowDown'?(r+1)%9*9+c:k==='ArrowLeft'?r*9+(c+8)%9:r*9+(c+1)%9}render()}
+  else if(k==='n'||k==='N'){if(G&&!G.done){notes=!notes;render()}}
+  else if(k==='z'||k==='Z')doUndo();
+  else if(k==='h'||k==='H')hint();
+  else if(k==='p'||k==='P'||(k===' '&&!e.target.closest('button')))setPause(!paused);
+  else return;
+  e.preventDefault();
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&G&&!G.done&&!panel)setPause(true)});
+setInterval(()=>{
+  if(G&&!G.done&&!paused&&!panel&&!document.hidden){G.t++;$('#tm').textContent=fmt(G.t);if(G.t%5===0)save()}
+  updCd();
+},1000);
+
+/* The yellow tape measure under the header, drawn like the site's */
+const tape=$('#tape');
+function drawTape(){const W=tape.clientWidth,H=tape.clientHeight,cm=Math.max(36,Math.min(50,W/28));let t='';
+  for(let i=0,x=0;x<W;i++,x=i*cm/10){const big=i%10===0,mid=i%5===0;t+=`<line x1="${x}" y1="0" x2="${x}" y2="${big?12:mid?8:5}" stroke="#22202A" stroke-width="${big?1.5:1}"/>`;if(big&&i>0)t+=`<text x="${x-4}" y="${H-5}" text-anchor="end" font-size="11" font-family="Nunito Sans,sans-serif" font-weight="700" fill="#22202A">${i/10}</text>`}
+  tape.innerHTML=`<rect width="${W}" height="${H}" fill="#F2C230"/>${t}`}
+/* Shrink the board if the tools or spools would drop off the bottom of a short screen */
+function fit(){
+  const r=document.documentElement;r.style.removeProperty('--bs');
+  const over=r.scrollHeight-window.innerHeight;
+  if(over>0){const cur=$('#bw').offsetWidth;r.style.setProperty('--bs',Math.max(220,cur-over-2)+'px')}
+}
+function relayout(){drawTape();fit()}
+addEventListener('resize',relayout);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+
+function boot(data){
+  try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1)L=s}catch(e){}
+  if(data&&data.L&&data.L.v===1)L=data.L;
+  L.set=Object.assign(fresh().set,L.set||{});L.slots=L.slots||{};
+  const k=keyOf(new Date());
+  if(L.slots.daily&&L.slots.daily.date!==k)delete L.slots.daily;
+  for(const sk of ['daily','free'])if(L.slots[sk]&&L.slots[sk].ver!==2)delete L.slots[sk];
+  const F=L.slots.free,D=L.slots.daily,first=!L.seen;L.seen=1;
+  if(L.cur==='free'&&F&&!F.done)useSlot('free');
+  else if(!D||!D.done)startDaily();
+  else if(F&&!F.done)useSlot('free');
+  else{startFree(1);setTimeout(()=>toast("Today's pattern is finished, so here's a fresh Hemming one."),400)}
+  relayout();
+  if(first)setTimeout(()=>toast('Tap a square, then a spool to stitch it. A notch between two squares means next-door numbers, like 4 and 5.',6000),500);
+}
+boot({});
+}
+</script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6ba941dad64244bcb9a4bd2995ecaea8"}'></script>
+</body>
+</html>
