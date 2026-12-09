@@ -270,7 +270,16 @@ main{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;jus
 .cnt{margin:4px 0 0;color:var(--soft);font-weight:600}.cnt b{color:var(--ink)}
 .bt td:first-child b{font-weight:800}
 .lg .c{--cs:52px;width:52px;height:52px;margin:0 auto 6px;border:1px solid var(--line);border-radius:5px;cursor:default;overflow:hidden}
+.peek{position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:15;width:min(240px,64vw);background:light-dark(#fff,#25222c);color:var(--ink);border:0;border-radius:20px 20px 0 0;box-shadow:0 -3px 18px rgba(34,32,42,.13);padding:20px 18px calc(12px + env(safe-area-inset-bottom,0px));font:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;touch-action:none;transition:width .25s}
+.peek::before{content:"";position:absolute;top:8px;left:50%;width:36px;height:4px;border-radius:2px;background:var(--line);transform:translateX(-50%)}
+.peek b{font-weight:700;font-size:16px}.peek small{display:none}
+.peek svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.peek.fin{width:min(100%,470px);flex-direction:row-reverse;justify-content:space-between;text-align:left;padding:26px 22px calc(18px + env(safe-area-inset-bottom,0px))}
+.peek.fin b{font:400 23px/1.1 'Young Serif',Georgia,serif;display:block}.peek.fin small{display:block;color:var(--soft);font-size:14px;margin-top:4px}
+.peek:focus-visible{outline:3px solid var(--teal,#0E6E73);outline-offset:-3px}
+body{padding-bottom:84px}body:has(.peek.fin){padding-bottom:130px}
 </style>
+<button class="peek" id="peek" type="button" aria-label="Stats &amp; past days"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg><span><b id="peekT">Stats &amp; past days</b><small id="peekS"></small></span></button>
 <div class="ov" id="ov" hidden><div class="pn" id="pn" role="dialog" aria-modal="true" aria-label="SewDoku"></div></div>
 
 <script>
@@ -432,7 +441,7 @@ const spool=d=>`<svg viewBox="0 0 36 46" aria-hidden="true"><rect x="7" y="7" wi
 // A notch is drawn as a small diamond on the line between two squares
 const dia=(x,y,r)=>`<path d="M${x-r} ${y}L${x} ${y-r*1.15}L${x+r} ${y}L${x} ${y+r*1.15}Z"/>`;
 function notchSVG(sol){let o='';for(let i=0;i<81;i++){if(CI[i]<8&&Math.abs(sol[i]-sol[i+1])===1)o+=dia(CI[i]+1,RI[i]+.5,.11);if(RI[i]<8&&Math.abs(sol[i]-sol[i+9])===1)o+=dia(CI[i]+.5,RI[i]+1,.11)}return o}
-function render(){
+function render(){if(G){const c=G.done?streaks()[0]:0;updPeek(G.done,G.done?'Pattern finished in '+fmt(G.t):'Stats & past days',G.done?'Streak '+c+' day'+(c==1?'':'s')+' · Swipe up for stats and past days':'')}
   if(!G)return;
   const S=L.set,sv=sel>=0?G.v[sel]:0,peer=new Set(sel>=0?PEERS[sel]:[]);
   const bd=$('#bd'),hadFocus=bd.contains(document.activeElement),tab=sel>=0?sel:40;
@@ -828,6 +837,13 @@ function boot(data){
   if(first)setTimeout(()=>toast('Tap a square, then a spool to stitch it. A notch between two squares means next-door numbers, like 4 and 5.',6000),500);
 }
 boot({});
+function peekOpen(){ if(G&&G.done)openP('win');else openP('menu'); }
+(()=>{const p=document.getElementById('peek');let y0=null,sw=0;
+p.addEventListener('pointerdown',e=>{y0=e.clientY;sw=0});
+p.addEventListener('pointermove',e=>{if(y0!=null&&y0-e.clientY>24&&!sw){sw=1;y0=null;peekOpen()}});
+p.addEventListener('pointerup',()=>{y0=null});
+p.addEventListener('click',()=>{if(sw){sw=0;return}peekOpen()})})();
+function updPeek(fin,title,sub){const p=document.getElementById('peek');p.classList.toggle('fin',!!fin);document.getElementById('peekT').textContent=title;document.getElementById('peekS').textContent=sub||'';p.setAttribute('aria-label',fin?title+'. '+sub:title)}
 }
 </script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6ba941dad64244bcb9a4bd2995ecaea8"}'></script>

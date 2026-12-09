@@ -139,6 +139,14 @@ main{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;gap
 .badge{display:block;width:max-content;max-width:100%;margin:10px auto 0;background:var(--pink);color:var(--dark);font-weight:800;padding:6px 16px;border-radius:99px}
 .badge[hidden]{display:none}
 .proto{font-size:13px;color:var(--soft);margin:12px 0 0}
+.peek{position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:15;width:min(240px,64vw);background:light-dark(#fff,#25222c);color:var(--ink);border:0;border-radius:20px 20px 0 0;box-shadow:0 -3px 18px rgba(34,32,42,.13);padding:20px 18px calc(12px + env(safe-area-inset-bottom,0px));font:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;touch-action:none;transition:width .25s}
+.peek::before{content:"";position:absolute;top:8px;left:50%;width:36px;height:4px;border-radius:2px;background:var(--line);transform:translateX(-50%)}
+.peek b{font-weight:700;font-size:16px}.peek small{display:none}
+.peek svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.peek.fin{width:min(100%,470px);flex-direction:row-reverse;justify-content:space-between;text-align:left;padding:26px 22px calc(18px + env(safe-area-inset-bottom,0px))}
+.peek.fin b{font:400 23px/1.1 'Young Serif',Georgia,serif;display:block}.peek.fin small{display:block;color:var(--soft);font-size:14px;margin-top:4px}
+.peek:focus-visible{outline:3px solid var(--teal,#0E6E73);outline-offset:-3px}
+body{padding-bottom:84px}body:has(.peek.fin){padding-bottom:130px}
 </style>
 </head>
 <body>
@@ -176,6 +184,7 @@ main{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;gap
 </main>
 </div>
 
+<button class="peek" id="peek" type="button" aria-label="Past patterns"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg><span><b id="peekT">Past patterns</b><small id="peekS"></small></span></button>
 <div class="ov" id="menuOv" hidden><div class="pn" role="dialog" aria-modal="true" aria-labelledby="menuH">
  <button class="ib x" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
  <h2 id="menuH">Pick a pattern</h2>
@@ -367,9 +376,9 @@ function draw(){
   const r=L>=0?L:u.r0;s+=`<rect x="0" y="${r*H}" width="${fw}" height="${H}" fill="${K.dk}" opacity=".12"/><rect x="${u.c*W}" y="0" width="${W}" height="${fh}" fill="${K.dk}" opacity=".12"/>`}
  for(const v of P.runs){const r=loopRow(v);if(r>=0)s+=loopPath(v.c*W+W/2,r*H+H*.55,K)}
  if(u){const r=L>=0?L:u.r0,k=fw/(sv.getBoundingClientRect().width||fw),i=1.5*k;s+=`<rect x="${u.c*W+i}" y="${r*H+i}" width="${W-2*i}" height="${H-2*i}" fill="none" stroke="#0E6E73" stroke-width="3" vector-effect="non-scaling-stroke"/>`}
- if(flash){const {ln,r,c}=flash;if(ln){const a=ln[0],b=ln[ln.length-1],k=fw/(sv.getBoundingClientRect().width||fw),i=2.5*k;s+=`<rect x="${a[1]*W+i}" y="${a[0]*H+i}" width="${(b[1]-a[1]+1)*W-2*i}" height="${(b[0]-a[0]+1)*H-2*i}" rx="${3*k}" fill="none" stroke="#0E6E73" stroke-width="2.5" stroke-dasharray="7 5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`}
+ if(flash){const {ln,r,c}=flash;if(ln){const a=ln[0],b=ln[ln.length-1],k=fw/(sv.getBoundingClientRect().width||fw),i=2.5*k;s+=`<rect x="${a[1]*W+i}" y="${a[0]*H+i}" width="${(b[1]-a[1]+1)*W-2*i}" height="${(b[0]-a[0]+1)*H-2*i}" rx="${7*k}" fill="none" stroke="#0E6E73" stroke-width="2.5" stroke-dasharray="7 5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`}
   s+=`<rect class="pulse" x="${c*W}" y="${r*H}" width="${W}" height="${H}" rx="5" fill="none" stroke="var(--pink)" stroke-width="3.4"/>`}
- sv.innerHTML=s;
+ sv.innerHTML=s;updPeek(S.done,S.done?'Swatch mended in '+fmt(S.el):'Past patterns',S.done?'Swipe up for your result and past patterns':'');
  const done=P.runs.filter(v=>loopRow(v)<0).length;
  $('lk').textContent=`${done}/${P.runs.length}`;$('hk').textContent=S.hints;
  const can=u&&L>=0&&!S.done&&!paused;$('kb').disabled=$('pb').disabled=!can;
@@ -465,6 +474,13 @@ $('copyBtn').onclick=async()=>{const h=S.hints,t=`Ladder Up No. ${P.idx+1} · ${
 fillHow();load(todayIdx);
 if(S.done)setTimeout(finish,300);
 else if(!store.get('lu-seen')){store.set('lu-seen',1);openOv('howOv')}
+function peekOpen(){ if(S.done)finish();else openOv('menuOv'); }
+(()=>{const p=document.getElementById('peek');let y0=null,sw=0;
+p.addEventListener('pointerdown',e=>{y0=e.clientY;sw=0});
+p.addEventListener('pointermove',e=>{if(y0!=null&&y0-e.clientY>24&&!sw){sw=1;y0=null;peekOpen()}});
+p.addEventListener('pointerup',()=>{y0=null});
+p.addEventListener('click',()=>{if(sw){sw=0;return}peekOpen()})})();
+function updPeek(fin,title,sub){const p=document.getElementById('peek');p.classList.toggle('fin',!!fin);document.getElementById('peekT').textContent=title;document.getElementById('peekS').textContent=sub||'';p.setAttribute('aria-label',fin?title+'. '+sub:title)}
 }
 </script>
 <!--BEACON--></body>
