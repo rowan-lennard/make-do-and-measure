@@ -15,6 +15,8 @@ PINTEREST_VERIFY = "a1ca922e815964bb3248039beacd6de8"
 # Shows Awin (affiliate network) that this site is Rowan's. Hidden; safe to remove once approved.
 AWIN_VERIFY = "Awin"
 CF_ANALYTICS_TOKEN = "6ba941dad64244bcb9a4bd2995ecaea8"
+# Tips: the address of the Ko-fi page, e.g. "https://ko-fi.com/makedoandmeasure". Left empty, no tip buttons show anywhere.
+KOFI = "https://ko-fi.com/makedoandmeasure"
 
 # (craft, url slug, section id in tools.html, tab label, page heading, <title>, meta description, card blurb)
 TOOLS = {
@@ -123,6 +125,7 @@ def page(path, title, desc, body, craft=None, tool=None, tabs="", intro=("Free l
     data = (f' data-craft="{craft}"' if craft else "") + (f' data-tool="{tool}"' if tool else "")
     beacon = (f"<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{\"token\": \"{e(CF_ANALYTICS_TOKEN)}\"}}'></script>\n"
               if CF_ANALYTICS_TOKEN and index else "")
+    tipfoot = f' &middot; <a class="tiplink" href="{e(KOFI)}" target="_blank" rel="noopener">Leave a tip</a>' if KOFI else ""
     doc = f"""<!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -209,7 +212,7 @@ def page(path, title, desc, body, craft=None, tool=None, tabs="", intro=("Free l
 </dialog>
 
 <footer>
-  <div class="wrap"><b>Make Do &amp; Measure</b><span>Little tools for knitters and makers. <button class="linkbtn" type="button" data-fb="feedback">Send feedback</button></span></div>
+  <div class="wrap"><b>Make Do &amp; Measure</b><span>Little tools for knitters and makers. <span class="flinks"><button class="linkbtn" type="button" data-fb="feedback">Send feedback</button> &middot; <a class="tiplink" href="{root}about/">About &amp; contact</a>{tipfoot}</span></span></div>
 </footer>
 <script src="{root}assets/tools.js?v={JS_V}"></script>
 {beacon}</body>
@@ -255,6 +258,23 @@ def contents(craft):
     return (f'  <section class="craftbox">\n    <div class="craftbox-head"><h2><a href="{folder}/">{label}</a></h2><a class="all" href="{folder}/">See all</a></div>\n'
             f'    <div class="craftbox-groups">\n' + "\n".join(out) + "\n    </div>\n  </section>")
 
+BALL = ('<svg class="tip-ball" aria-hidden="true" viewBox="0 0 52 48" width="52" height="48">'
+        '<path class="tail" d="M37 37c4 4 10 4 13 0" fill="none" stroke-width="2.2" stroke-linecap="round"/>'
+        '<clipPath id="tip-ball-c"><circle cx="23" cy="24" r="19.2"/></clipPath>'
+        '<circle cx="23" cy="24" r="20" fill="var(--pink)"/>'
+        '<g fill="none" stroke="var(--dark)" stroke-width="1.8" stroke-linecap="round" clip-path="url(#tip-ball-c)">'
+        '<path d="M8 12c12 2 26 14 30 26M14 6c10 6 21 19 25 31M4 22c11-1 25 5 35 16"/>'
+        '<path d="M31 6c-9 6-15 20-14 37M39 13c-9 5-14 17-13 29"/></g>'
+        '<path class="base" d="M38 38c-5 4-13 6-19 5" fill="none" stroke-width="1.8" stroke-linecap="round"/></svg>')
+
+def tip():
+    """A small thank-you strip under a tool's result, linking to the Ko-fi page. Nothing until KOFI is filled in."""
+    if not KOFI:
+        return ""
+    return (f'  <aside class="tip">{BALL}<p><b>Saved you some sums?</b> These tools are free, made by one person who loves yarn. '
+            f'If this one helped, you can say thanks with a small tip.</p>\n'
+            f'    <a class="btn" href="{e(KOFI)}" target="_blank" rel="noopener">Buy me a ball of yarn</a></aside>')
+
 PIN_W, PIN_H = 1000, 1500
 
 def guide(path, g, name):
@@ -275,6 +295,7 @@ for craft, tools in TOOLS.items():
         # the tool's own heading becomes the page's main heading
         body = re.sub(r"<h2( id=\"c-title\")?>(.*?)</h2>", lambda m: f"<h1{m.group(1) or ''}>{e(heading) if heading else m.group(2)}</h1>", body, count=1)
         path = f"{folder}/{slug}"
+        body += "\n" + tip()
         g = GUIDES.get(path)
         if g:
             body += "\n" + guide(path, g, heading or tab)
@@ -352,6 +373,24 @@ page("", f"{SITE}: free tools for knitters and crocheters",
      "Free calculators for UK knitters and crocheters: enough yarn, yarn swaps, cast-on tails, tension, increasing evenly, stripes, needle and hook sizes, UK and US terms and name charts.",
      '<div class="contents">\n' + "\n".join(contents(c) for c in TOOLS) + "\n</div>\n" + DAILY.replace("{cells}", daily_pic()),
      schema={"@context": "https://schema.org", "@type": "WebSite", "name": SITE, "url": BASE, "inLanguage": "en-GB"})
+
+# About & contact: who runs the site, how to get in touch, and the tips and refunds policy (Stripe asks for these on the site).
+EMAIL = "hello@makedoandmeasure.co.uk"
+ABOUT = f"""  <article class="hub about">
+    <h1>About &amp; contact</h1>
+    <h2>What this is</h2>
+    <p>{e(SITE)} is a small website of free tools for knitters and crocheters: yarn calculators, tension and needle size converters, stripe and name chart makers, UK and US terms, and SewDoku, a daily sewing-themed puzzle. Everything on the site is free to use, with no account needed.</p>
+    <h2>Get in touch</h2>
+    <p>Email <a href="mailto:{EMAIL}">{EMAIL}</a>, or use the <button class="linkbtn inline" type="button" data-fb="feedback">feedback form</button>. We aim to reply within a few days.</p>
+    <h2 id="tips">Tips</h2>
+    <p>If a tool has helped you, you can leave a tip through our Ko-fi page. Tips are entirely optional and don't buy anything: every tool stays free whether you tip or not. Ko-fi takes the payment through Stripe or PayPal, so we never see your card details.</p>
+    <h2 id="refunds">Refunds and disputes</h2>
+    <p>Tipped by mistake, or tipped the wrong amount? Email <a href="mailto:{EMAIL}">{EMAIL}</a> within 14 days with the date, the amount and the name or email you used on Ko-fi, and we'll refund it in full to the way you paid. Refunds usually show up within 5 to 10 working days, depending on your bank.</p>
+    <p>If something about a payment doesn't look right, please email us first and we'll sort it out with you. You can still raise a dispute with your bank or card provider at any time.</p>
+    <p>We don't sell goods, so there are no deliveries, returns or cancellations to manage.</p>
+  </article>"""
+page("about", f"About & contact | {SITE}", f"Who runs {SITE}, how to get in touch, and how tips and refunds work.", ABOUT,
+     intro=("About", "Free little tools for knitters and crocheters."))
 
 # 404 page: GitHub Pages serves it at any missing address, so links must be absolute from the site root.
 page("404-tmp", f"Page not found | {SITE}", "That page isn't here.",
