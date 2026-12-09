@@ -401,11 +401,11 @@ function inner(i,v,given,hint,nm){
 }
 // A darned patch: threads woven over and under, the way you mend a hole in a sock
 function darn(q){
-  // warp threads run down; weft threads go over every other one, so the patch reads as woven
-  // fills the whole square, edge to edge
-  let w='',f='';const P=[.75,2.15,3.55,4.95,6.35,7.75,9.15];
-  P.forEach((x,k)=>{w+=`M${x} -1V11`;P.forEach((y,r)=>{if((k+r)%2)f+=`M${x-.62} ${y}H${x+.62}`})});
-  return`<svg viewBox="0 0 10 10" preserveAspectRatio="none" aria-hidden="true"><rect width="10" height="10" fill="color-mix(in srgb,${q} 70%,#22202A)"/><path d="${P.map(y=>`M-1 ${y}H11`).join('')}" stroke="color-mix(in srgb,${q} 55%,#fff)" stroke-width="1.05"/><path d="${w}" stroke="${q}" stroke-width="1.05"/><path d="${f}" stroke="color-mix(in srgb,${q} 55%,#fff)" stroke-width="1.05" stroke-linecap="round"/></svg>`;
+  // warp threads run down; weft threads go over every other one, so the patch reads as woven. Fills the square edge to edge.
+  let w='',f='';const P=[.8,2.2,3.6,5,6.4,7.8,9.2];
+  P.forEach((x,k)=>{w+=`M${x} .3V9.7`;P.forEach((y,r)=>{if((k+r)%2)f+=`M${x-.7} ${y}H${x+.7}`})});
+  P.forEach(y=>{f+=`M.3 ${y}H.1M9.7 ${y}H9.9`});
+  return`<svg viewBox="0 0 10 10" aria-hidden="true"><path d="${w}" stroke="${q}" stroke-width=".88" stroke-linecap="round"/><path d="${f}" stroke="color-mix(in srgb,${q} 62%,#fff)" stroke-width=".88" stroke-linecap="round"/></svg>`;
 }
 const LIGHT=new Set([2,3,4,5,6]);
 const spool=d=>`<svg viewBox="0 0 36 46" aria-hidden="true"><rect x="7" y="7" width="22" height="32" rx="2" fill="var(--d${d})"/><path d="M28 34c4 1 5.5 4.5 4 9" fill="none" stroke="var(--d${d})" stroke-width="2" stroke-linecap="round"/><rect x="3" y="2" width="30" height="6" rx="3" fill="var(--birch2)"/><rect x="3" y="38" width="30" height="6" rx="3" fill="var(--birch2)"/><text x="18" y="28" class="sn${LIGHT.has(d)?' sk':''}">${d}</text></svg>`;
