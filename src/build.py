@@ -134,10 +134,8 @@ def page(path, title, desc, body, craft=None, tool=None, tabs="", intro=("Free l
     <nav class="crafts" aria-label="Crafts">
       <a href="{root}knitting/"{cur('knit')}>Knitting</a>
       <a href="{root}crochet/"{cur('crochet')}>Crochet</a>
-      <a href="{root}games/sewdoku/">SewDoku <small>daily puzzle</small></a>
-      <a href="{root}#soon">Cross-stitch <small>soon</small></a>
-      <a href="{root}#soon">Sewing <small>soon</small></a>
-      <a href="{root}#soon">Paper <small>soon</small></a>
+      <a href="{root}games/sewdoku/">SewDoku <small class="wide">daily puzzle</small></a>
+      <a href="{root}#soon">More crafts <small>soon</small></a>
     </nav>
   </div>
   <svg class="tape" id="tape" aria-hidden="true"></svg>

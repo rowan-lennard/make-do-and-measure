@@ -210,3 +210,4 @@ dialog.fb::backdrop{background:rgba(34,32,42,.55)}
 .daily-pic .st{fill:none;stroke-width:.035;stroke-linecap:round}
 .daily-pic .grid{stroke:#E2DEDA;stroke-width:.02}
 .daily-pic .notch{fill:#8a8790;stroke:none}
+@media(max-width:480px){.crafts{gap:2px 12px}.crafts a{font-size:14px}.crafts .wide{display:none}}
