@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ladder Up: a daily knitting puzzle | Make Do &amp; Measure</title>
+<meta name="description" content="A knitting logic puzzle every day. Latch dropped stitches back up as knits and purls so every row and column balances. Free, with hints that explain each move.">
+<link rel="canonical" href="https://makedoandmeasure.co.uk/games/ladder-up/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Make Do &amp; Measure">
+<meta property="og:title" content="Ladder Up: a daily knitting puzzle">
+<meta property="og:description" content="A knitting logic puzzle every day. Latch dropped stitches back up as knits and purls so every row and column balances. Free, with hints that explain each move.">
+<meta property="og:url" content="https://makedoandmeasure.co.uk/games/ladder-up/">
+<meta property="og:image" content="https://makedoandmeasure.co.uk/assets/share/ladder-up.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta name="p:domain_verify" content="a1ca922e815964bb3248039beacd6de8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday game, warm and calm, SewDoku's knitting sister
+   IDEA a knitted swatch with dropped stitches, held in the same birch frame as SewDoku, under the yellow tape
+   PICTURE the swatch: V stitches and purl bumps, dark ladders with a loose loop waiting for your hook
+   COLOUR white page, ink text, yellow tape, teal for anything you can press, pink highlighter only behind dark text
+   TYPE Young Serif headings + Nunito Sans text
+   LAYOUT phone: title bar, board, tools, knit/purl tray in one screen; wide: board left, tools right */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#17161c);
+--ink:light-dark(#22202A,#f3f1ee);--soft:light-dark(#57535F,#b6b1bd);
+--teal:light-dark(#0E6E73,#62c6cb);--on-teal:light-dark(#ffffff,#0d1a1b);--yellow:#F2C230;--pink:#FF8FA8;--dark:#22202A;--wash:light-dark(#F7F5F0,#221f28);--rule:light-dark(#E2DEDA,#3b3843);
+--cloth:light-dark(#fffdf9,#1d1a21);--hole:light-dark(#e3ddd4,#38343f);--line:light-dark(#dcd4ce,#3d3846);
+--seam:light-dark(#22202A,#8d8796);--stamp:light-dark(#22202A,#f3f1ee);--sel:var(--teal);
+--tint:light-dark(#F4F2EC,#26232d);--acc:var(--teal);--on:var(--on-teal);
+--w1:light-dark(#efd5a8,#977352);--w2:light-dark(#c8975c,#5e432b);--gold:light-dark(#D9A21B,#F2C230);--bad:light-dark(#c8323c,#ff6874);--panel:light-dark(#ffffff,#1d1b22);
+--d1:light-dark(#FF5C6C,#FF8A96);--d2:light-dark(#FF9142,#FFB27A);--d3:light-dark(#E9AE10,#FFD25C);--d4:light-dark(#8CC63F,#B5E27A);--d5:light-dark(#3DBE8B,#7FDDB4);--d6:light-dark(#27B5C0,#71D8E0);--d7:light-dark(#4F8BFF,#8CB4FF);--d8:light-dark(#9D7BFF,#C2AEFF);--d9:light-dark(#FF6FAE,#FFA3CB);--birch:light-dark(#EBD3A8,#6f5a40);--birch2:light-dark(#DDBF8C,#8a7252);
+--bs:max(270px,min(calc(100vw - 48px),calc(100vh - 286px),560px))}
+@supports (height:100dvh){:root{--bs:max(270px,min(calc(100vw - 48px),calc(100dvh - 286px),560px))}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background-color:var(--bg);color:var(--ink);font:16px/1.5 'Nunito Sans',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation;padding:0}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+.app{min-height:100%;display:flex;flex-direction:column;align-items:center;gap:10px;max-width:1120px;margin:0 auto;padding:8px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px))}
+.site{width:100%;display:flex;align-items:center;height:26px;margin-bottom:-4px;font-size:13px;font-weight:700}
+.site a{color:var(--soft);text-decoration:none;display:flex;align-items:center;min-height:26px}
+.site a:hover{color:var(--ink);text-decoration:underline}
+header{width:100%;display:flex;align-items:center;gap:6px;height:44px}
+.wm{font:400 clamp(20px,5.6vw,27px)/1 'Young Serif',Georgia,serif;letter-spacing:-.01em;margin:0 auto 0 0;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.wm svg{width:32px;height:32px;flex:none}
+.pill{display:flex;align-items:center;gap:6px;height:40px;padding:0 14px 0 10px;border-radius:20px;background:var(--wash);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill svg.i{width:20px;height:20px}
+.ib{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;flex:none}
+.ib:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.tape{display:block;width:100vw;max-width:none;height:26px;margin:0 calc(50% - 50vw);flex:none}
+main{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:max(0px,min(40px,calc((100dvh - 330px - var(--bs)) * .3)))}
+.stage{position:relative;display:flex;flex-direction:column;gap:6px;align-items:center}
+.status{width:100%;display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--soft);font-weight:600;height:24px;gap:8px;padding:0 2px}
+.status>span{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.status b{color:var(--ink);font-variant-numeric:tabular-nums}
+.status svg.i{width:17px;height:17px}
+.status [title]{display:flex;align-items:center;gap:3px}
+.dchip{font-style:normal;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:99px;background:var(--pink);color:var(--dark)}
+.frame{padding:8px;border-radius:12px;background:var(--birch)}
+.bw{position:relative;width:var(--bs)}
+#fab{display:block;width:100%;height:auto;border-radius:3px;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer}
+.bw.p #fab{visibility:hidden}
+.zz{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:var(--cloth);border-radius:3px;text-align:center;z-index:3;padding:16px}
+.zz[hidden]{display:none}
+.zz p{margin:0;font:400 26px/1.1 'Young Serif',Georgia,serif}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.2}}
+.pulse{animation:pulse 1s infinite}
+.toast{position:fixed;left:50%;top:max(8px,env(safe-area-inset-top,0px));transform:translateX(-50%);width:max-content;max-width:min(92%,420px);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;font-size:15px;font-weight:600;line-height:1.35;z-index:30;pointer-events:none;opacity:0;transition:opacity .25s;box-shadow:0 6px 18px rgba(0,0,0,.25);text-align:center}
+.toast.on{opacity:1}
+.side{width:min(100%,calc(var(--bs) + 16px));display:flex;flex-direction:column;gap:8px}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tl{height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:14px;background:var(--bg);border:1.5px solid var(--rule);color:var(--ink);font-size:13px;font-weight:700;white-space:nowrap}
+.tl:hover:not(:disabled){border-color:var(--teal)}
+.tl svg.i{width:22px;height:22px}
+.tl:disabled{opacity:.4;cursor:default}
+.tl:active,.sp:active{transform:translateY(1px)}
+.pad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:6px;border-radius:20px;background:var(--wash)}
+.sp{height:60px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:14px;font-weight:800;font-size:16px}
+.sp:hover:not(:disabled){background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.sp:disabled{opacity:.35;cursor:default}
+.sp svg{width:36px;height:36px;flex:none;overflow:visible}
+.sp small{display:block;font-size:12px;font-weight:600;color:var(--soft);line-height:1.1}
+.sp span{text-align:left;line-height:1.15}
+.why{font-size:14px;line-height:1.4;background:var(--wash);border-radius:14px;padding:10px 12px;margin:0;display:flex;gap:8px;align-items:flex-start}
+.why b{flex:none;background:var(--pink);color:var(--dark);border-radius:4px;padding:0 6px;font-weight:800}
+.why[hidden]{display:none}
+.keys{display:none}
+@media (min-width:900px) and (min-height:620px){
+ :root{--bs:min(calc(100vw - 480px),calc(100vh - 170px),640px)}
+ main{flex-direction:row;gap:40px;justify-content:center;padding-top:0}
+ .side{width:340px;gap:14px}
+ .tl{height:64px;font-size:14px}
+ .pad{grid-template-columns:minmax(0,1fr);gap:8px;padding:12px}
+ .sp{height:88px}
+ .keys{display:block;font-size:13px;color:var(--soft);margin:0;font-weight:600}
+}
+.ov{position:fixed;inset:0;z-index:20;background:rgba(34,32,42,.42);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+.ov[hidden]{display:none}
+@media (min-width:600px){.ov{align-items:center}}
+.pn{width:min(100%,470px);max-height:calc(100% - 12px);overflow:auto;background:light-dark(#ffffff,#25222c);color:var(--ink);border-radius:20px;padding:26px 22px 22px;position:relative;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+/* On phones the panels slide up from the bottom like a sheet, leaving the game in view above */
+@media (max-width:599px){.ov{padding:0}.pn{width:100%;max-height:85%;max-height:85dvh;border-radius:24px 24px 0 0;padding:30px 22px calc(24px + env(safe-area-inset-bottom,0px))}.pn::before{content:"";position:absolute;top:10px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:var(--rule)}}
+.pn h2{font:400 32px/1.05 'Young Serif',Georgia,serif;letter-spacing:-.01em;margin:0 44px 6px 0;text-wrap:balance}
+.pn h3{font-size:16px;margin:20px 0 8px}
+.pn p{margin:0 0 10px}
+.pn ul{padding-left:20px;margin:8px 0 0}.pn li{margin:7px 0}
+.x{position:absolute;top:12px;right:12px}
+.today{width:100%;display:flex;align-items:center;gap:12px;justify-content:space-between;text-align:left;padding:14px 16px;border-radius:16px;background:var(--teal);color:var(--on-teal);margin-top:14px}
+.today strong{display:block;font:400 22px/1.1 'Young Serif',Georgia,serif}
+.today>span>span{display:block;font-size:14px;opacity:.85;margin-top:2px}
+.chip{flex:none;font-size:13px;font-weight:800;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--on-teal) 22%,transparent);white-space:nowrap}
+.cont{width:100%;display:flex;justify-content:space-between;gap:10px;padding:12px 16px;margin-top:8px;border-radius:14px;background:var(--wash);font-weight:700;text-align:left}
+.cont span{font-variant-numeric:tabular-nums;color:var(--soft)}
+.diffs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.diffs button{text-align:left;padding:12px 14px;border-radius:14px;border:1.5px solid var(--rule);min-height:66px}
+.diffs button:hover{border-color:var(--teal)}
+.diffs strong{display:flex;align-items:center;gap:8px;font:400 18px/1.1 'Young Serif',Georgia,serif}
+.diffs strong i{width:10px;height:10px;border-radius:50%;flex:none}
+.diffs span{display:block;font-size:13px;color:var(--soft);margin-top:4px;line-height:1.3}
+.links{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.links button,.btn{flex:1;min-height:46px;border-radius:999px;background:var(--wash);font-weight:800;font-size:15px;padding:0 16px;white-space:nowrap}
+.btn.pri{background:var(--acc);color:var(--on)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.sub{color:var(--soft);font-weight:600}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;margin:10px 0}
+.figs b{display:block;font:400 30px/1.1 'Young Serif',Georgia,serif;font-variant-numeric:tabular-nums}
+.figs span{font-size:13px;color:var(--soft);font-weight:600}
+
+.days{display:grid;gap:6px;margin-top:8px}
+.days button{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--rule);text-align:left;min-height:52px}
+.days button:hover{border-color:var(--teal)}
+.days button[aria-current]{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.days strong{display:block;font:400 17px/1.1 'Young Serif',Georgia,serif}
+.days small{display:block;font-size:13px;color:var(--soft)}
+.days em{font-style:normal;font-size:13px;font-weight:800;color:var(--soft);white-space:nowrap}
+.rl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center;margin:10px 0}
+.rl svg{width:110px;height:auto;border-radius:5px;display:block}
+.sw{display:block;width:min(220px,70%);margin:14px auto 6px;border-radius:8px;padding:5px;background:var(--birch)}
+.sw svg{display:block;width:100%;height:auto;border-radius:4px}
+.badge{display:block;width:max-content;max-width:100%;margin:10px auto 0;background:var(--pink);color:var(--dark);font-weight:800;padding:6px 16px;border-radius:99px}
+.badge[hidden]{display:none}
+.proto{font-size:13px;color:var(--soft);margin:12px 0 0}
+</style>
+</head>
+<body>
+<div class="app">
+<nav class="site" aria-label="Make Do &amp; Measure"><a href="../../">← Make Do &amp; Measure tools</a></nav>
+<header>
+  <h1 class="wm"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 27L23.5 6" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/><path d="M23.5 6c1.4-1.8 3.8-.9 3.4 1.2-.2 1.1-1.3 1.6-2.3 1.2" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><path d="M14 22c-3-1-6 0-7.5 2.5M15.5 19.5c2.5 1.6 6 1.2 8.5-1.5M10.5 21.5c-1.8-2.8-.8-6.5 2.4-7.6 2.6-.9 4.7.8 4.6 3" fill="none" stroke="var(--pink)" stroke-width="2.4" stroke-linecap="round"/></svg>Ladder Up</h1>
+  <button class="pill" id="tmb" aria-label="Pause or resume"><span id="tmi"></span><span id="tm">0:00</span></button>
+  <button class="ib" id="mb" aria-label="Menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke-dasharray="3.2 2.2"/></svg></button>
+</header>
+<svg class="tape" id="tape" aria-hidden="true"></svg>
+<main>
+ <div class="stage">
+  <div class="status">
+   <span><b id="lbl">Daily No. 1</b><em class="dchip" id="dc"></em></span>
+   <span><span title="Ladders mended"><svg class="i" viewBox="0 0 24 24"><path d="M8 3v18M16 3v18M8 7h8M8 12h8M8 17h8"/></svg><b id="lk">0/0</b></span><span title="Hints used"><svg class="i" viewBox="0 0 24 24"><path d="M12 3.5a5.5 5.5 0 0 1 5.5 5.5c0 2.6-1.7 4.6-4 5.3L12 20.5 10.5 14.3c-2.3-.7-4-2.7-4-5.3A5.5 5.5 0 0 1 12 3.5z"/></svg><b id="hk">0</b></span></span>
+  </div>
+  <div class="frame"><div class="bw" id="bw"><svg id="fab" role="img" aria-label="Knitted swatch with ladders. Tap a ladder to pick it, then latch Knit or Purl."></svg><div class="zz" id="zz" hidden><p>Paused</p><button class="btn pri" id="rs">Carry on knitting</button></div></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+ </div>
+ <div class="side">
+  <div class="tools">
+   <button class="tl" id="ub"><svg class="i" viewBox="0 0 24 24"><path d="M9 7L5 11l4 4"/><path d="M5 11h9a5 5 0 0 1 0 10h-3" stroke-dasharray="2.6 2.2"/></svg><span>Undo</span></button>
+   <button class="tl" id="eb"><svg class="i" viewBox="0 0 24 24"><path d="M5 20.5L17.2 6.2"/><path d="M17.2 6.2c.8-1.1 2.6-.9 2.6.5 0 1-.9 1.5-1.8 1.2"/><path d="M8.6 16.3l2 1.7" stroke-width="3.2"/></svg><span>Unpick</span></button>
+   <button class="tl" id="rb"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9l2 3 2-3M13 14h4" /></svg><span>Rules</span></button>
+   <button class="tl" id="hb"><svg class="i" viewBox="0 0 24 24"><path d="M12 3.5a5.5 5.5 0 0 1 5.5 5.5c0 2.6-1.7 4.6-4 5.3L12 20.5 10.5 14.3c-2.3-.7-4-2.7-4-5.3A5.5 5.5 0 0 1 12 3.5z"/><circle cx="12" cy="9" r="1.9" fill="var(--yellow)" stroke="var(--dark)" stroke-width="1.1"/></svg><span>Hint</span></button>
+  </div>
+  <div class="pad" id="pad">
+   <button class="sp" id="kb"><svg id="kIco" viewBox="-2 -2 28 28"></svg><span>Knit<small>a V</small></span></button>
+   <button class="sp" id="pb"><svg id="pIco" viewBox="-2 -2 28 28"></svg><span>Purl<small>a bump</small></span></button>
+  </div>
+  <p class="why" id="why" hidden></p>
+  <p class="keys">On a keyboard: arrows pick a ladder, K knit, P purl, Backspace unpick, Z undo, H hint.</p>
+ </div>
+</main>
+</div>
+
+<div class="ov" id="menuOv" hidden><div class="pn" role="dialog" aria-modal="true" aria-labelledby="menuH">
+ <button class="ib x" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+ <h2 id="menuH">Pick a pattern</h2>
+ <button class="today" id="todayBtn"><span><strong>Today's pattern</strong><span id="todaySub"></span></span><span class="chip" id="todayChip"></span></button>
+ <h3>Past patterns</h3>
+ <div class="days" id="days"></div>
+ <div class="links"><button id="howBtn">How to play</button><button id="resetBtn">Start again</button></div>
+</div></div>
+
+<div class="ov" id="howOv" hidden><div class="pn" role="dialog" aria-modal="true" aria-labelledby="howH">
+ <button class="ib x" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+ <h2 id="howH">How to play</h2>
+ <p>Some stitches have dropped and run into ladders. Latch each ladder back up so the swatch follows two rules.</p>
+ <div class="rl"><svg id="howR1" viewBox="0 0 144 24" aria-hidden="true"></svg><div><b>Balanced</b><br><span class="sub" id="howBal"></span></div></div>
+ <div class="rl"><svg id="howR2" viewBox="0 0 144 24" aria-hidden="true"></svg><div><b>No three in a line</b><br><span class="sub">Never three of the same stitch side by side, or one above another.</span></div></div>
+ <ul>
+  <li>Tap a ladder to pick it. Then press <b>Knit</b> or <b>Purl</b> to latch the loop at the bottom. The loop moves up as you go.</li>
+  <li>To change a stitch, <b>Unpick</b> from the top down, just like the real thing.</li>
+  <li>Your stitches have a darker outline, so you can tell them from the original fabric.</li>
+  <li>Nothing tells you you've gone wrong until every ladder is latched. Stuck? A <b>Hint</b> mends one stitch and tells you why.</li>
+  <li>Every pattern has one answer and never needs a guess. Monday is small and gentle, Sunday is big and tricky.</li>
+ </ul>
+ <div class="row"><button class="btn pri" data-close>Start knitting</button></div>
+</div></div>
+
+<div class="ov" id="doneOv" hidden><div class="pn" role="dialog" aria-modal="true" aria-labelledby="doneH">
+ <button class="ib x" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+ <h2 id="doneH">Swatch mended</h2>
+ <p class="sub" id="doneSub"></p>
+ <div class="sw" id="doneSw"></div>
+ <p class="qn">Your latched stitches are the outlined ones.</p>
+ <div class="figs"><div><b id="fT"></b><span>time</span></div><div><b id="fL"></b><span>ladders</span></div><div><b id="fH"></b><span>hints</span></div></div>
+ <span class="badge" id="doneBadge" hidden>Invisible mend: no hints!</span>
+ <div class="row"><button class="btn pri" id="copyBtn">Copy result</button><button class="btn" id="pickBtn">Pick a pattern</button></div>
+ <p class="next" id="doneNext"></p>
+</div></div>
+
+<script>
+{
+
+/* engine: generate + solve knit/purl balance puzzles */
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function fullGrid(n,R){
+ const g=Array.from({length:n},()=>Array(n).fill(-1)),h=n/2;
+ const ok=(r,c,v)=>{
+  if(c>=2&&g[r][c-1]==v&&g[r][c-2]==v)return false;
+  if(r>=2&&g[r-1][c]==v&&g[r-2][c]==v)return false;
+  let rc=0,cc=0;for(let k=0;k<c;k++)if(g[r][k]==v)rc++;for(let k=0;k<r;k++)if(g[k][c]==v)cc++;
+  if(rc>=h||cc>=h)return false;
+  // rest of row must still be fillable
+  return true};
+ const go=i=>{if(i==n*n)return true;const r=Math.floor(i/n),c=i%n;const vs=R()<.5?[0,1]:[1,0];
+  for(const v of vs)if(ok(r,c,v)){g[r][c]=v;if(go(i+1))return true}g[r][c]=-1;return false};
+ go(0);return g}
+function lines(n){const L=[];for(let i=0;i<n;i++){L.push(Array.from({length:n},(_,k)=>[i,k]));L.push(Array.from({length:n},(_,k)=>[k,i]))}return L}
+const LCACHE={};
+function bad(g,n){const h=n/2;for(const ln of LCACHE[n]||(LCACHE[n]=lines(n))){let a=0,b=0;for(let k=0;k<n;k++){const v=g[ln[k][0]][ln[k][1]];if(v==0)a++;else if(v==1)b++;
+   if(k>=2&&v>=0&&v==g[ln[k-1][0]][ln[k-1][1]]&&v==g[ln[k-2][0]][ln[k-2][1]])return true}
+  if(a>h||b>h)return true}return false}
+/* one simple deduction on g; returns {r,c,v,why,line} or null */
+function simpleStep(g,n){const h=n/2,L=LCACHE[n]||(LCACHE[n]=lines(n));
+ for(const ln of L){const vals=ln.map(([r,c])=>g[r][c]);
+  for(let k=0;k<n;k++){if(vals[k]!=-1)continue;
+   for(const v of [0,1]){
+    if(k>=2&&vals[k-1]==v&&vals[k-2]==v)return{r:ln[k][0],c:ln[k][1],v:1-v,why:'pair',ln};
+    if(k<=n-3&&vals[k+1]==v&&vals[k+2]==v)return{r:ln[k][0],c:ln[k][1],v:1-v,why:'pair',ln};
+    if(k>=1&&k<=n-2&&vals[k-1]==v&&vals[k+1]==v)return{r:ln[k][0],c:ln[k][1],v:1-v,why:'gap',ln};}}
+  for(const v of [0,1]){if(vals.filter(x=>x==v).length==h){const k=vals.indexOf(-1);if(k>=0)return{r:ln[k][0],c:ln[k][1],v:1-v,why:'count',ln}}}}
+ return null}
+function propagate(g,n){for(let s;(s=simpleStep(g,n));){g[s.r][s.c]=s.v;if(bad(g,n))return false}return!bad(g,n)}
+function lookStep(g,n){for(let r=0;r<n;r++)for(let c=0;c<n;c++){if(g[r][c]!=-1)continue;
+  for(const v of [0,1]){const t=g.map(x=>x.slice());t[r][c]=v;if(!propagate(t,n))return{r,c,v:1-v,why:'look',tried:v}}}return null}
+function solves(g0,n,level){const g=g0.map(x=>x.slice());
+ for(;;){if(!propagate(g,n))return false;
+  if(g.every(row=>row.every(v=>v!=-1)))return true;
+  if(level<2)return false;const s=lookStep(g,n);if(!s)return false;g[s.r][s.c]=s.v}}
+function cellForced(g,n,r,c,level){const h=n/2;
+ for(const isRow of [true,false]){const at=k=>isRow?g[r][k]:g[k][c],k=isRow?c:r;const vals=Array.from({length:n},(_,i)=>at(i));
+  for(const v of [0,1]){
+   if((k>=2&&vals[k-1]==v&&vals[k-2]==v)||(k<=n-3&&vals[k+1]==v&&vals[k+2]==v)||(k>=1&&k<=n-2&&vals[k-1]==v&&vals[k+1]==v))return 1-v;
+   if(vals.filter(x=>x==v).length==h)return 1-v}}
+ if(level>1)for(const v of [0,1]){const t=g.map(x=>x.slice());t[r][c]=v;if(!propagate(t,n))return 1-v}
+ return -1}
+function solvesOrdered(g0,n,level){const g=g0.map(x=>x.slice());
+ for(;;){let moved=false;
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++){if(g[r][c]!=-1||(r<n-1&&g[r+1][c]==-1))continue;
+   const v=cellForced(g,n,r,c,level);if(v>=0){g[r][c]=v;moved=true}}
+  if(bad(g,n))return false;
+  if(g.every(row=>row.every(v=>v!=-1)))return true;
+  if(!moved)return false}}
+function makePuzzle(idx,L){
+ const R=rng(idx*7919+31),n=L.n,sol=fullGrid(n,R),g=sol.map(x=>x.slice());
+ const cand=[];for(let c=0;c<n;c++)for(let r=0;r<n;r++)for(let len=L.minLen||2;len<=L.maxLen;len++)if(r+len<=n)cand.push([c,r,len]);
+ for(let i=cand.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[cand[i],cand[j]]=[cand[j],cand[i]]}
+ let empty=0;const target=Math.round(L.target*n*n);
+ const tryList=level=>{const tg=level>1?Math.round(L.target2*n*n):target;for(const [c,r,len] of cand){if(empty>=tg)return;
+   let fresh=true;for(let k=0;k<len;k++)if(g[r+k][c]==-1)fresh=false;if(!fresh)continue;
+   // keep ladders apart: not touching another ladder end in same column
+   if(level<2&&((r>0&&g[r-1][c]==-1)||(r+len<n&&g[r+len][c]==-1)))continue;
+   for(let k=0;k<len;k++)g[r+k][c]=-1;
+   if(solvesOrdered(g,n,level))empty+=len;else for(let k=0;k<len;k++)g[r+k][c]=sol[r+k][c]}};
+ tryList(1);if(L.level>1){empty=Math.min(empty,target);tryList(2)}
+ return{sol,given:g.map(row=>row.map(v=>v!=-1)),start:g}}
+
+
+
+const $=id=>document.getElementById(id);
+const tape=$('tape');
+const drawTape=()=>{const W=tape.clientWidth,H=tape.clientHeight,cm=Math.max(36,Math.min(50,W/28));let t='';
+  for(let i=0,x=0;x<W;i++,x=i*cm/10){const big=i%10==0,mid=i%5==0;t+=`<line x1="${x}" y1="0" x2="${x}" y2="${big?12:mid?9:5}" stroke="#22202A" stroke-width="${big?1.5:1}"/>`;if(big&&i>0)t+=`<text x="${x-4}" y="22" text-anchor="end" font-size="10" font-family="Nunito Sans,sans-serif" font-weight="700" fill="#22202A">${i/10}</text>`}
+  tape.innerHTML=`<rect width="${W}" height="${H}" fill="#F2C230"/>${t}`};
+const tapeRO=new ResizeObserver(drawTape);tapeRO.observe(tape);
+
+const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const LV=[
+ {name:'Cast on',say:'Gentle, a small swatch',n:6,maxLen:3,target:.5,level:1},
+ {name:'Garter',say:'Small, a few more ladders',n:6,maxLen:3,target:.6,level:1},
+ {name:'Stocking',say:'Steady, a good daily knit',n:8,maxLen:4,target:.5,level:1},
+ {name:'Ribbing',say:'Steady, longer ladders',n:8,maxLen:4,target:.6,level:1},
+ {name:'Moss',say:'Tricky, think a few stitches ahead',n:8,minLen:1,maxLen:4,target:.6,target2:.7,level:2},
+ {name:'Aran',say:'A big swatch with lots to mend',n:10,maxLen:5,target:.6,level:1},
+ {name:'Fair Isle',say:'Fiendish, for bold needles',n:10,minLen:1,maxLen:5,target:.62,target2:.72,level:2}];
+/* SewDoku's Sherbet thread colours, one per day */
+const YARNS=['#FF5C6C','#FF9142','#E9AE10','#8CC63F','#27B5C0','#4F8BFF','#9D7BFF'];
+function shade(hex,k){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=v=>Math.round(k<0?v*(1+k):v+(255-v)*k);return'#'+[f(r),f(g),f(b)].map(v=>Math.max(0,Math.min(255,v)).toString(16).padStart(2,'0')).join('')}
+const lum=hex=>{const n=parseInt(hex.slice(1),16);return((n>>16)*.3+(n>>8&255)*.59+(n&255)*.11)/255};
+const DAY0=Date.UTC(2026,11,7);
+const now=new Date(),tUTC=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+const todayIdx=Math.max(0,Math.round((tUTC-DAY0)/864e5)),weekStart=todayIdx-todayIdx%7;
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const fmt=ms=>{const s=Math.floor(ms/1000);return`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
+
+/* drawing */
+const W=24,H=24;
+/* flat stitches, drawn like the stripe planner's: solid leaf-shaped legs on a slightly darker gap */
+function vee(x,y){const leg=f=>{const X=v=>f?x+W-v*W:x+v*W,Y=v=>y+v*H;return`M${X(.5)},${Y(.97)}C${X(.16)},${Y(.82)} ${X(.02)},${Y(.36)} ${X(.1)},${Y(.04)}C${X(.34)},${Y(.1)} ${X(.5)},${Y(.48)} ${X(.5)},${Y(.97)}Z`};return leg(0)+leg(1)}
+function cols(y){return{col:y,back:shade(y,.55),hole:shade(y,.88),rung:y,loop:shade(y,.82),dk:shade(y,-.22),mark:'#22202A',halo:shade(y,-.18)}}
+function stitch(v,x,y,K,mine){const ol=!mine?'':K.halo?` stroke="${K.halo}" stroke-width="3" paint-order="stroke" stroke-linejoin="round"`:` stroke="${K.mark}" stroke-width="1.4" stroke-linejoin="round"`;
+ if(v==0)return`<path d="${vee(x,y)}" fill="${K.col}"${ol}/>`;
+ if(v==1){const c=y+H/2;return`<path d="M${x+W*.08-1.5} ${c}C${x+W*.29} ${c-H*.27-.6} ${x+W*.71} ${c-H*.27-.6} ${x+W*.92+1.5} ${c}C${x+W*.71} ${c+H*.27+.6} ${x+W*.29} ${c+H*.27+.6} ${x+W*.08-1.5} ${c}Z" fill="${K.col}"${ol}/>`}
+ {const cl=K.halo||shade(K.col,.4);if(mine==1)return`<path d="M${x+W*.08+1.5} ${y+H/2}Q${x+W/2} ${y-H*.04} ${x+W*.92-1.5} ${y+H/2}" fill="none" stroke="${cl}" stroke-width="3" stroke-linecap="round"/>`;
+ return`<rect x="${x+W*.08}" y="${y+H/2-1.5}" width="${W*.84}" height="3" rx="1.5" fill="${cl}"/>`}}
+function swatch(grid,K,id,given){const rows=grid.length,cn=grid[0].length,mine=(r,c)=>given&&!given[r][c];
+ let s=`<defs><clipPath id="${id}"><rect width="${cn*W}" height="${rows*H}"/></clipPath></defs><g clip-path="url(#${id})"><rect width="${cn*W}" height="${rows*H}" fill="${K.back}"/>`;
+  for(let r=rows-1;r>=0;r--)for(let c=0;c<cn;c++)if(grid[r][c]==-1)s+=stitch(-1,c*W,r*H,K,r==rows-1||grid[r+1][c]!=-1?1:2);
+ for(const m of[0,1])for(let r=rows-1;r>=0;r--)for(let c=0;c<cn;c++)if(grid[r][c]!=-1&&!!mine(r,c)==!!m)s+=stitch(grid[r][c],c*W,r*H,K,mine(r,c));
+ return s+'</g>'}
+const loopPath=(x,y,K)=>'';const oldLoop=(x,y,K)=>{const d=`M${x-W*.24} ${y+H*.32}C${x-W*.3} ${y-H*.45} ${x+W*.3} ${y-H*.45} ${x+W*.24} ${y+H*.32}`;return`<path d="${d}" fill="none" stroke="${K.loop}" stroke-width="3.4" stroke-linecap="round"/>`};
+
+/* state */
+let P,S,undo=[],sel=-1,flash=null,flashT,tick;
+function load(idx){
+ const L=LV[idx%7],pz=makePuzzle(idx,L),n=L.n;
+ P={idx,L,n,...pz,K:cols(YARNS[idx%7])};
+ P.runs=[];for(let c=0;c<n;c++)for(let r=0;r<n;r++)if(!P.given[r][c]&&(r==0||P.given[r-1][c])){let k=r;while(k<n&&!P.given[k][c])k++;P.runs.push({c,r0:r,r1:k-1})}
+ P.runs.sort((a,b)=>a.c-b.c||b.r1-a.r1);
+ S=store.get('lu-'+idx);
+ if(!S||!S.cur||S.cur.length!=n)S={cur:P.start.map(r=>r.slice()),hints:0,el:0,done:0};
+ undo=[];flash=null;sel=P.runs.findIndex(u=>loopRow(u)>=0);paused=false;$('why').hidden=true;
+ $('lbl').textContent=`Daily No. ${idx+1}`;$('dc').textContent=L.name;
+ const KI=P.K;$('kIco').innerHTML=stitch(0,0,0,KI,1);$('pIco').innerHTML=stitch(1,0,0,KI,1);
+ draw();showTime();
+}
+const save=()=>store.set('lu-'+P.idx,S);
+const won=()=>S.cur.every((row,r)=>row.every((v,c)=>v==P.sol[r][c]));
+const full=()=>S.cur.every(row=>row.every(v=>v!=-1));
+const loopRow=u=>{for(let k=u.r1;k>=u.r0;k--)if(S.cur[k][u.c]==-1)return k;return -1};
+const topLatched=u=>{const L=loopRow(u);return L<0?u.r0:(L<u.r1?L+1:-1)};
+const runOf=(r,c)=>P.runs.findIndex(u=>u.c==c&&r>=u.r0&&r<=u.r1);
+
+/* timer */
+let paused=false,runFrom=0;
+function running(){return runFrom&&!paused&&!S.done}
+function startClock(){if(!runFrom&&!S.done){runFrom=Date.now();clearInterval(tick);tick=setInterval(showTime,500)}}
+function bank(){if(runFrom){S.el+=Date.now()-runFrom;runFrom=Date.now()}}
+function showTime(){const ms=S.el+(running()?Date.now()-runFrom:0);$('tm').textContent=fmt(ms);
+ $('tmi').innerHTML=paused?'<svg class="i" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>':'<svg class="i" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg>'}
+function pause(on){if(S.done)return;if(on){bank();runFrom=0;paused=true}else{paused=false;runFrom=0;startClock()}
+ $('bw').classList.toggle('p',paused);$('zz').hidden=!paused;save();showTime()}
+$('tmb').onclick=()=>pause(!paused);$('rs').onclick=()=>pause(false);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){bank();save()}});
+
+function draw(){
+ const n=P.n,K=P.K,fw=n*W,fh=n*H,sv=$('fab');
+ sv.setAttribute('viewBox',`0 0 ${fw} ${fh}`);
+ let s=swatch(S.cur,K,'clip',P.given);
+ const u=P.runs[sel],L=u?loopRow(u):-1;
+ if(u){ // tint the selected loop's row and column, like SewDoku
+  const r=L>=0?L:u.r0;s+=`<rect x="0" y="${r*H}" width="${fw}" height="${H}" fill="${K.dk}" opacity=".12"/><rect x="${u.c*W}" y="0" width="${W}" height="${fh}" fill="${K.dk}" opacity=".12"/>`}
+ for(const v of P.runs){const r=loopRow(v);if(r>=0)s+=loopPath(v.c*W+W/2,r*H+H*.55,K)}
+ if(u){const r=L>=0?L:u.r0;s+=`<rect x="${u.c*W+1.5}" y="${r*H+1.5}" width="${W-3}" height="${H-3}" rx="4" fill="none" stroke="#fff" stroke-width="5"/><rect x="${u.c*W+1.5}" y="${r*H+1.5}" width="${W-3}" height="${H-3}" rx="4" fill="none" stroke="#0E6E73" stroke-width="3"/>`}
+ if(flash){const {ln,r,c}=flash;if(ln){const a=ln[0],b=ln[ln.length-1];s+=`<rect x="${a[1]*W+1}" y="${a[0]*H+1}" width="${(b[1]-a[1]+1)*W-2}" height="${(b[0]-a[0]+1)*H-2}" rx="4" fill="none" stroke="#22202A" stroke-width="3.4"/><rect x="${a[1]*W+1}" y="${a[0]*H+1}" width="${(b[1]-a[1]+1)*W-2}" height="${(b[0]-a[0]+1)*H-2}" rx="4" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 3"/>`}
+  s+=`<rect class="pulse" x="${c*W}" y="${r*H}" width="${W}" height="${H}" rx="5" fill="none" stroke="var(--pink)" stroke-width="3.4"/>`}
+ sv.innerHTML=s;
+ const done=P.runs.filter(v=>loopRow(v)<0).length;
+ $('lk').textContent=`${done}/${P.runs.length}`;$('hk').textContent=S.hints;
+ const can=u&&L>=0&&!S.done&&!paused;$('kb').disabled=$('pb').disabled=!can;
+ $('eb').disabled=!u||topLatched(u)<0||S.done;$('ub').disabled=!undo.length||S.done;$('hb').disabled=S.done;
+}
+
+/* play */
+let toastT;
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),1800)}
+function why(label,msg){const w=$('why');w.innerHTML='<b></b><span></span>';w.firstChild.textContent=label;w.lastChild.textContent=msg;w.hidden=false}
+function setCell(r,c,v,rec=true){if(rec)undo.push([r,c,S.cur[r][c],sel]);S.cur[r][c]=v;startClock();save()}
+function after(){
+ if(flash&&S.cur[flash.r][flash.c]!=-1&&!flash.keep)flash=null;
+ if(won()){bank();S.done=1;runFrom=0;clearInterval(tick);save();draw();showTime();setTimeout(finish,600);return}
+ if(full())why('Hmm','Every ladder is latched, but something doesn’t follow the rules yet. Unpick and have another look, or try a hint.');
+ else if(!$('why').hidden&&$('why').textContent.startsWith('Hmm'))$('why').hidden=true;
+ const u=P.runs[sel];if(u&&loopRow(u)<0){const m=P.runs.length;for(let k=1;k<m;k++){const j=(sel+k)%m;if(loopRow(P.runs[j])>=0){sel=j;break}}}
+ draw()}
+$('fab').addEventListener('click',e=>{
+ if(S.done||paused)return;
+ const sv=$('fab'),pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;
+ const p=pt.matrixTransform(sv.getScreenCTM().inverse()),c=Math.floor(p.x/W),r=Math.floor(p.y/H);
+ if(c<0||c>=P.n||r<0||r>=P.n)return;
+ if(P.given[r][c]){toast('That stitch is fine. Tap a ladder to mend it.');return}
+ sel=runOf(r,c);draw();
+});
+function latch(v){const u=P.runs[sel];if(!u||S.done||paused)return;const L=loopRow(u);if(L<0){toast('This ladder is mended. Pick another one.');return}
+ setCell(L,u.c,v);after()}
+$('kb').onclick=()=>latch(0);$('pb').onclick=()=>latch(1);
+$('eb').onclick=()=>{const u=P.runs[sel];if(!u)return;const T=topLatched(u);if(T<0)return;setCell(T,u.c,-1);after()};
+$('ub').onclick=()=>{const x=undo.pop();if(!x)return;S.cur[x[0]][x[1]]=x[2];sel=x[3];save();after()};
+$('rb').onclick=()=>openOv('howOv');
+const NM=v=>v?'purl':'knit',NMS=v=>v?'purls':'knits';
+function reasonFor(g,r,c){const n=P.n,h=n/2;
+ for(const ln of [Array.from({length:n},(_,k)=>[r,k]),Array.from({length:n},(_,k)=>[k,c])]){
+  const vals=ln.map(([a,b])=>g[a][b]),k=ln.findIndex(([a,b])=>a==r&&b==c),line=ln[0][0]==ln[1][0]?'row':'column';
+  for(const v of [0,1]){
+   if((k>=2&&vals[k-1]==v&&vals[k-2]==v)||(k<=n-3&&vals[k+1]==v&&vals[k+2]==v))return{v:1-v,ln,msg:`Two ${NMS(v)} sit together in this ${line}, so the stitch next to them has to be a ${NM(1-v)}.`};
+   if(k>=1&&k<=n-2&&vals[k-1]==v&&vals[k+1]==v)return{v:1-v,ln,msg:`There's a ${NM(v)} on each side in this ${line}, so the one in the middle has to be a ${NM(1-v)}.`};
+   if(vals.filter(x=>x==v).length==h)return{v:1-v,ln,msg:`This ${line} already has all ${h} of its ${NMS(v)}, so the rest are ${NMS(1-v)}.`}}}
+ for(const v of [0,1]){const t=g.map(x=>x.slice());t[r][c]=v;if(!propagate(t,n))return{v:1-v,msg:`Try a ${NM(v)} here and follow the rules: a few stitches on, a row or column breaks. So it has to be a ${NM(1-v)}.`}}
+ return null}
+$('hb').onclick=()=>{if(S.done)return;if(paused)pause(false);
+ const g=S.cur;let hit=null;
+ for(const u of P.runs)for(let k=u.r1;k>=u.r0&&!hit;k--)if(g[k][u.c]!=-1&&g[k][u.c]!=P.sol[k][u.c])hit={r:k,c:u.c,u};
+ if(hit){let m=0;for(let k=hit.u.r0;k<=hit.r;k++)if(g[k][hit.c]!=-1){setCell(k,hit.c,-1);m++}
+  sel=P.runs.indexOf(hit.u);flash={r:hit.r,c:hit.c,keep:1};
+  why('Hint',m>1?`This ${NM(1-P.sol[hit.r][hit.c])} doesn't fit, so I've unpicked the ladder back down to it.`:`This ${NM(1-P.sol[hit.r][hit.c])} doesn't fit, so I've pulled it back out.`)}
+ else{let best=null;
+  const order=P.runs.map((u,i)=>i).sort((a,b)=>(a==sel?-1:0)-(b==sel?-1:0));
+  for(const i of order){const u=P.runs[i],L=loopRow(u);if(L<0)continue;const R=reasonFor(g,L,u.c);if(R&&(!best||(!best.R.ln&&R.ln))){best={i,r:L,c:u.c,R};if(R.ln)break}}
+  if(!best){const i=P.runs.findIndex(u=>loopRow(u)>=0),u=P.runs[i],L=loopRow(u);best={i,r:L,c:u.c,R:{v:P.sol[L][u.c],msg:`This loop needs a ${NM(P.sol[L][u.c])}. It's worked out from stitches further up, so it's hard to see from here.`}}}
+  sel=best.i;setCell(best.r,best.c,best.R.v);flash={r:best.r,c:best.c,ln:best.R.ln,keep:1};why('Hint',best.R.msg)}
+ S.hints++;save();clearTimeout(flashT);flashT=setTimeout(()=>{flash=null;draw()},4000);after()};
+
+/* keyboard */
+document.addEventListener('keydown',e=>{if(document.querySelector('.ov:not([hidden])')||e.metaKey||e.ctrlKey)return;const k=e.key.toLowerCase();
+ if(k=='k')latch(0);else if(k=='p')latch(1);else if(k=='backspace'||k=='delete')$('eb').click();else if(k=='z')$('ub').click();else if(k=='h')$('hb').click();
+ else if(k.startsWith('arrow')){e.preventDefault();const u=P.runs[sel]||P.runs[0],L=loopRow(u);let r=L>=0?L:u.r0,c=u.c;const dr={arrowup:-1,arrowdown:1}[k]||0,dc={arrowleft:-1,arrowright:1}[k]||0;
+  for(let s=1;s<P.n*2;s++){const rr=r+dr*s,cc=c+dc*s;if(rr<0||rr>=P.n||cc<0||cc>=P.n)break;const j=dc?P.runs.findIndex(v=>v.c==cc):runOf(rr,cc);if(j>=0&&j!=sel){sel=j;draw();break}}}});
+
+/* sheets */
+let lastFocus;
+function openOv(id){lastFocus=document.activeElement;if(id=='menuOv')fillMenu();const o=$(id);o.hidden=false;if(running()&&id!='doneOv'){bank()}const b=o.querySelector('.btn.pri')||o.querySelector('.today');b&&b.focus({preventScroll:true})}
+function closeOv(o){o.hidden=true;lastFocus&&lastFocus.focus&&lastFocus.focus()}
+document.querySelectorAll('.ov').forEach(o=>{o.addEventListener('click',e=>{if(e.target==o||e.target.closest('[data-close]'))closeOv(o)})});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'){const o=document.querySelector('.ov:not([hidden])');if(o)closeOv(o)}});
+$('mb').onclick=()=>openOv('menuOv');
+function status(i){const s=store.get('lu-'+i);if(!s)return'';if(s.done)return`Finished in ${fmt(s.el)}`;if(s.cur&&s.el)return'In progress';return''}
+function fillMenu(){
+ $('todaySub').textContent=`No. ${todayIdx+1}, ${DAYS[todayIdx%7]}, ${LV[todayIdx%7].name}`;
+ const st=status(todayIdx);$('todayChip').textContent=st||'Start';
+ const list=[];for(let i=todayIdx-1;i>=Math.max(0,todayIdx-14);i--)list.push(i);
+ $('days').innerHTML=list.length?list.map(idx=>{const d=new Date(DAY0+idx*864e5),L=LV[idx%7];return`<button data-i="${idx}"${idx==P.idx?' aria-current="true"':''}><span><strong>No. ${idx+1}: ${L.name}</strong><small>${DAYS[idx%7]} ${d.getUTCDate()} ${d.toLocaleString('en-GB',{month:'short',timeZone:'UTC'})}, ${L.n}×${L.n}</small></span><em>${status(idx)}</em></button>`}).join(''):'<p class="sub">Past patterns will show here from tomorrow.</p>'}
+$('days').onclick=e=>{const b=e.target.closest('button');if(!b)return;bank();save();runFrom=0;load(+b.dataset.i);closeOv($('menuOv'))};
+$('todayBtn').onclick=()=>{bank();save();runFrom=0;load(todayIdx);closeOv($('menuOv'))};
+$('howBtn').onclick=()=>{closeOv($('menuOv'));openOv('howOv')};
+$('resetBtn').onclick=()=>{store.del('lu-'+P.idx);runFrom=0;clearInterval(tick);load(P.idx);closeOv($('menuOv'));toast('Fresh swatch, ready to mend')};
+$('pickBtn').onclick=()=>{closeOv($('doneOv'));openOv('menuOv')};
+function fillHow(){const K=cols(YARNS[6]);$('howR1').innerHTML=swatch([[0,1,1,0,1,0]],K,'h1');$('howR2').innerHTML=swatch([[1,0,0,1,1,0]],K,'h2');
+ $('howBal').textContent='Every row and every column has as many knits as purls.'}
+
+function finish(){
+ $('doneSub').textContent=`Daily No. ${P.idx+1}, ${DAYS[P.idx%7]}, ${P.L.name}`;
+ $('doneSw').innerHTML=`<svg viewBox="0 0 ${P.n*W} ${P.n*H}">${swatch(S.cur,P.K,'dn',P.given)}</svg>`;
+ $('fT').textContent=fmt(S.el);$('fL').textContent=P.runs.length;$('fH').textContent=S.hints;
+ $('doneBadge').hidden=!!S.hints;
+ $('doneNext').innerHTML=P.idx%7==6?'Tomorrow the week starts again with a small one.':`Tomorrow: <b>${LV[(P.idx+1)%7].name}</b>, a little trickier.`;
+ $('copyBtn').textContent='Copy result';openOv('doneOv')}
+$('copyBtn').onclick=async()=>{const h=S.hints,t=`Ladder Up No. ${P.idx+1} · ${P.L.name}\n🧶 ${P.n}×${P.n} swatch mended in ${fmt(S.el)}\n${h?`📍 ${h} hint${h==1?'':'s'}`:'✨ invisible mend, no hints'}\nmakedoandmeasure.co.uk`;
+ try{await navigator.clipboard.writeText(t);$('copyBtn').textContent='Copied'}catch(e){toast(t)}};
+
+fillHow();load(todayIdx);
+if(S.done)setTimeout(finish,300);
+else if(!store.get('lu-seen')){store.set('lu-seen',1);openOv('howOv')}
+}
+</script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6ba941dad64244bcb9a4bd2995ecaea8"}'></script>
+</body>
+</html>

@@ -198,6 +198,9 @@ dialog.fb::backdrop{background:rgba(34,32,42,.55)}
 .pin .btn{text-decoration:none;display:inline-flex;align-items:center}
 .guide th,.guide td{text-align:left}
 /* Daily puzzle card on the home page */
+.puzzles{margin-top:20px}
+.puzzles>.pill{font-size:12px;padding:6px 11px;display:inline-block}
+.puzzles .daily{margin-top:12px}
 .daily{margin-top:20px;background:var(--soft);border-radius:20px;padding:22px 18px;display:grid;gap:20px;align-items:center}
 @media(min-width:600px){.daily{padding:28px;grid-template-columns:minmax(0,1fr) 220px}}
 .daily .pill{font-size:12px;padding:6px 11px}
