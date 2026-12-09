@@ -259,7 +259,7 @@ def contents(craft):
             f'    <div class="craftbox-groups">\n' + "\n".join(out) + "\n    </div>\n  </section>")
 
 BALL = ('<svg class="tip-ball" aria-hidden="true" viewBox="0 0 52 48" width="52" height="48">'
-        '<path d="M38 38c4 3 9 3 12 0" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>'
+        '<path d="M37 37c4 4 10 4 13 0" fill="none" stroke="var(--pink)" stroke-width="3" stroke-linecap="round"/>'
         '<clipPath id="tip-ball-c"><circle cx="23" cy="24" r="19.2"/></clipPath>'
         '<circle cx="23" cy="24" r="20" fill="var(--pink)"/>'
         '<g fill="none" stroke="var(--dark)" stroke-width="1.8" stroke-linecap="round" clip-path="url(#tip-ball-c)">'
