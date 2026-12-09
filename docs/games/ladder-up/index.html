@@ -324,10 +324,10 @@ const fmt=ms=>{const s=Math.floor(ms/1000);return`${Math.floor(s/60)}:${String(s
 const W=24,H=24;
 /* flat stitches, drawn like the stripe planner's: solid leaf-shaped legs on a slightly darker gap */
 function vee(x,y){const leg=f=>{const X=v=>f?x+W-v*W:x+v*W,Y=v=>y+v*H;return`M${X(.5)},${Y(.97)}C${X(.16)},${Y(.82)} ${X(.02)},${Y(.36)} ${X(.1)},${Y(.04)}C${X(.34)},${Y(.1)} ${X(.5)},${Y(.48)} ${X(.5)},${Y(.97)}Z`};return leg(0)+leg(1)}
-function cols(y){return{col:y,back:shade(y,-.25),hole:shade(y,.88),rung:y,loop:shade(y,.82),dk:shade(y,-.22),mark:'#22202A',halo:shade(y,.4)}}
+function cols(y){return{col:y,back:shade(y,.55),hole:shade(y,.88),rung:y,loop:shade(y,.82),dk:shade(y,-.22),mark:'#22202A',halo:shade(y,-.18)}}
 function stitch(v,x,y,K,mine){const ol=!mine?'':K.halo?` stroke="${K.halo}" stroke-width="3" paint-order="stroke" stroke-linejoin="round"`:` stroke="${K.mark}" stroke-width="1.4" stroke-linejoin="round"`;
  if(v==0)return`<path d="${vee(x,y)}" fill="${K.col}"${ol}/>`;
- if(v==1){const c=y+H/2;return`<path d="M${x+W*.08} ${c}C${x+W*.29} ${c-H*.27} ${x+W*.71} ${c-H*.27} ${x+W*.92} ${c}C${x+W*.71} ${c+H*.27} ${x+W*.29} ${c+H*.27} ${x+W*.08} ${c}Z" fill="${K.col}"${ol}/>`}
+ if(v==1){const c=y+H/2;return`<path d="M${x+W*.08-1.5} ${c}C${x+W*.29} ${c-H*.27-2} ${x+W*.71} ${c-H*.27-2} ${x+W*.92+1.5} ${c}C${x+W*.71} ${c+H*.27+2} ${x+W*.29} ${c+H*.27+2} ${x+W*.08-1.5} ${c}Z" fill="${K.col}"${ol}/>`}
  {const cl=K.halo||shade(K.col,.4);if(mine==1)return`<path d="M${x+W*.08+1.5} ${y+H/2}Q${x+W/2} ${y-H*.04} ${x+W*.92-1.5} ${y+H/2}" fill="none" stroke="${cl}" stroke-width="3" stroke-linecap="round"/>`;
  return`<rect x="${x+W*.08}" y="${y+H/2-1.5}" width="${W*.84}" height="3" rx="1.5" fill="${cl}"/>`}}
 function swatch(grid,K,id,given){const rows=grid.length,cn=grid[0].length,mine=(r,c)=>given&&!given[r][c];
