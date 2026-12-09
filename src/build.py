@@ -249,11 +249,12 @@ def grouped_list(craft):
     return '<div class="groups">\n' + "\n".join(out) + "\n</div>"
 
 def contents(craft):
-    """Home page: one box per craft, its groups side by side, tool names only."""
+    """Home page: one box per craft, its groups side by side, each tool's name in serif over a short plain description."""
     folder, _, label, _ = CRAFT[craft]
     out = []
     for name, tools in groups(craft):
-        links = "".join(f'<li><a href="{folder}/{slug}/">{e(heading or tab)}</a></li>' for slug, _, tab, heading, *_ in tools)
+        links = "".join(f'<li><a href="{folder}/{slug}/"><b>{e(heading or tab)}</b><small>{e(blurb)}</small></a></li>'
+                        for slug, _, tab, heading, _, _, blurb in tools)
         out.append(f'    <div><h3 class="pill">{e(name)}</h3><ul>{links}</ul></div>')
     return (f'  <section class="craftbox">\n    <div class="craftbox-head"><h2><a href="{folder}/">{label}</a></h2><a class="all" href="{folder}/">See all</a></div>\n'
             f'    <div class="craftbox-groups">\n' + "\n".join(out) + "\n    </div>\n  </section>")
