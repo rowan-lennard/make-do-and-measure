@@ -212,3 +212,13 @@ dialog.fb::backdrop{background:rgba(34,32,42,.55)}
 .daily-pic .grid{stroke:light-dark(#E2DEDA,#3d3846);stroke-width:.02}
 .daily-pic .notch{fill:light-dark(#8a8790,#9a95a3);stroke:none}
 @media(max-width:480px){.crafts{gap:2px 12px}.crafts a{font-size:14px}.crafts .wide{display:none}}
+
+/* tip strip under a tool's result */
+.tip{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 14px;align-items:start;margin-top:24px;padding:18px 20px;border-radius:20px;background:var(--soft)}
+.tip p{margin:0;font-size:15px;color:var(--muted)}
+.tip p b{color:var(--ink)}
+.tip .btn{grid-column:1/-1;justify-self:start;text-decoration:none;display:inline-flex;align-items:center}
+@media(min-width:820px){.tip{grid-template-columns:auto minmax(0,1fr) auto}.tip .btn{grid-column:auto}}
+.tip-ball{flex:none}
+footer .tiplink{color:inherit;text-underline-offset:3px}
+footer .flinks{white-space:nowrap}

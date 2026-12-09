@@ -13,6 +13,8 @@ BASE = "https://makedoandmeasure.co.uk/"   # the live address, for the links Goo
 PINTEREST_VERIFY = "a1ca922e815964bb3248039beacd6de8"
 # Cloudflare Web Analytics (cookieless visitor counts): paste the token from the snippet Cloudflare gives you, then rebuild.
 CF_ANALYTICS_TOKEN = "6ba941dad64244bcb9a4bd2995ecaea8"
+# Tips: the address of the Ko-fi page, e.g. "https://ko-fi.com/makedoandmeasure". Left empty, no tip buttons show anywhere.
+KOFI = ""
 
 # (craft, url slug, section id in tools.html, tab label, page heading, <title>, meta description, card blurb)
 TOOLS = {
@@ -119,6 +121,7 @@ def page(path, title, desc, body, craft=None, tool=None, tabs="", intro=("Free l
     data = (f' data-craft="{craft}"' if craft else "") + (f' data-tool="{tool}"' if tool else "")
     beacon = (f"<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{\"token\": \"{e(CF_ANALYTICS_TOKEN)}\"}}'></script>\n"
               if CF_ANALYTICS_TOKEN and index else "")
+    tipfoot = f' &middot; <a class="tiplink" href="{e(KOFI)}" target="_blank" rel="noopener">Leave a tip</a>' if KOFI else ""
     doc = f"""<!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -205,7 +208,7 @@ def page(path, title, desc, body, craft=None, tool=None, tabs="", intro=("Free l
 </dialog>
 
 <footer>
-  <div class="wrap"><b>Make Do &amp; Measure</b><span>Little tools for knitters and makers. <button class="linkbtn" type="button" data-fb="feedback">Send feedback</button></span></div>
+  <div class="wrap"><b>Make Do &amp; Measure</b><span>Little tools for knitters and makers. <span class="flinks"><button class="linkbtn" type="button" data-fb="feedback">Send feedback</button>{tipfoot}</span></span></div>
 </footer>
 <script src="{root}assets/tools.js?v={JS_V}"></script>
 {beacon}</body>
@@ -251,6 +254,23 @@ def contents(craft):
     return (f'  <section class="craftbox">\n    <div class="craftbox-head"><h2><a href="{folder}/">{label}</a></h2><a class="all" href="{folder}/">See all</a></div>\n'
             f'    <div class="craftbox-groups">\n' + "\n".join(out) + "\n    </div>\n  </section>")
 
+BALL = ('<svg class="tip-ball" aria-hidden="true" viewBox="0 0 52 48" width="52" height="48">'
+        '<path d="M38 38c4 3 9 3 12 0" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>'
+        '<clipPath id="tip-ball-c"><circle cx="23" cy="24" r="19.2"/></clipPath>'
+        '<circle cx="23" cy="24" r="20" fill="var(--pink)"/>'
+        '<g fill="none" stroke="var(--dark)" stroke-width="1.8" stroke-linecap="round" clip-path="url(#tip-ball-c)">'
+        '<path d="M8 12c12 2 26 14 30 26M14 6c10 6 21 19 25 31M4 22c11-1 25 5 35 16"/>'
+        '<path d="M31 6c-9 6-15 20-14 37M39 13c-9 5-14 17-13 29"/></g>'
+        '<path d="M38 38c-5 4-13 6-19 5" fill="none" stroke="var(--dark)" stroke-width="1.8" stroke-linecap="round"/></svg>')
+
+def tip():
+    """A small thank-you strip under a tool's result, linking to the Ko-fi page. Nothing until KOFI is filled in."""
+    if not KOFI:
+        return ""
+    return (f'  <aside class="tip">{BALL}<p><b>Saved you some sums?</b> These tools are free, made by one person who loves yarn. '
+            f'If this one helped, you can say thanks with a small tip.</p>\n'
+            f'    <a class="btn" href="{e(KOFI)}" target="_blank" rel="noopener">Buy me a ball of yarn</a></aside>')
+
 PIN_W, PIN_H = 1000, 1500
 
 def guide(path, g, name):
@@ -271,6 +291,7 @@ for craft, tools in TOOLS.items():
         # the tool's own heading becomes the page's main heading
         body = re.sub(r"<h2( id=\"c-title\")?>(.*?)</h2>", lambda m: f"<h1{m.group(1) or ''}>{e(heading) if heading else m.group(2)}</h1>", body, count=1)
         path = f"{folder}/{slug}"
+        body += "\n" + tip()
         g = GUIDES.get(path)
         if g:
             body += "\n" + guide(path, g, heading or tab)
