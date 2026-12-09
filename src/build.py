@@ -355,6 +355,32 @@ page("404-tmp", f"Page not found | {SITE}", "That page isn't here.",
 t = (OUT / "404-tmp/index.html").read_text().replace('="../', '="/')
 (OUT / "404.html").write_text(t)
 (OUT / "404-tmp/index.html").unlink(); (OUT / "404-tmp").rmdir()
+# Pinterest feeds: one RSS feed per board. Pinterest checks each feed about once a day and turns new items into pins.
+# A pin joins its feed on its date in src/pins/schedule.json (UK time); the first pin of each feed is there from the start,
+# so the feed can be connected straight away. A daily GitHub Action rebuilds the site so each pin appears on its day.
+import datetime, email.utils, zoneinfo
+TODAY = datetime.datetime.now(zoneinfo.ZoneInfo("Europe/London")).date()
+SCHED = json.loads((HERE / "pins" / "schedule.json").read_text())
+BOARDS = {"knitting": "Knitting calculators", "crochet": "Crochet tools and charts", "stripes": "Stripe ideas"}
+(OUT / "feeds").mkdir(exist_ok=True)
+x = lambda v: html.escape(str(v), quote=True)
+for feed, board in BOARDS.items():
+    auto = [p for p in SCHED if p["auto"] and p["feed"] == feed]
+    live = [p for i, p in enumerate(auto) if i == 0 or datetime.date.fromisoformat(p["date"]) <= TODAY]
+    items = ""
+    for p in live:
+        img = BASE + "pins/" + p["image"]
+        size = (OUT / "pins" / p["image"]).stat().st_size
+        link = p["link"] + f"?utm_source=pinterest&utm_content=pin{p['n']}"
+        when = email.utils.format_datetime(datetime.datetime.fromisoformat(min(p["date"], TODAY.isoformat()) + "T09:00:00+00:00"))
+        items += (f"  <item>\n    <title>{x(p['title'])}</title>\n    <link>{x(link)}</link>\n    <guid isPermaLink=\"false\">mdm-pin-{p['n']}</guid>\n"
+                  f"    <pubDate>{when}</pubDate>\n    <description>{x(p['description'])}</description>\n"
+                  f"    <enclosure url=\"{img}\" length=\"{size}\" type=\"image/png\"/>\n    <media:content url=\"{img}\" medium=\"image\" type=\"image/png\" width=\"1000\" height=\"1500\"/>\n  </item>\n")
+    (OUT / "feeds" / f"{feed}.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">\n<channel>\n'
+        f"  <title>{x(SITE)}: {x(board)}</title>\n  <link>{BASE}</link>\n  <description>Pins for the {x(board)} board.</description>\n  <language>en-gb</language>\n"
+        + items + "</channel>\n</rss>\n")
+
 # sitemap.xml and robots.txt tell Google which pages exist
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{u}</loc></url>\n" for u in PAGES) + "</urlset>\n")
