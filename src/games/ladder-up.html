@@ -139,7 +139,7 @@ main{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;gap
 .badge{display:block;width:max-content;max-width:100%;margin:10px auto 0;background:var(--pink);color:var(--dark);font-weight:800;padding:6px 16px;border-radius:99px}
 .badge[hidden]{display:none}
 .proto{font-size:13px;color:var(--soft);margin:12px 0 0}
-.peek{position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:15;width:min(240px,64vw);background:light-dark(#fff,#25222c);color:var(--ink);border:0;border-radius:20px 20px 0 0;box-shadow:0 -3px 18px rgba(34,32,42,.13);padding:20px 18px calc(12px + env(safe-area-inset-bottom,0px));font:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;touch-action:none;transition:width .25s}
+.peek{position:fixed;left:50%;bottom:0;transform:translate(-50%,var(--dy,0px));user-select:none;-webkit-user-select:none;z-index:15;width:min(240px,64vw);background:light-dark(#fff,#25222c);color:var(--ink);border:0;border-radius:20px 20px 0 0;box-shadow:0 -3px 18px rgba(34,32,42,.13);padding:20px 18px calc(12px + env(safe-area-inset-bottom,0px));font:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;touch-action:none;transition:width .25s}
 .peek::before{content:"";position:absolute;top:8px;left:50%;width:36px;height:4px;border-radius:2px;background:var(--line);transform:translateX(-50%)}
 .peek b{font-weight:700;font-size:16px}.peek small{display:none}
 .peek svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -149,6 +149,9 @@ main{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;gap
 body{padding-bottom:84px}body:has(.peek.fin){padding-bottom:130px}
 .pn .next{margin-top:14px;color:var(--soft)}
 .pn .streak{margin:-2px 0 14px;color:var(--soft)}.pn .streak b{color:var(--ink)}.pn .cnt{color:var(--soft);font-size:14px;margin:-2px 0 10px}
+@keyframes pnUp{from{transform:translateY(100%)}to{transform:none}}@keyframes ovIn{from{background:rgba(34,32,42,0)}}
+@media (max-width:599px) and (prefers-reduced-motion:no-preference){.ov:not([hidden]){animation:ovIn .3s ease-out}.ov:not([hidden])>.pn{animation:pnUp .38s cubic-bezier(.2,.9,.25,1)}}
+.peek::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:240px;background:inherit}
 </style>
 </head>
 <body>
@@ -481,11 +484,14 @@ fillHow();load(todayIdx);
 if(S.done)setTimeout(finish,300);
 else if(!store.get('lu-seen')){store.set('lu-seen',1);openOv('howOv')}
 function peekOpen(){ if(S.done)finish();else openOv('menuOv'); }
-(()=>{const p=document.getElementById('peek');let y0=null,sw=0;
-p.addEventListener('pointerdown',e=>{y0=e.clientY;sw=0});
-p.addEventListener('pointermove',e=>{if(y0!=null&&y0-e.clientY>24&&!sw){sw=1;y0=null;peekOpen()}});
-p.addEventListener('pointerup',()=>{y0=null});
-p.addEventListener('click',()=>{if(sw){sw=0;return}peekOpen()})})();
+(()=>{const p=document.getElementById('peek');let y0=null,dy=0,moved=0;
+const set=(v,anim)=>{p.style.transition=anim?'transform .32s cubic-bezier(.3,1.4,.5,1)':'none';p.style.setProperty('--dy',-v+'px')};
+const lift=()=>{const th=p.offsetHeight,up=Math.max(0,dy);p.style.transition='none';p.style.opacity='0';peekOpen();const pn=document.querySelector('.ov:not([hidden])>.pn');if(pn&&pn.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&innerWidth<600){const h=pn.offsetHeight;pn.animate([{transform:`translateY(${Math.max(0,h-th-up)}px)`},{transform:'none'}],{duration:340,easing:'cubic-bezier(.2,.9,.25,1)'})}p.style.setProperty('--dy','0px');setTimeout(()=>{p.style.transition='opacity .2s';p.style.opacity=''},400)};
+p.addEventListener('pointerdown',e=>{y0=e.clientY;dy=0;moved=0;p.setPointerCapture(e.pointerId);set(0)});
+p.addEventListener('pointermove',e=>{if(y0==null)return;const d=y0-e.clientY;if(Math.abs(d)>4)moved=1;dy=d>0?(d<90?d:90+(d-90)*.35):d*.15;set(dy)});
+const end=()=>{if(y0==null)return;y0=null;if(!moved||dy>45)lift();else set(0,1)};
+p.addEventListener('pointerup',end);p.addEventListener('pointercancel',()=>{y0=null;set(0,1)});
+p.addEventListener('click',e=>{if(e.detail===0)peekOpen()})})();
 function updPeek(fin,title,sub){const p=document.getElementById('peek');p.classList.toggle('fin',!!fin);document.getElementById('peekT').textContent=title;document.getElementById('peekS').textContent=sub||'';p.setAttribute('aria-label',fin?title+'. '+sub:title)}
 }
 </script>
