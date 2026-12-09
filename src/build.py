@@ -168,11 +168,6 @@ def page(path, title, desc, body, craft=None, tool=None, tabs="", intro=("Free l
       <h2>Charts made just for you</h2>
       <p>Custom patterns to download, drawn from the things you love. Cross-stitch, sewing and paper tools are on their way too.</p>
     </div>
-    <ul>
-      <li><span>A name or initials in fair isle letters</span><b>PDF</b></li>
-      <li><span>A favourite flower or animal as a cross-stitch chart</span><b>PDF</b></li>
-      <li><span>A small motif to add to a hat or jumper</span><b>PDF</b></li>
-    </ul>
   </div>
 </section>
 
