@@ -146,7 +146,7 @@ def page(path, title, desc, body, craft=None, tool=None, tabs="", intro=("Free l
     <nav class="crafts" aria-label="Crafts">
       <a href="{root}knitting/"{cur('knit')}>Knitting</a>
       <a href="{root}crochet/"{cur('crochet')}>Crochet</a>
-      <a href="{root}games/sewdoku/">SewDoku <small class="wide">daily puzzle</small></a>
+      <a href="{root}#puzzles">Puzzles <small class="wide">daily</small></a>
       <a href="{root}#soon">More crafts <small>soon</small></a>
     </nav>
   </div>
@@ -334,16 +334,33 @@ def game_page(path, src, title, desc, share):
 game_page("games/sewdoku", "games/sewdoku.html", "SewDoku: a daily sewing puzzle",
           "A new number puzzle every day, cross-stitched onto aida cloth. Notches between squares mean next-door numbers. Free, with hints that explain each move.",
           "sewdoku")
+# Ladder Up, the daily knitting puzzle: same set-up as SewDoku, source in src/games/ladder-up.html.
+game_page("games/ladder-up", "games/ladder-up.html", "Ladder Up: a daily knitting puzzle",
+          "A knitting logic puzzle every day. Latch dropped stitches back up as knits and purls so every row and column balances. Free, with hints that explain each move.",
+          "ladder-up")
 
-DAILY = """  <section class="daily">
-    <div class="daily-text">
-      <h2 class="pill">Daily puzzle</h2>
-      <p class="daily-name">SewDoku</p>
-      <p>A new number puzzle every day, cross-stitched onto aida cloth. A notch between two squares means next-door numbers. Gentle on Mondays, fiendish by Saturday.</p>
-      <a class="btn" href="games/sewdoku/">Play today's puzzle</a>
+DAILY = """  <section class="puzzles" id="puzzles">
+    <h2 class="pill">Daily puzzles</h2>
+    <div class="daily">
+      <div class="daily-text">
+        <p class="daily-name">SewDoku</p>
+        <p>A new number puzzle every day, cross-stitched onto aida cloth. A notch between two squares means next-door numbers. Gentle on Mondays, fiendish by Saturday.</p>
+        <a class="btn" href="games/sewdoku/">Play today's SewDoku</a>
+      </div>
+      <svg class="daily-pic" viewBox="0 0 3 3" width="220" height="220" aria-hidden="true">{cells}</svg>
     </div>
-    <svg class="daily-pic" viewBox="0 0 3 3" width="220" height="220" aria-hidden="true">{cells}</svg>
+    <div class="daily">
+      <div class="daily-text">
+        <p class="daily-name">Ladder Up</p>
+        <p>A knitting logic puzzle every day. Latch the dropped stitches back up as knits and purls so every row and column balances. Small on Mondays, big by Sunday.</p>
+        <a class="btn" href="games/ladder-up/">Play today's Ladder Up</a>
+      </div>
+      <svg class="daily-pic" viewBox="0 0 96 96" width="220" height="220" aria-hidden="true">{ladder}</svg>
+    </div>
   </section>"""
+
+# A 4 x 4 corner of a Ladder Up swatch (drawn with the game's own code): one ladder half latched, with its loose loop.
+LADDER_PIC = (HERE / "games/ladder-up-pic.svg").read_text().strip()
 
 def daily_pic():
     """A 3 x 3 corner of a SewDoku board: stamped numbers in ink, the rest cross-stitched in the game's threads."""
@@ -368,7 +385,7 @@ def daily_pic():
 
 page("", f"{SITE}: free tools for knitters and crocheters",
      "Free calculators for UK knitters and crocheters: enough yarn, yarn swaps, cast-on tails, tension, increasing evenly, stripes, needle and hook sizes, UK and US terms and name charts.",
-     '<div class="contents">\n' + "\n".join(contents(c) for c in TOOLS) + "\n</div>\n" + tip("If they've helped") + "\n" + DAILY.replace("{cells}", daily_pic()),
+     '<div class="contents">\n' + "\n".join(contents(c) for c in TOOLS) + "\n</div>\n" + tip("If they've helped") + "\n" + DAILY.replace("{cells}", daily_pic()).replace("{ladder}", LADDER_PIC),
      schema={"@context": "https://schema.org", "@type": "WebSite", "name": SITE, "url": BASE, "inLanguage": "en-GB"})
 
 # About & contact: who runs the site, how to get in touch, and the tips and refunds policy (Stripe asks for these on the site).
@@ -376,7 +393,7 @@ EMAIL = "hello@makedoandmeasure.co.uk"
 ABOUT = f"""  <article class="hub about">
     <h1>About &amp; contact</h1>
     <h2>What this is</h2>
-    <p>{e(SITE)} is a small website of free tools for knitters and crocheters: yarn calculators, tension and needle size converters, stripe and name chart makers, UK and US terms, and SewDoku, a daily sewing-themed puzzle. Everything on the site is free to use, with no account needed.</p>
+    <p>{e(SITE)} is a small website of free tools for knitters and crocheters: yarn calculators, tension and needle size converters, stripe and name chart makers, UK and US terms, and two daily puzzles: SewDoku, with sewing-themed numbers, and Ladder Up, where you mend dropped stitches. Everything on the site is free to use, with no account needed.</p>
     <h2>Get in touch</h2>
     <p>Email <a href="mailto:{EMAIL}">{EMAIL}</a>, or use the <button class="linkbtn inline" type="button" data-fb="feedback">feedback form</button>. We aim to reply within a few days.</p>
     <h2 id="tips">Tips</h2>
