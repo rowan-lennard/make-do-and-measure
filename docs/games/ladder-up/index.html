@@ -324,16 +324,16 @@ const fmt=ms=>{const s=Math.floor(ms/1000);return`${Math.floor(s/60)}:${String(s
 const W=24,H=24;
 /* flat stitches, drawn like the stripe planner's: solid leaf-shaped legs on a slightly darker gap */
 function vee(x,y){const leg=f=>{const X=v=>f?x+W-v*W:x+v*W,Y=v=>y+v*H;return`M${X(.5)},${Y(.97)}C${X(.16)},${Y(.82)} ${X(.02)},${Y(.36)} ${X(.1)},${Y(.04)}C${X(.34)},${Y(.1)} ${X(.5)},${Y(.48)} ${X(.5)},${Y(.97)}Z`};return leg(0)+leg(1)}
-function cols(y){return{col:y,back:shade(y,-.25),hole:shade(y,.88),rung:y,loop:shade(y,-.22),dk:shade(y,-.22),mark:'#22202A'}}
-function stitch(v,x,y,K,mine){const ol=mine?` stroke="${K.mark}" stroke-width="1.4" stroke-linejoin="round"`:'';
+function cols(y){return{col:y,back:shade(y,-.25),hole:shade(y,.88),rung:y,loop:shade(y,-.22),dk:shade(y,-.22),mark:'#22202A',halo:shade(y,.82)}}
+function stitch(v,x,y,K,mine){const ol=!mine?'':K.halo?` stroke="${K.halo}" stroke-width="3" paint-order="stroke" stroke-linejoin="round"`:` stroke="${K.mark}" stroke-width="1.4" stroke-linejoin="round"`;
  if(v==0)return`<path d="${vee(x,y)}" fill="${K.col}"${ol}/>`;
  if(v==1)return`<ellipse cx="${x+W/2}" cy="${y+H/2}" rx="${W*.48}" ry="${H*.3}" fill="${K.col}"${ol}/>`;
  return`<rect x="${x+2}" y="${y+H/2-1.8}" width="${W-4}" height="3.6" rx="1.8" fill="${K.rung}"/>`}
 function swatch(grid,K,id,given){const rows=grid.length,cn=grid[0].length,mine=(r,c)=>given&&!given[r][c];
  let s=`<defs><clipPath id="${id}"><rect width="${cn*W}" height="${rows*H}"/></clipPath></defs><g clip-path="url(#${id})"><rect width="${cn*W}" height="${rows*H}" fill="${K.back}"/>`;
- for(let r=0;r<rows;r++)for(let c=0;c<cn;c++)if(mine(r,c))s+=`<rect x="${c*W+1}" y="${r*H}" width="${W-2}" height="${H}" fill="${K.hole}"/>`;
+ for(let r=0;r<rows;r++)for(let c=0;c<cn;c++)if(mine(r,c)&&grid[r][c]==-1)s+=`<rect x="${c*W+1}" y="${r*H}" width="${W-2}" height="${H}" fill="${K.hole}"/>`;
  for(let r=rows-1;r>=0;r--)for(let c=0;c<cn;c++)if(grid[r][c]==-1)s+=stitch(-1,c*W,r*H,K);
- for(let r=rows-1;r>=0;r--)for(let c=0;c<cn;c++)if(grid[r][c]!=-1)s+=stitch(grid[r][c],c*W,r*H,K,mine(r,c));
+ for(const m of[0,1])for(let r=rows-1;r>=0;r--)for(let c=0;c<cn;c++)if(grid[r][c]!=-1&&!!mine(r,c)==!!m)s+=stitch(grid[r][c],c*W,r*H,K,mine(r,c));
  return s+'</g>'}
 const loopPath=(x,y,K)=>{const d=`M${x-W*.24} ${y+H*.32}C${x-W*.3} ${y-H*.45} ${x+W*.3} ${y-H*.45} ${x+W*.24} ${y+H*.32}`;return`<path d="${d}" fill="none" stroke="${K.loop}" stroke-width="3.4" stroke-linecap="round"/>`};
 
@@ -348,7 +348,7 @@ function load(idx){
  if(!S||!S.cur||S.cur.length!=n)S={cur:P.start.map(r=>r.slice()),hints:0,el:0,done:0};
  undo=[];flash=null;sel=P.runs.findIndex(u=>loopRow(u)>=0);paused=false;$('why').hidden=true;
  $('lbl').textContent=`Daily No. ${idx+1}`;$('dc').textContent=L.name;
- const KI={...P.K,mark:'var(--ink)'};$('kIco').innerHTML=stitch(0,0,0,KI,1);$('pIco').innerHTML=stitch(1,0,0,KI,1);
+ const KI={...P.K,mark:'var(--ink)',halo:0};$('kIco').innerHTML=stitch(0,0,0,KI,1);$('pIco').innerHTML=stitch(1,0,0,KI,1);
  draw();showTime();
 }
 const save=()=>store.set('lu-'+P.idx,S);
