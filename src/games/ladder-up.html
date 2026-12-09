@@ -315,7 +315,7 @@ function vee(x,y){const leg=f=>{const X=v=>f?x+W-v*W:x+v*W,Y=v=>y+v*H;return`M${
 function cols(y){return{col:y,back:shade(y,-.25),hole:shade(y,.88),rung:y,loop:shade(y,-.22),dk:shade(y,-.22),mark:'#22202A'}}
 function stitch(v,x,y,K,mine){const ol=mine?` stroke="${K.mark}" stroke-width="1.4" stroke-linejoin="round"`:'';
  if(v==0)return`<path d="${vee(x,y)}" fill="${K.col}"${ol}/>`;
- if(v==1)return`<rect x="${x+W*.05}" y="${y+H*.27}" width="${W*.9}" height="${H*.46}" rx="${H*.23}" fill="${K.col}"${ol}/>`;
+ if(v==1)return`<ellipse cx="${x+W/2}" cy="${y+H/2}" rx="${W*.48}" ry="${H*.3}" fill="${K.col}"${ol}/>`;
  return[.3,.7].map(f=>`<rect x="${x+3}" y="${y+H*f-1.6}" width="${W-6}" height="3.2" rx="1.6" fill="${K.rung}"/>`).join('')}
 function swatch(grid,K,id,given){const rows=grid.length,cn=grid[0].length,mine=(r,c)=>given&&!given[r][c];
  let s=`<defs><clipPath id="${id}"><rect width="${cn*W}" height="${rows*H}"/></clipPath></defs><g clip-path="url(#${id})"><rect width="${cn*W}" height="${rows*H}" fill="${K.back}"/>`;
