@@ -168,11 +168,6 @@ def page(path, title, desc, body, craft=None, tool=None, tabs="", intro=("Free l
       <h2>Charts made just for you</h2>
       <p>Custom patterns to download, drawn from the things you love. Cross-stitch, sewing and paper tools are on their way too.</p>
     </div>
-    <ul>
-      <li><span>A name or initials in fair isle letters</span><b>PDF</b></li>
-      <li><span>A favourite flower or animal as a cross-stitch chart</span><b>PDF</b></li>
-      <li><span>A small motif to add to a hat or jumper</span><b>PDF</b></li>
-    </ul>
   </div>
 </section>
 
@@ -249,11 +244,12 @@ def grouped_list(craft):
     return '<div class="groups">\n' + "\n".join(out) + "\n</div>"
 
 def contents(craft):
-    """Home page: one box per craft, its groups side by side, tool names only."""
+    """Home page: one box per craft, its groups side by side, each tool's name in serif over a short plain description."""
     folder, _, label, _ = CRAFT[craft]
     out = []
     for name, tools in groups(craft):
-        links = "".join(f'<li><a href="{folder}/{slug}/">{e(heading or tab)}</a></li>' for slug, _, tab, heading, *_ in tools)
+        links = "".join(f'<li><a href="{folder}/{slug}/"><b>{e(heading or tab)}</b><small>{e(blurb)}</small></a></li>'
+                        for slug, _, tab, heading, _, _, blurb in tools)
         out.append(f'    <div><h3 class="pill">{e(name)}</h3><ul>{links}</ul></div>')
     return (f'  <section class="craftbox">\n    <div class="craftbox-head"><h2><a href="{folder}/">{label}</a></h2><a class="all" href="{folder}/">See all</a></div>\n'
             f'    <div class="craftbox-groups">\n' + "\n".join(out) + "\n    </div>\n  </section>")
@@ -267,12 +263,13 @@ BALL = ('<svg class="tip-ball" aria-hidden="true" viewBox="0 0 52 48" width="52"
         '<path d="M31 6c-9 6-15 20-14 37M39 13c-9 5-14 17-13 29"/></g>'
         '<path class="base" d="M38 38c-5 4-13 6-19 5" fill="none" stroke-width="1.8" stroke-linecap="round"/></svg>')
 
-def tip():
-    """A small thank-you strip under a tool's result, linking to the Ko-fi page. Nothing until KOFI is filled in."""
+def tip(helped="If this one helped"):
+    """A small thank-you strip linking to the Ko-fi page: under a tool's result, and under the tool lists on the home and craft pages.
+    Nothing until KOFI is filled in."""
     if not KOFI:
         return ""
     return (f'  <aside class="tip">{BALL}<p><b>Saved you some sums?</b> These tools are free, made by one person who loves yarn. '
-            f'If this one helped, you can say thanks with a small tip.</p>\n'
+            f'{helped}, you can say thanks with a small tip.</p>\n'
             f'    <a class="btn" href="{e(KOFI)}" target="_blank" rel="noopener">Buy me a ball of yarn</a></aside>')
 
 PIN_W, PIN_H = 1000, 1500
@@ -311,7 +308,7 @@ for craft, tools in TOOLS.items():
              share=f"{folder}-{slug}" if g else "home", schema=schema)
     page(folder, f"{label}: free calculators and charts | {SITE}",
          f"Free {name.lower()} calculators: " + ", ".join(t[2].lower() for t in tools) + ".",
-         f'  <section class="hub"><h1>{label}</h1>\n{grouped_list(craft)}\n  </section>',
+         f'  <section class="hub"><h1>{label}</h1>\n{grouped_list(craft)}\n{tip("If they\'ve helped")}\n  </section>',
          craft, None, "", (label, sub), share=folder)
 
 # SewDoku, the daily puzzle. src/games/sewdoku.html is a whole page of its own (its own look and layout, made to fit a phone screen);
@@ -371,7 +368,7 @@ def daily_pic():
 
 page("", f"{SITE}: free tools for knitters and crocheters",
      "Free calculators for UK knitters and crocheters: enough yarn, yarn swaps, cast-on tails, tension, increasing evenly, stripes, needle and hook sizes, UK and US terms and name charts.",
-     '<div class="contents">\n' + "\n".join(contents(c) for c in TOOLS) + "\n</div>\n" + DAILY.replace("{cells}", daily_pic()),
+     '<div class="contents">\n' + "\n".join(contents(c) for c in TOOLS) + "\n</div>\n" + tip("If they've helped") + "\n" + DAILY.replace("{cells}", daily_pic()),
      schema={"@context": "https://schema.org", "@type": "WebSite", "name": SITE, "url": BASE, "inLanguage": "en-GB"})
 
 # About & contact: who runs the site, how to get in touch, and the tips and refunds policy (Stripe asks for these on the site).
