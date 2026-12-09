@@ -316,10 +316,11 @@ function cols(y){return{col:y,back:shade(y,-.25),hole:shade(y,.88),rung:y,loop:s
 function stitch(v,x,y,K,mine){const ol=!mine?'':K.halo?` stroke="${K.halo}" stroke-width="3" paint-order="stroke" stroke-linejoin="round"`:` stroke="${K.mark}" stroke-width="1.4" stroke-linejoin="round"`;
  if(v==0)return`<path d="${vee(x,y)}" fill="${K.col}"${ol}/>`;
  if(v==1)return`<ellipse cx="${x+W/2}" cy="${y+H/2}" rx="${W*.48}" ry="${H*.22}" fill="${K.col}"${ol}/>`;
- return mine?`<path d="M${x+W*.04} ${y+H*.32}Q${x+W/2} ${y+H*.92} ${x+W*.96} ${y+H*.32}" fill="none" stroke="${K.rung}" stroke-width="3" stroke-linecap="round"/>`:`<rect x="${x+W*.02}" y="${y+H/2-1.5}" width="${W*.96}" height="3" rx="1.5" fill="${K.rung}"/>`}
+ {const d=mine||0,cl=shade(K.col,.4*Math.max(0,1-d/3));if(d==0&&typeof ARCH!="undefined"&&ARCH)return`<path d="M${x+W*.04} ${y+H*.66}Q${x+W/2} ${y+H*.06} ${x+W*.96} ${y+H*.66}" fill="none" stroke="${cl}" stroke-width="3" stroke-linecap="round"/>`;
+ return`<rect x="${x+W*.02}" y="${y+H/2-1.5}" width="${W*.96}" height="3" rx="1.5" fill="${cl}"/>`}}
 function swatch(grid,K,id,given){const rows=grid.length,cn=grid[0].length,mine=(r,c)=>given&&!given[r][c];
  let s=`<defs><clipPath id="${id}"><rect width="${cn*W}" height="${rows*H}"/></clipPath></defs><g clip-path="url(#${id})"><rect width="${cn*W}" height="${rows*H}" fill="${K.back}"/>`;
-  for(let r=rows-1;r>=0;r--)for(let c=0;c<cn;c++)if(grid[r][c]==-1)s+=stitch(-1,c*W,r*H,K,r==rows-1||grid[r+1][c]!=-1);
+  for(let r=rows-1;r>=0;r--)for(let c=0;c<cn;c++)if(grid[r][c]==-1)s+=stitch(-1,c*W,r*H,K,(()=>{let k=r+1;while(k<rows&&grid[k][c]==-1)k++;return k-r-1})());
  for(const m of[0,1])for(let r=rows-1;r>=0;r--)for(let c=0;c<cn;c++)if(grid[r][c]!=-1&&!!mine(r,c)==!!m)s+=stitch(grid[r][c],c*W,r*H,K,mine(r,c));
  return s+'</g>'}
 const loopPath=(x,y,K)=>'';const oldLoop=(x,y,K)=>{const d=`M${x-W*.24} ${y+H*.32}C${x-W*.3} ${y-H*.45} ${x+W*.3} ${y-H*.45} ${x+W*.24} ${y+H*.32}`;return`<path d="${d}" fill="none" stroke="${K.loop}" stroke-width="3.4" stroke-linecap="round"/>`};
