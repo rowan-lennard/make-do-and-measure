@@ -167,8 +167,8 @@ main{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;gap
    <button class="tl" id="hb"><svg class="i" viewBox="0 0 24 24"><path d="M12 3.5a5.5 5.5 0 0 1 5.5 5.5c0 2.6-1.7 4.6-4 5.3L12 20.5 10.5 14.3c-2.3-.7-4-2.7-4-5.3A5.5 5.5 0 0 1 12 3.5z"/><circle cx="12" cy="9" r="1.9" fill="var(--yellow)" stroke="var(--dark)" stroke-width="1.1"/></svg><span>Hint</span></button>
   </div>
   <div class="pad" id="pad">
-   <button class="sp" id="kb"><svg id="kIco" viewBox="-1 -1 26 26"></svg><span>Knit<small>a V</small></span></button>
-   <button class="sp" id="pb"><svg id="pIco" viewBox="-1 -1 26 26"></svg><span>Purl<small>a bump</small></span></button>
+   <button class="sp" id="kb"><svg id="kIco" viewBox="-2 -2 28 28"></svg><span>Knit<small>a V</small></span></button>
+   <button class="sp" id="pb"><svg id="pIco" viewBox="-2 -2 28 28"></svg><span>Purl<small>a bump</small></span></button>
   </div>
   <p class="why" id="why" hidden></p>
   <p class="keys">On a keyboard: arrows pick a ladder, K knit, P purl, Backspace unpick, Z undo, H hint.</p>
@@ -336,7 +336,7 @@ function load(idx){
  if(!S||!S.cur||S.cur.length!=n)S={cur:P.start.map(r=>r.slice()),hints:0,el:0,done:0};
  undo=[];flash=null;sel=P.runs.findIndex(u=>loopRow(u)>=0);paused=false;$('why').hidden=true;
  $('lbl').textContent=`Daily No. ${idx+1}`;$('dc').textContent=L.name;
- const KI={...P.K,mark:'var(--ink)',halo:0};$('kIco').innerHTML=stitch(0,0,0,KI,1);$('pIco').innerHTML=stitch(1,0,0,KI,1);
+ const KI=P.K;$('kIco').innerHTML=stitch(0,0,0,KI,1);$('pIco').innerHTML=stitch(1,0,0,KI,1);
  draw();showTime();
 }
 const save=()=>store.set('lu-'+P.idx,S);
