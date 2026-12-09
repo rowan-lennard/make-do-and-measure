@@ -16,7 +16,7 @@ PINTEREST_VERIFY = "a1ca922e815964bb3248039beacd6de8"
 AWIN_VERIFY = "Awin"
 CF_ANALYTICS_TOKEN = "6ba941dad64244bcb9a4bd2995ecaea8"
 # Tips: the address of the Ko-fi page, e.g. "https://ko-fi.com/makedoandmeasure". Left empty, no tip buttons show anywhere.
-KOFI = ""
+KOFI = "https://ko-fi.com/makedoandmeasure"
 
 # (craft, url slug, section id in tools.html, tab label, page heading, <title>, meta description, card blurb)
 TOOLS = {
