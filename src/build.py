@@ -88,6 +88,11 @@ CRAFT = {"knit": ("knitting", "Knitting", "Knitting tools", "Quick sums for knit
 SECTIONS = {m.group(1): m.group(0) for m in re.finditer(r'  <section class="tool[^"]*" id="([^"]+)">.*?</section>', (HERE / "tools.html").read_text(), re.S)}
 
 e = lambda s: html.escape(s, quote=True)
+# A short fingerprint of the style sheet and script goes on their links, so browsers fetch the new copy after every change
+# instead of pairing new pages with an old, cached style sheet.
+import hashlib
+ver = lambda name: hashlib.md5((OUT / "assets" / name).read_bytes()).hexdigest()[:8]
+CSS_V, JS_V = ver("site.css"), ver("tools.js")
 
 PAGES = []   # every page's address, for sitemap.xml
 
@@ -125,7 +130,7 @@ def page(path, title, desc, body, craft=None, tool=None, tabs="", intro=("Free l
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{root}assets/site.css">
+<link rel="stylesheet" href="{root}assets/site.css?v={CSS_V}">
 </head>
 <body{data}>
 <header>
@@ -202,7 +207,7 @@ def page(path, title, desc, body, craft=None, tool=None, tabs="", intro=("Free l
 <footer>
   <div class="wrap"><b>Make Do &amp; Measure</b><span>Little tools for knitters and makers. <button class="linkbtn" type="button" data-fb="feedback">Send feedback</button></span></div>
 </footer>
-<script src="{root}assets/tools.js"></script>
+<script src="{root}assets/tools.js?v={JS_V}"></script>
 {beacon}</body>
 </html>
 """
@@ -315,7 +320,7 @@ DAILY = """  <section class="daily">
       <p>A new number puzzle every day, cross-stitched onto aida cloth. A notch between two squares means next-door numbers. Gentle on Mondays, fiendish by Saturday.</p>
       <a class="btn" href="games/sewdoku/">Play today's puzzle</a>
     </div>
-    <svg class="daily-pic" viewBox="0 0 3 3" aria-hidden="true">{cells}</svg>
+    <svg class="daily-pic" viewBox="0 0 3 3" width="220" height="220" aria-hidden="true">{cells}</svg>
   </section>"""
 
 def daily_pic():
@@ -323,20 +328,20 @@ def daily_pic():
     font = {4: '...#. ..##. .#.#. #..#. ##### ...#. ...#.', 6: '..##. .#... #.... ####. #...# #...# .###.', 7: '##### ....# ...#. ..#.. .#... .#... .#...'}
     col = {4: '#8CC63F', 6: '#27B5C0', 7: '#4F8BFF'}
     board = [[5, 0, -7], [-6, 9, 0], [0, -4, 1]]
-    out = ['<rect width="3" height="3" class="cloth"/>', '<path class="grid" d="M1 0V3M2 0V3M0 1H3M0 2H3"/>']
+    out = ['<rect width="3" height="3" class="cloth" fill="#fffdf9"/>', '<path class="grid" d="M1 0V3M2 0V3M0 1H3M0 2H3" fill="none" stroke="#E2DEDA" stroke-width=".02"/>']
     for r, row in enumerate(board):
         for c, v in enumerate(row):
             if v > 0:
-                out.append(f'<text x="{c + .5}" y="{r + .72}">{v}</text>')
+                out.append(f'<text x="{c + .5}" y="{r + .72}" font-size=".56" text-anchor="middle" fill="#22202A">{v}</text>')
             elif v < 0:
                 f = font[-v].replace(' ', ''); p = ''; s = 1 / 9
                 for k, ch in enumerate(f):
                     if ch == '#':
                         x = c + (2 + k % 5) / 9; y = r + (1 + k // 5) / 9
                         p += f'M{x+s*.14:.3f} {y+s*.14:.3f}L{x+s*.86:.3f} {y+s*.86:.3f}M{x+s*.86:.3f} {y+s*.14:.3f}L{x+s*.14:.3f} {y+s*.86:.3f}'
-                out.append(f'<path class="st" d="{p}" stroke="{col[-v]}"/>')
+                out.append(f'<path class="st" d="{p}" fill="none" stroke="{col[-v]}" stroke-width=".035" stroke-linecap="round"/>')
     # a notch: the 5 and the 6 under it are next-door numbers
-    out.append('<path class="notch" d="M.5 .93L.57 1L.5 1.07L.43 1Z"/>')
+    out.append('<path class="notch" d="M.5 .93L.57 1L.5 1.07L.43 1Z" fill="#8a8790"/>')
     return "".join(out)
 
 page("", f"{SITE}: free tools for knitters and crocheters",

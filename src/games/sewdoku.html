@@ -166,7 +166,9 @@ main{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;jus
 .ov{position:fixed;inset:0;z-index:20;background:rgba(34,32,42,.42);display:flex;align-items:flex-end;justify-content:center;padding:12px}
 .ov[hidden]{display:none}
 @media (min-width:600px){.ov{align-items:center}}
-.pn{width:min(100%,470px);max-height:calc(100% - 12px);overflow:auto;background:var(--bg);color:var(--ink);border-radius:20px;padding:26px 22px 22px;position:relative;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.pn{width:min(100%,470px);max-height:calc(100% - 12px);overflow:auto;background:light-dark(#ffffff,#25222c);color:var(--ink);border-radius:20px;padding:26px 22px 22px;position:relative;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+/* On phones the panels slide up from the bottom like a sheet, leaving the game in view above */
+@media (max-width:599px){.ov{padding:0}.pn{width:100%;max-height:85%;max-height:85dvh;border-radius:24px 24px 0 0;padding:30px 22px calc(24px + env(safe-area-inset-bottom,0px))}.pn::before{content:"";position:absolute;top:10px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:var(--rule)}}
 .pn h2{font:400 32px/1.05 'Young Serif',Georgia,serif;letter-spacing:-.01em;margin:0 44px 6px 0;text-wrap:balance}
 .pn h3{font-size:16px;margin:20px 0 8px}
 .pn p{margin:0 0 10px}
