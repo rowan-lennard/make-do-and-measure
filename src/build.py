@@ -339,7 +339,7 @@ def daily_pic():
                     if ch == '#':
                         x = c + (2 + k % 5) / 9; y = r + (1 + k // 5) / 9
                         p += f'M{x+s*.14:.3f} {y+s*.14:.3f}L{x+s*.86:.3f} {y+s*.86:.3f}M{x+s*.86:.3f} {y+s*.14:.3f}L{x+s*.14:.3f} {y+s*.86:.3f}'
-                out.append(f'<path class="st" d="{p}" fill="none" stroke="{col[-v]}" stroke-width=".035" stroke-linecap="round"/>')
+                out.append(f'<path class="st t{-v}" d="{p}" fill="none" stroke="{col[-v]}" stroke-width=".035" stroke-linecap="round"/>')
     # a notch: the 5 and the 6 under it are next-door numbers
     out.append('<path class="notch" d="M.5 .93L.57 1L.5 1.07L.43 1Z" fill="#8a8790"/>')
     return "".join(out)
