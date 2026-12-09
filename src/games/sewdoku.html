@@ -198,6 +198,11 @@ main{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;jus
 .quilt i{aspect-ratio:1;border-radius:4px;background-color:var(--q);display:grid;place-items:center;font:400 18px/1 'Young Serif',Georgia,serif;font-style:normal;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35);position:relative}
 .quilt i::after{content:"";position:absolute;inset:4px;border:1.5px dashed rgba(255,255,255,.55);border-radius:2px}
 .quilt i.dk{color:#2d2a30;text-shadow:none}.quilt i.dk::after{border-color:rgba(0,0,0,.28)}
+.k0{background-image:repeating-linear-gradient(-45deg,rgba(0,0,0,.1) 0 2px,transparent 2px 7px)}
+/* A fabric patch: printed cotton with a running stitch sewn round the edge */
+.pt{position:relative;box-shadow:0 1px 2px rgba(0,0,0,.22)}
+.pt::after{content:"";position:absolute;inset:3px;border:1.5px dashed rgba(255,255,255,.75);border-radius:3px;pointer-events:none}
+.lgd i.pt::after{inset:2px;border-width:1px;border-radius:1px}
 .k1{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.2) 0 4px,transparent 4px 9px)}
 .k2{background-image:radial-gradient(rgba(255,255,255,.34) 1.5px,transparent 2px);background-size:8px 8px}
 .k3{background-image:linear-gradient(90deg,rgba(255,255,255,.2) 50%,transparent 50%),linear-gradient(rgba(255,255,255,.2) 50%,transparent 50%);background-size:10px 10px}
@@ -242,9 +247,10 @@ main{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;jus
 .cal button.t{outline:2px solid var(--ink);outline-offset:2px}
 .cal button.dn{border:0;background:none;border-radius:0}
 .dn svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.dn b{position:relative;background:var(--bg);color:var(--ink);border-radius:6px;padding:0 4px;line-height:1.3}
+.cal b{position:relative;z-index:1;background:var(--bg);color:var(--ink);border-radius:6px;padding:0 4px;line-height:1.3}
 .dq i.dn{position:relative;border:0;border-radius:0}
-.lgd i.dn{position:relative;width:18px;height:18px;border-radius:0;background:none}
+.lgd i.dn{position:relative;width:15px;height:15px;border-radius:0;background:none}
+.lgd i.pt{width:15px;height:15px}
 .cal i{color:color-mix(in srgb,var(--ink) 25%,transparent);font-weight:600}
 .lgd i.ip{background:color-mix(in srgb,var(--ink) 10%,transparent);box-shadow:inset 0 0 0 2px var(--ink)}
 .lgd i.no{background:none;border:1.5px dashed color-mix(in srgb,var(--ink) 35%,transparent)}
@@ -400,12 +406,12 @@ function inner(i,v,given,hint,nm){
   return'';
 }
 // A darned patch: threads woven over and under, the way you mend a hole in a sock
-function darn(q){
+function darn(q,n){
   // warp threads run down; weft threads go over every other one, so the patch reads as woven. Fills the square edge to edge.
-  let w='',f='';const P=[.8,2.2,3.6,5,6.4,7.8,9.2];
-  P.forEach((x,k)=>{w+=`M${x} .3V9.7`;P.forEach((y,r)=>{if((k+r)%2)f+=`M${x-.7} ${y}H${x+.7}`})});
+  let w='',f='';n=n||7;const P=[...Array(n)].map((_,k)=>+(.8+k*8.4/(n-1)).toFixed(2)),sw=n<6?1.5:.88;
+  P.forEach((x,k)=>{w+=`M${x} .3V9.7`;P.forEach((y,r)=>{if((k+r)%2)f+=`M${x-sw*.8} ${y}H${x+sw*.8}`})});
   P.forEach(y=>{f+=`M.3 ${y}H.1M9.7 ${y}H9.9`});
-  return`<svg viewBox="0 0 10 10" aria-hidden="true"><path d="${w}" stroke="${q}" stroke-width=".88" stroke-linecap="round"/><path d="${f}" stroke="color-mix(in srgb,${q} 62%,#fff)" stroke-width=".88" stroke-linecap="round"/></svg>`;
+  return`<svg viewBox="0 0 10 10" aria-hidden="true"><path d="${w}" stroke="${q}" stroke-width="${sw}" stroke-linecap="round"/><path d="${f}" stroke="color-mix(in srgb,${q} 62%,#fff)" stroke-width="${sw}" stroke-linecap="round"/></svg>`;
 }
 const LIGHT=new Set([2,3,4,5,6]);
 const spool=d=>`<svg viewBox="0 0 36 46" aria-hidden="true"><rect x="7" y="7" width="22" height="32" rx="2" fill="var(--d${d})"/><path d="M28 34c4 1 5.5 4.5 4 9" fill="none" stroke="var(--d${d})" stroke-width="2" stroke-linecap="round"/><rect x="3" y="2" width="30" height="6" rx="3" fill="var(--birch2)"/><rect x="3" y="38" width="30" height="6" rx="3" fill="var(--birch2)"/><text x="18" y="28" class="sn${LIGHT.has(d)?' sk':''}">${d}</text></svg>`;
@@ -649,14 +655,14 @@ ${F&&!F.done&&L.cur!=='free'?`<button class="cont" data-act="free">Carry on with
       open++;if(R)done++;
       const what=R?`finished in ${fmt(R.t)}`:ip?`started, ${fmt(S.t)} so far`:'not started';
       const dn=R&&R.late;
-      cells+=`<button class="${dn?'dn':R?'y k'+(utc(k)/864e5%5):ip?'ip':''}${k===now?' t':''}" style="--q:${DQ[R?R.d:lv]}" data-act="day" data-k="${k}" aria-label="${DAYS[dow(k)]} ${n}, No. ${no}, ${DN[lv]}, ${dn?'darned, ':''}${what}">${dn?darn(DQ[R.d])+'<b>'+n+'</b>':n}</button>`;
+      cells+=`<button class="${dn?'dn':R?'y pt k'+(utc(k)/864e5%5):ip?'ip':''}${k===now?' t':''}" style="--q:${DQ[R?R.d:lv]}" data-act="day" data-k="${k}" aria-label="${DAYS[dow(k)]} ${n}, No. ${no}, ${DN[lv]}, ${dn?'darned, ':''}${what}">${dn?darn(DQ[R.d])+'<b>'+n+'</b>':R?'<b>'+n+'</b>':n}</button>`;
       if(R||ip)rows=`<tr><td><b>No. ${no}</b> ${when}</td><td>${DN[lv]}${dn?', darned':''}</td><td>${R?fmt(R.t):`<span class="sub">${fmt(S.t)} so far</span>`}</td></tr>`+rows;
     }
     return`<h2>Past patterns</h2>
 <p class="cnt">Missed a day? Darn the hole: sew it now and your streak is mended. <b>${done}</b> of ${open} finished this month.</p>
 <div class="mh"><button class="ib" data-act="pastm" data-d="-1" aria-label="Earlier month"${pastM?'':' disabled'}><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><b>${MON}</b><button class="ib" data-act="pastm" data-d="1" aria-label="Later month"${pastM<last?'':' disabled'}><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
 <div class="cal">${cells}</div>
-<div class="lgd"><span><i class="k1" style="--q:var(--soft)"></i>Finished</span><span><i class="ip"></i>Started</span><span><i class="no"></i>Not started</span><span><i class="dn">${darn('var(--d6)')}</i>Darned</span></div>
+<div class="lgd"><span><i class="pt k3" style="--q:var(--soft)"></i>Finished</span><span><i class="ip"></i>Started</span><span><i class="no"></i>Not started</span><span><i class="dn">${darn('var(--soft)',4)}</i>Darned</span></div>
 <div class="lgd">${DN.map((n,j)=>`<span><i style="--q:${DQ[j]}"></i>${n}</span>`).join('')}</div>
 ${rows?`<h3>Your times</h3><table class="bt"><tbody>${rows}</tbody></table>`:''}`;
   },
@@ -682,7 +688,7 @@ ${rows?`<h3>Your times</h3><table class="bt"><tbody>${rows}</tbody></table>`:''}
   stats(){
     const st=L.st,fin=st.fin.reduce((a,b)=>a+b,0),[cur,best]=streaks();
     let q='';
-    for(let j=27;j>=0;j--){const dt=new Date();dt.setDate(dt.getDate()-j);const k=keyOf(dt),r=st.daily[k];q+=`<i class="${r?r.late?'dn':'y k'+(utc(k)/864e5%5):''}${j===0?' t':''}"${r?` style="--q:${DQ[r.d]}"`:''} title="${k}${r?', '+DN[r.d]+' in '+fmt(r.t)+(r.late?', darned':''):''}">${r&&r.late?darn(DQ[r.d]):''}</i>`}
+    for(let j=27;j>=0;j--){const dt=new Date();dt.setDate(dt.getDate()-j);const k=keyOf(dt),r=st.daily[k];q+=`<i class="${r?r.late?'dn':'y pt k'+(utc(k)/864e5%5):''}${j===0?' t':''}"${r?` style="--q:${DQ[r.d]}"`:''} title="${k}${r?', '+DN[r.d]+' in '+fmt(r.t)+(r.late?', darned':''):''}">${r&&r.late?darn(DQ[r.d]):''}</i>`}
     return`<h2>Your stats</h2>
 <div class="figs"><div><b>${fin}</b><span>finished</span></div><div><b>${cur}</b><span>day streak</span></div><div><b>${best}</b><span>best streak</span></div></div>
 <h3>Daily quilt, last four weeks</h3>
