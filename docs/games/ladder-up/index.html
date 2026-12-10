@@ -83,6 +83,7 @@ main{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;gap
 .toast{position:fixed;left:50%;top:max(8px,env(safe-area-inset-top,0px));transform:translateX(-50%);width:max-content;max-width:min(92%,420px);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;font-size:15px;font-weight:600;line-height:1.35;z-index:30;pointer-events:none;opacity:0;transition:opacity .25s;box-shadow:0 6px 18px rgba(0,0,0,.25);text-align:center}
 .toast.on{opacity:1}
 .toast.tip{display:flex;align-items:center;gap:12px;text-align:left;font-size:14px;width:min(92%,420px)}
+.toast.tip svg.strip{width:120px;height:20px}
 .toast.tip svg{width:54px;height:72px;flex:none;border-radius:4px}
 .side{width:min(100%,calc(var(--bs) + 16px));display:flex;flex-direction:column;gap:8px}
 .tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
@@ -491,10 +492,10 @@ function placeToast(el){const t=document.querySelector('.tape'),b=t?t.getBoundin
 function toast(msg,ms,pic){const t=$('toast');placeToast(t);t.textContent='';t.classList.toggle('tip',!!pic);if(pic){t.innerHTML=pic+'<span></span>';t.lastChild.textContent=msg}else t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),ms||1800)}
 /* First-game tips: one short tip at a time, as you play, instead of all the rules up front */
 const TIPS=[
- ['start',"The gaps are ladders, where stitches dropped. Each has an arch at the bottom and a bar for every row above.",1],
+ ['start',"The gaps are ladders, where stitches dropped. Each has an arch at the bottom and a bar for every row above.",'ladder'],
  ['tap',"The teal box marks a ladder. Press Knit or Purl to latch its arch, then work up the ladder one stitch at a time."],
- ['latch',"Rule one: every row and every column ends up with as many knits as purls."],
- ['latch',"Rule two: never three of the same stitch side by side, or one above another."],
+ ['latch',"Rule one: every row and every column ends up with as many knits as purls.",'bal'],
+ ['latch',"Rule two: never three of the same stitch side by side, or one above another.",'three'],
  ['latch',"Changed your mind? Unpick takes your top stitch back out. Stuck? A Lifeline mends one stitch and tells you why."]];
 const TIP_AT=[0,0,1,4,8];let tipN=store.get('lu-tips')||0,latches=0,tipT;
 function tipAt(ev){if(tipN>=TIPS.length||S.done)return;
@@ -502,9 +503,11 @@ function tipAt(ev){if(tipN>=TIPS.length||S.done)return;
  const [e,msg,pic]=TIPS[tipN];
  if(ev!='next'&&(e!=ev||(ev=='latch'&&latches<TIP_AT[tipN])))return;
  tipN++;store.set('lu-tips',tipN);clearTimeout(tipT);
- toast(msg,Math.max(5000,msg.length*70),pic?ladderPic():null);
+ toast(msg,Math.max(5000,msg.length*70),pic?tipPic(pic):null);
  if(tipN==1)tipT=setTimeout(()=>{if(tipN==1)tipAt('next')},9000)}
-function ladderPic(){const K=P.K,g=[[0,1,0],[1,-1,1],[0,-1,0],[1,-1,1]];return`<svg viewBox="0 0 72 96" aria-hidden="true">${swatch(g,K,'tp'+Date.now())}</svg>`}
+function tipPic(k){const K=P.K,id='tp'+Date.now();
+ if(k=='ladder')return`<svg viewBox="0 0 72 96" aria-hidden="true">${swatch([[0,1,0],[1,-1,1],[0,-1,0],[1,-1,1]],K,id)}</svg>`;
+ return`<svg class="strip" viewBox="0 0 144 24" aria-hidden="true">${swatch([k=='bal'?[0,1,1,0,1,0]:[1,0,0,1,1,0]],K,id)}</svg>`}
 function why(label,msg){const w=$('why');w.innerHTML='<b></b><span></span><button class="ib" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';w.firstChild.textContent=label;w.children[1].textContent=msg;w.lastChild.onclick=hideWhy;w.hidden=false;$('side').classList.add('note')}
 function hideWhy(){$('why').hidden=true;$('side').classList.remove('note')}
 function setCell(r,c,v,rec=true){if(rec)undo.push([r,c,S.cur[r][c],sel]);S.cur[r][c]=v;startClock();save()}
