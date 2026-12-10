@@ -148,6 +148,8 @@ main{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;gap
 .links button,.btn{flex:1;min-height:46px;border-radius:999px;background:var(--wash);font-weight:800;font-size:15px;padding:0 16px;white-space:nowrap}
 .btn.pri{background:var(--acc);color:var(--on)}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.row[hidden],.qn[hidden]{display:none}
+.pn .qn.first{margin:10px 0 0;text-align:center;color:var(--soft)}
 .sub{color:var(--soft);font-weight:600}
 .figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;margin:10px 0}
 .figs b{display:block;font:400 30px/1.1 'Young Serif',Georgia,serif;font-variant-numeric:tabular-nums}
@@ -177,6 +179,15 @@ main{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;gap
 .peek:focus-visible{outline:3px solid var(--teal,#0E6E73);outline-offset:-3px}
 body{padding-bottom:84px}body:has(.peek.fin){padding-bottom:130px}
 .pn .next{margin-top:14px;color:var(--soft)}
+.cont{width:100%;display:flex;justify-content:space-between;gap:10px;padding:12px 16px;margin:0 0 8px;border-radius:14px;background:var(--wash);font-weight:700;text-align:left}
+.cont[hidden]{display:none}
+.cont span{font-variant-numeric:tabular-nums;color:var(--soft)}
+.diffs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.diffs button{text-align:left;padding:12px 14px;border-radius:14px;border:1.5px solid var(--rule);min-height:66px}
+.diffs button:hover{border-color:var(--teal)}
+.diffs strong{display:flex;align-items:center;gap:8px;font:400 18px/1.1 'Young Serif',Georgia,serif}
+.diffs strong i{width:10px;height:10px;border-radius:50%;flex:none}
+.diffs span{display:block;font-size:13px;color:var(--soft);margin-top:4px;line-height:1.3}
 .sw.sm{width:min(150px,45%)}
 .pat{font-size:15px;line-height:1.5}
 .pat p{margin:0 0 8px}
@@ -269,6 +280,10 @@ body{padding-bottom:84px}body:has(.peek.fin){padding-bottom:130px}
  <h3>Past patterns</h3>
  <p class="cnt" id="calCnt"></p>
  <div id="days"></div>
+ <h3>Practice swatches</h3>
+ <p class="cnt">A fresh swatch whenever you like. Practice doesn’t count towards your streak.</p>
+ <button class="cont" id="freeCont" hidden></button>
+ <div class="diffs" id="lvls"></div>
  <div class="links"><button id="howBtn">How to play</button><button id="resetBtn">Start again</button></div>
  <p class="saved">Your progress saves in this browser on this device, so come back in the same browser to carry on. Private browsing and in-app browsers (like Messenger’s) may not keep it.</p>
 </div></div>
@@ -299,8 +314,10 @@ body{padding-bottom:84px}body:has(.peek.fin){padding-bottom:130px}
  <p class="qn">Your latched stitches are the outlined ones.</p>
  <div class="figs"><div><b id="fT"></b><span>time</span></div><div><b id="fL"></b><span>day streak</span></div><div><b id="fH"></b><span>lifelines</span></div></div>
  <span class="badge" id="doneBadge" hidden>Invisible mend: no lifelines!</span>
+ <p class="qn first" id="firstGo" hidden></p>
  <div class="row"><button class="btn pri" id="copyBtn">Copy result</button><button class="btn" id="pickBtn">Pick a pattern</button></div>
- <div class="row"><button class="btn" id="patBtn">Written pattern</button></div>
+ <div class="row"><button class="btn" id="againBtn">Try again</button><button class="btn" id="patBtn">Written pattern</button></div>
+ <div class="row" id="moreRow" hidden><button class="btn" id="moreBtn">Another practice swatch</button></div>
  <p class="next" id="doneNext"></p>
 </div></div>
 
@@ -460,19 +477,31 @@ const loopPath=(x,y,K)=>'';const oldLoop=(x,y,K)=>{const d=`M${x-W*.24} ${y+H*.3
 
 /* state */
 let P,S,undo=[],sel=-1,flash=null,flashT,tick;
-function load(idx){
- const L=LV[idx%7],pz=makePuzzle(idx,L),n=L.n;
- P={idx,L,n,...pz,K:cols(YARNS[idx%7])};
+/* Practice swatches use a random seed and level instead of a day. They live in one save slot and never touch the streak. */
+const FREE=[0,2,4,6];
+function load(idx,fr){
+ const lv=fr?fr.lv:idx%7,L=LV[lv],pz=makePuzzle(fr?fr.seed:idx,L),n=L.n;
+ P={idx:fr?-1:idx,lv,free:fr||null,L,n,...pz,K:cols(YARNS[lv])};
  P.runs=[];for(let c=0;c<n;c++)for(let r=0;r<n;r++)if(!P.given[r][c]&&(r==0||P.given[r-1][c])){let k=r;while(k<n&&!P.given[k][c])k++;P.runs.push({c,r0:r,r1:k-1})}
  P.runs.sort((a,b)=>a.c-b.c||b.r1-a.r1);
- S=store.get('lu-'+idx);
- if(!S||!S.cur||S.cur.length!=n)S={cur:P.start.map(r=>r.slice()),hints:0,el:0,done:0};
+ S=store.get(key());
+ if(!S||!S.cur||S.cur.length!=n||(fr&&S.seed!=fr.seed))S={cur:P.start.map(r=>r.slice()),hints:0,el:0,done:0};
+ if(fr){S.seed=fr.seed;S.lv=fr.lv}
  undo=[];flash=null;sel=P.runs.findIndex(u=>loopRow(u)>=0);paused=false;hideWhy();
- $('lbl').textContent=`Daily No. ${idx+1}`;$('dc').textContent=L.name;
+ $('lbl').textContent=fr?'Practice':`Daily No. ${idx+1}`;$('dc').textContent=L.name;
  const KI=P.K;$('kIco').innerHTML=stitch(0,0,0,KI,1);$('pIco').innerHTML=stitch(1,0,0,KI,1);
  draw();showTime();
 }
-const save=()=>store.set('lu-'+P.idx,S);
+const key=()=>P.free?'lu-free':'lu-'+P.idx;
+const save=()=>store.set(key(),S);
+// a day counts as finished once it has been mended, even while you have another go at it
+const fin=s=>!!(s&&(s.done||s.first));
+const where=()=>P.free?`Practice, ${P.L.name}`:`Daily No. ${P.idx+1}, ${DAYS[P.idx%7]}, ${P.L.name}`;
+function tryAgain(){const f=S.first||(S.done?{el:S.el,hints:S.hints,late:S.late,at:S.at}:null),n={cur:P.start.map(r=>r.slice()),hints:0,el:0,done:0};
+ if(f)n.first=f;if(P.free){n.seed=P.free.seed;n.lv=P.free.lv}
+ store.set(key(),n);runFrom=0;clearInterval(tick);load(P.free?-1:P.idx,P.free);['doneOv','menuOv','patOv'].forEach(i=>$(i).hidden=true);
+ toast(f?'Fresh swatch. Your first go still counts for your streak.':'Fresh swatch, ready to mend',3000)}
+function newPractice(lv){bank();save();runFrom=0;clearInterval(tick);load(-1,{lv,seed:HARD_FROM+1e5+Math.floor(Math.random()*9e8)});closeOv($('menuOv'));closeOv($('doneOv'))}
 const won=()=>S.cur.every((row,r)=>row.every((v,c)=>v==P.sol[r][c]));
 const full=()=>S.cur.every(row=>row.every(v=>v!=-1));
 const loopRow=u=>{for(let k=u.r1;k>=u.r0;k--)if(S.cur[k][u.c]==-1)return k;return -1};
@@ -542,7 +571,7 @@ function hideWhy(){$('why').hidden=true;$('side').classList.remove('note')}
 function setCell(r,c,v,rec=true){if(rec)undo.push([r,c,S.cur[r][c],sel]);S.cur[r][c]=v;startClock();save()}
 function after(){
  if(flash&&S.cur[flash.r][flash.c]!=-1&&!flash.keep)flash=null;
- if(won()){bank();S.done=1;S.late=P.idx<todayIdx?1:0;S.at=Date.now();runFrom=0;clearInterval(tick);save();draw();showTime();setTimeout(finish,600);return}
+ if(won()){bank();S.done=1;S.late=P.free?0:S.first?S.first.late:P.idx<todayIdx?1:0;S.at=Date.now();runFrom=0;clearInterval(tick);save();draw();showTime();setTimeout(finish,600);return}
  if(full())why('Not quite','Every ladder is latched, but a few stitches break the rules. Unpick and have another look, or use a Lifeline to find one.');
  else if(!$('why').hidden&&$('why').textContent.startsWith('Not quite'))hideWhy();
  const u=P.runs[sel];if(u&&loopRow(u)<0){const m=P.runs.length;for(let k=1;k<m;k++){const j=(sel+k)%m;if(loopRow(P.runs[j])>=0){sel=j;break}}}
@@ -599,8 +628,8 @@ function closeOv(o){o.hidden=true;lastFocus&&lastFocus.focus&&lastFocus.focus()}
 document.querySelectorAll('.ov').forEach(o=>{o.addEventListener('click',e=>{if(e.target==o||e.target.closest('[data-close]'))closeOv(o)})});
 document.addEventListener('keydown',e=>{if(e.key=='Escape'){const o=document.querySelector('.ov:not([hidden])');if(o)closeOv(o)}});
 $('mb').onclick=()=>openOv('menuOv');
-function status(i){const s=store.get('lu-'+i);if(!s)return'';if(s.done)return`Finished in ${fmt(s.el)}`;if(s.cur&&s.el)return'In progress';return''}
-function streaks(){const dn=i=>i==P.idx?!!S.done:!!(store.get('lu-'+i)||{}).done;let i=todayIdx,cur=0,best=0,run=0;if(!dn(i))i--;while(i>=0&&dn(i)){cur++;i--}for(let j=0;j<=todayIdx;j++){run=dn(j)?run+1:0;best=Math.max(best,run)}return[cur,best]}
+function status(i){const s=i==P.idx?S:store.get('lu-'+i);if(!s)return'';if(fin(s))return`Finished in ${fmt((s.first||s).el)}`;if(s.cur&&s.el)return'In progress';return''}
+function streaks(){const dn=i=>fin(i==P.idx?S:store.get('lu-'+i));let i=todayIdx,cur=0,best=0,run=0;if(!dn(i))i--;while(i>=0&&dn(i)){cur++;i--}for(let j=0;j<=todayIdx;j++){run=dn(j)?run+1:0;best=Math.max(best,run)}return[cur,best]}
 let calM=null;
 // A darned patch: threads woven over and under, the way you mend a hole in a sock
 function darn(q,n){
@@ -619,7 +648,7 @@ function fillCal(){
  let cells=['M','T','W','T','F','S','S'].map(d=>`<span aria-hidden="true">${d}</span>`).join('')+'<i></i>'.repeat(lead),done=0,open=0;
  for(let n=1;n<=days;n++){const idx=Math.round((Date.UTC(y,m,n)-DAY0)/864e5);
   if(idx<0||idx>todayIdx){cells+=`<i>${n}</i>`;continue}
-  const s=idx==P.idx?S:store.get('lu-'+idx),R=!!(s&&s.done),ip=!R&&!!(s&&s.el),dn=R&&!!s.late,q=YARNS[idx%7];open++;if(R)done++;
+  const s0=idx==P.idx?S:store.get('lu-'+idx),R=fin(s0),s=R&&s0.first?s0.first:s0,ip=!R&&!!(s&&s.el),dn=R&&!!s.late,q=YARNS[idx%7];open++;if(R)done++;
   const what=R?'finished in '+fmt(s.el):ip?'started':'not started';
   cells+=`<button class="${dn?'dn':R?'y kn':ip?'ip':''}${idx==todayIdx?' t':''}${idx==P.idx?' cur':''}" style="--q:${q}" data-i="${idx}" aria-label="${DAYS[idx%7]} ${n}, No. ${idx+1}, ${LV[idx%7].name}, ${dn?'darned, ':''}${what}">${dn?darn(q)+'<b>'+n+'</b>':R?knitSq(q)+'<b>'+n+'</b>':n}</button>`}
  $('calCnt').innerHTML=`Missed a day? Darn the hole: mend it now and your streak is mended. <b>${done}</b> of ${open} mended this month.`;
@@ -628,11 +657,19 @@ function fillMenu(){
  {const[c,b]=streaks();$('streakLine').innerHTML=`Streak: <b>${c} day${c==1?'':'s'}</b> · Best: <b>${b}</b>`}
  $('todaySub').textContent=`No. ${todayIdx+1}, ${DAYS[todayIdx%7]}, ${LV[todayIdx%7].name}`;
  const st=status(todayIdx);$('todayChip').textContent=st||'Start';
+ fillFree();
  fillCal()}
 $('days').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m){calM+=+b.dataset.m;fillCal();return}bank();save();runFrom=0;load(+b.dataset.i);closeOv($('menuOv'));if(S.done)setTimeout(finish,300)};
+function fillFree(){const f=P.free?S:store.get('lu-free'),c=$('freeCont');
+ c.hidden=!(f&&f.seed&&!f.done&&f.el&&!P.free);if(!c.hidden){c.innerHTML='<b></b><span></span>';c.firstChild.textContent=`Carry on with your ${LV[f.lv].name} practice`;c.lastChild.textContent=fmt(f.el)}
+ $('lvls').innerHTML=FREE.map(j=>`<button data-lv="${j}"><strong><i style="background:${YARNS[j]}"></i>${LV[j].name}</strong><span>${LV[j].n} × ${LV[j].n}. ${LV[j].say}</span></button>`).join('')}
+$('lvls').onclick=e=>{const b=e.target.closest('button');if(b)newPractice(+b.dataset.lv)};
+$('freeCont').onclick=()=>{const f=store.get('lu-free');bank();save();runFrom=0;load(-1,{lv:f.lv,seed:f.seed});closeOv($('menuOv'))};
+$('againBtn').onclick=tryAgain;
+$('moreBtn').onclick=()=>newPractice(P.lv);
 $('todayBtn').onclick=()=>{bank();save();runFrom=0;load(todayIdx);closeOv($('menuOv'))};
 $('howBtn').onclick=()=>{closeOv($('menuOv'));openOv('howOv')};
-$('resetBtn').onclick=()=>{store.del('lu-'+P.idx);runFrom=0;clearInterval(tick);load(P.idx);closeOv($('menuOv'));toast('Fresh swatch, ready to mend')};
+$('resetBtn').onclick=tryAgain;
 /* Written pattern: the finished swatch as flat knitting. Row 1 is the bottom row.
    Right-side rows are read right to left as shown; wrong-side rows left to right with knits and purls swapped. */
 function patRows(){const n=P.n,out=[];
@@ -640,10 +677,10 @@ function patRows(){const n=P.n,out=[];
   const g=[];for(const v of cs){const t=v?'p':'k';if(g.length&&g[g.length-1][0]==t)g[g.length-1][1]++;else g.push([t,1])}
   out.push({k,side:rs?'RS':'WS',txt:g.length==1?(g[0][0]=='k'?'knit to end':'purl to end'):g.map(([t,c])=>t+c).join(', ')})}
  return out}
-function patTitle(){return`Ladder Up No. ${P.idx+1}: ${P.L.name} swatch`}
+function patTitle(){return`Ladder Up ${P.free?'practice':'No. '+(P.idx+1)}: ${P.L.name} swatch`}
 function patText(){const n=P.n,rows=patRows();
  return[patTitle(),`${n} stitches and ${n} rows, worked flat.`,'',`Cast on ${n} stitches.`,...rows.map(x=>`Row ${x.k} (${x.side}): ${x.txt}.`),'Cast off in pattern.','','k = knit, p = purl, RS = right side, WS = wrong side. The swatch in the game shows the right side.','From Make Do & Measure: makedoandmeasure.co.uk'].join('\n')}
-function openPat(){const n=P.n;$('patSub').textContent=`Daily No. ${P.idx+1}, ${P.L.name}: ${n} stitches and ${n} rows, worked flat`;
+function openPat(){const n=P.n;$('patSub').textContent=`${P.free?'Practice':'Daily No. '+(P.idx+1)}, ${P.L.name}: ${n} stitches and ${n} rows, worked flat`;
  $('patSw').innerHTML=`<svg viewBox="0 0 ${n*W} ${n*H}">${swatch(S.cur,P.K,'pt')}</svg>`;
  const t=$('patTxt');t.innerHTML='<p></p><ol></ol><p></p><p class="fine"></p>';
  t.children[0].textContent=`Cast on ${n} stitches.`;
@@ -655,7 +692,7 @@ $('patBtn').onclick=openPat;
 $('tipsBtn').onclick=replayTips;
 $('patBack').onclick=()=>{closeOv($('patOv'));finish()};
 $('patCopy').onclick=async()=>{try{await navigator.clipboard.writeText(patText());$('patCopy').textContent='Copied'}catch(e){toast('Copying isn’t allowed here. Try Save instead.')}};
-$('patSave').onclick=async()=>{const name=`ladder-up-${P.idx+1}-pattern.txt`,f=new File([patText()],name,{type:'text/plain'});
+$('patSave').onclick=async()=>{const name=`ladder-up-${P.free?'practice-'+P.L.name.toLowerCase().replace(/ /g,'-'):P.idx+1}-pattern.txt`,f=new File([patText()],name,{type:'text/plain'});
  try{if(navigator.canShare&&navigator.canShare({files:[f]})&&matchMedia('(pointer:coarse)').matches){await navigator.share({files:[f],title:patTitle()});return}}catch(e){if(e&&e.name=='AbortError')return}
  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);$('patSave').textContent='Saved'};
 $('pickBtn').onclick=()=>{closeOv($('doneOv'));openOv('menuOv')};
@@ -663,13 +700,15 @@ function fillHow(){const K=cols(YARNS[6]);$('howL').setAttribute('viewBox',`0 0 
  $('howBal').textContent='Every row and every column has as many knits as purls.'}
 
 function finish(){
- $('doneSub').textContent=`Daily No. ${P.idx+1}, ${DAYS[P.idx%7]}, ${P.L.name}`;
+ $('doneSub').textContent=where();
+ {const f=S.first,g=$('firstGo');g.hidden=!f;if(f)g.textContent=`Your first go: ${fmt(f.el)} with ${f.hints?f.hints+' lifeline'+(f.hints==1?'':'s'):'no lifelines'}.${P.free?'':' That one counts for your streak.'}`}
+ $('moreRow').hidden=!P.free;
  $('doneSw').innerHTML=`<svg viewBox="0 0 ${P.n*W} ${P.n*H}">${swatch(S.cur,P.K,'dn',P.given)}</svg>`;
  $('fT').textContent=fmt(S.el);$('fL').textContent=streaks()[0];$('fH').textContent=S.hints;
  $('doneBadge').hidden=!!S.hints;
- $('doneNext').innerHTML=P.idx%7==6?'Tomorrow the week starts again with a small one.':`Tomorrow: <b>${LV[(P.idx+1)%7].name}</b>, a little trickier.`;
+ $('doneNext').innerHTML=P.free?'Practice swatches don’t count towards your streak.':P.idx%7==6?'Tomorrow the week starts again with a small one.':`Tomorrow: <b>${LV[(P.idx+1)%7].name}</b>, a little trickier.`;
  $('copyBtn').textContent='Copy result';openOv('doneOv')}
-$('copyBtn').onclick=async()=>{const h=S.hints,t=`Ladder Up No. ${P.idx+1} · ${P.L.name}\n🧶 ${P.n}×${P.n} swatch mended in ${fmt(S.el)}\n${h?`🧵 ${h} lifeline${h==1?'':'s'}`:'✨ invisible mend, no lifelines'}\nmakedoandmeasure.co.uk`;
+$('copyBtn').onclick=async()=>{const h=S.hints,t=`Ladder Up ${P.free?'practice':'No. '+(P.idx+1)} · ${P.L.name}\n🧶 ${P.n}×${P.n} swatch mended in ${fmt(S.el)}\n${h?`🧵 ${h} lifeline${h==1?'':'s'}`:'✨ invisible mend, no lifelines'}\nmakedoandmeasure.co.uk`;
  try{await navigator.clipboard.writeText(t);$('copyBtn').textContent='Copied'}catch(e){toast(t)}};
 
 fillHow();load(todayIdx);
