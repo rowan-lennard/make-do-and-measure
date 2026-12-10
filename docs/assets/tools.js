@@ -23,27 +23,31 @@ const copyBtn=(id,label,get)=>$(id).addEventListener('click',()=>{const b=$(id);
 
 /* enough yarn */
 if($('enough-yarn')){
-const W=['4 ply (fingering)','DK (light worsted)','Aran (worsted)','Chunky (bulky)'];
-const P=[['hat','Hat, adult',[250,200,160,110]],['mitts','Mittens, adult',[250,200,160,110]],['socks','Socks, adult',[400,320,250,180]],['cowl','Cowl',[300,230,180,130]],['scarf','Scarf, 20 × 160 cm',[600,450,350,250]],['bj','Baby jumper, 6 to 12 months',[450,350,280,200]],['bb','Baby blanket, 75 × 90 cm',[1100,850,650,450]],['jumper','Jumper, adult',[1800,1400,1100,750],1],['cardi','Cardigan, adult',[1950,1500,1200,820],1]];
+// Yarn weights, thinnest first. The option values are names, so a saved choice stays right if weights are added.
+const WK=['lace','4ply','dk','aran','chunky','superchunky'],W=['Lace','4 ply (fingering)','DK (light worsted)','Aran (worsted)','Chunky (bulky)','Super chunky (super bulky)'];
+if(/^[0-3]$/.test(S['y-weight']||''))S['y-weight']=WK[+S['y-weight']+1];
+// Metres for each weight: lace is about 1.3 times 4 ply, super chunky about 0.6 times chunky.
+const P=[['hat','Hat, adult',[330,250,200,160,110,70]],['mitts','Mittens, adult',[330,250,200,160,110,70]],['socks','Socks, adult',[520,400,320,250,180,110]],['cowl','Cowl',[390,300,230,180,130,80]],['scarf','Scarf, 20 × 160 cm',[780,600,450,350,250,150]],['shawl','Shawl, 180 × 90 cm',[900,700,550,430,300,180]],['bj','Baby jumper, 6 to 12 months',[590,450,350,280,200,120]],['bb','Baby blanket, 75 × 90 cm',[1430,1100,850,650,450,270]],['jumper','Jumper, adult',[2350,1800,1400,1100,750,450],1],['cardi','Cardigan, adult',[2550,1950,1500,1200,820,500],1]];
 const SZ=[['S, 86 to 91 cm',.88],['M, 97 to 102 cm',1],['L, 107 to 112 cm',1.12],['XL, 117 to 122 cm',1.25],['2XL, 127 to 132 cm',1.38]];
 $('y-project').innerHTML=P.map(p=>`<option value="${p[0]}">${p[1]}</option>`).join('');
-$('y-weight').innerHTML=W.map((w,i)=>`<option value="${i}">${w}</option>`).join('');
+$('y-weight').innerHTML=W.map((w,i)=>`<option value="${WK[i]}">${w}</option>`).join('');
 $('y-size').innerHTML=SZ.map((s,i)=>`<option value="${i}">${s[0]}</option>`).join('');
-$('y-project').value='jumper';$('y-weight').value='1';$('y-size').value='1';
-const yarn=()=>{const p=P.find(x=>x[0]==$('y-project').value)||P[0],w=+$('y-weight').value,sz=SZ[+$('y-size').value]||SZ[1];
-  $('y-size-f').hidden=!p[3];
-  const need=Math.round(p[2][w]*(p[3]?sz[1]:1)/10)*10;
-  const per=(+$('y-per').value||0)*(S.yunit=='yd'?.9144:1),have=(+$('y-balls').value||0)*per,spare=have-need;
+$('y-project').value='jumper';$('y-weight').value='dk';$('y-size').value='1';
+const yarn=()=>{const p=P.find(x=>x[0]==$('y-project').value)||P[0],w=Math.max(0,WK.indexOf($('y-weight').value)),sz=SZ[+$('y-size').value]||SZ[1],own=S.ysrc=='pattern',u=S.yunit=='yd'?.9144:1;
+  $('y-pat-f').hidden=!own;$('y-project-f').hidden=own;$('y-weight').parentNode.hidden=own;$('y-size-f').hidden=own||!p[3];
+  const need=own?Math.round((+$('y-pat').value||0)*u):Math.round(p[2][w]*(p[3]?sz[1]:1)/10)*10;
+  const per=(+$('y-per').value||0)*u,have=(+$('y-balls').value||0)*per,spare=have-need;
   let big,sub,cls;
-  if(!per){big='Add your ball length';sub='It\'s printed on the ball band, in metres or yards.';cls=''}
+  if(own&&!need){big='Add your pattern\'s figure';sub='Patterns usually give the total length, or a number of balls and their length, for each size.';cls=''}
+  else if(!per){big='Add your ball length';sub='It\'s printed on the ball band, in metres or yards.';cls=''}
   else if(spare>=need*.1){big='Yes, you\'ve got enough';sub=`About <b class="hl">${fmt(spare)} m spare</b>.`;cls='good'}
   else if(spare>=0){big='Cutting it fine';sub=`Enough on paper, with only <b class="hl">${fmt(spare)} m spare</b>. One more ball from the same dye lot would be safer.`;cls='bad'}
   else{const more=Math.ceil(-spare/per);big='Not quite';sub=`You're about ${fmt(-spare)} m short. Get <b class="hl">${plural(more,'more ball')}</b>, ideally from the same dye lot.`;cls='bad'}
   $('y-big').textContent=big;$('y-big').className='big '+cls;$('y-sub').innerHTML=sub;
   const m=Math.max(need,have,1);$('y-need-b').style.width=need/m*100+'%';$('y-have-b').style.width=have/m*100+'%';$('y-have-b').style.background=need>0&&have>need?`linear-gradient(90deg,var(--teal) ${need/have*100}%,var(--pink) 0)`:'';
-  $('y-need').textContent='≈ '+fmt(need)+' m';$('y-have').textContent=fmt(have)+' m';
-  $('y-note').textContent=`A typical ${p[1].toLowerCase()}${p[3]?' in size '+sz[0].split(',')[0]:''} in ${W[w].split(' (')[0]} takes about ${fmt(need)} m in stocking stitch${have>need&&need>0?' (pink shows the spare)':''}. Cables and textured stitches use more, so your pattern's own figure wins if it has one.`};
-bind(['y-project','y-weight','y-size','y-balls','y-per'],yarn);seg('y-unit','yunit','m',yarn);
+  $('y-need').textContent=(own?'':'≈ ')+fmt(need)+' m';$('y-have').textContent=fmt(have)+' m';
+  $('y-note').textContent=own?`Using your pattern's figure of ${fmt(need)} m${S.yunit=='yd'?` (${fmt(need/.9144)} yd)`:''}. If it only gives balls, multiply the number of balls by the length of one.`:`A typical ${p[1].toLowerCase()}${p[3]?' in size '+sz[0].split(',')[0]:''} in ${W[w].split(' (')[0]} takes about ${fmt(need)} m in stocking stitch${have>need&&need>0?' (pink shows the spare)':''}. Cables and textured stitches use more, so your pattern's own figure wins if it has one.`};
+bind(['y-project','y-weight','y-size','y-balls','y-per','y-pat'],yarn);seg('y-unit','yunit','m',yarn);seg('y-src','ysrc','typical',yarn);
 yarn()}
 
 /* tension */
@@ -69,6 +73,7 @@ const even=()=>{const n=Math.floor(+$('e-n').value),k=Math.floor(+$('e-k').value
   const bad=t=>{$('e-big').textContent=t;$('e-sub').textContent='';$('e-code').textContent='';$('e-sts').innerHTML=''};
   if(!(n>=2&&k>=1))return bad('Add your stitch counts');
   if(!inc&&k>Math.floor(n/2))return bad(`You can take off at most ${Math.floor(n/2)}`);
+  if(inc&&k>(flat?n-1:n)){bad(`At most ${flat?n-1:n} increases fit`);$('e-sub').textContent=`That's one between every pair of stitches. For more, knit into the front and back of each stitch (kfb), or spread the increases over two rows.`;return}
   const plain=inc?n:n-2*k,segs=flat?k+1:k,b=Math.floor(plain/segs),e=plain%segs;
   const parts=[grp(b+1,op,e),grp(b,op,k-e)];if(flat&&b)parts.push(`K${b}`);
   const txt=parts.filter(Boolean).join(', ')+'.';
@@ -82,7 +87,7 @@ copyBtn('e-copy','Copy instructions',()=>$('e-code').textContent);
 even()}
 
 /* needle and hook sizes */
-const use=mm=>mm<=3.25?'4 ply and sock yarn':mm<=4.5?'DK':mm<=5.5?'Aran':mm<=9?'chunky':'super chunky';
+const use=mm=>mm<=3.25?'4 ply, sock':mm<=4.5?'DK':mm<=5.5?'Aran':mm<=9?'chunky':'super chunky';
 const sizeTool=(p,D,def)=>{
   $(p+'-pick').innerHTML=D.map((r,i)=>`<option value="${i}">${r[0]} mm</option>`).join('');$(p+'-pick').value=String(def);
   $(p+'-table').innerHTML='<thead><tr><th>Metric</th><th>US</th><th>Old UK</th><th>Usually for</th></tr></thead><tbody>'+D.map((r,i)=>`<tr data-i="${i}"><td>${r[0]} mm</td><td>${r[1]}</td><td>${r[2]}</td><td>${use(r[0])}</td></tr>`).join('')+'</tbody>';
@@ -103,8 +108,8 @@ if($('hooks'))sizeTool('h',[[2.25,'B/1','13'],[2.75,'C/2','11'],[3.25,'D/3','10'
 if($('terms')){
 const TERMS={
  crochet:{
-  uk:[['double crochet','single crochet'],['dc','sc'],['half treble crochet','half double crochet'],['half treble','half double crochet'],['htr','hdc'],['treble crochet','double crochet'],['treble','double crochet'],['tr','dc'],['double treble crochet','treble crochet'],['double treble','treble crochet'],['dtr','tr'],['triple treble crochet','double treble crochet'],['triple treble','double treble crochet'],['trtr','dtr'],['fphtr','fphdc'],['bphtr','bphdc'],['fptr','fpdc'],['bptr','bpdc'],['fpdtr','fptr'],['bpdtr','bptr'],['miss','skip'],['missed','skipped'],['tension','gauge'],['yarn round hook','yarn over'],['yarn over hook','yarn over'],['yrh','yo'],['yoh','yo']],
-  us:[['single crochet','double crochet'],['sc','dc'],['half double crochet','half treble'],['hdc','htr'],['double crochet','treble'],['dc','tr'],['treble crochet','double treble'],['treble','double treble'],['tr','dtr'],['double treble crochet','triple treble'],['double treble','triple treble'],['dtr','trtr'],['fphdc','fphtr'],['bphdc','bphtr'],['fpsc','fpdc'],['bpsc','bpdc'],['fpdc','fptr'],['bpdc','bptr'],['fptr','fpdtr'],['bptr','bpdtr'],['skip','miss'],['skipped','missed'],['gauge','tension'],['yarn over','yarn round hook'],['yo','yrh']]},
+  uk:[['double crochet','single crochet'],['dc','sc'],['half treble crochet','half double crochet'],['half treble','half double crochet'],['htr','hdc'],['treble crochet','double crochet'],['treble','double crochet'],['tr','dc'],['double treble crochet','treble crochet'],['double treble','treble crochet'],['dtr','tr'],['triple treble crochet','double treble crochet'],['triple treble','double treble crochet'],['trtr','dtr'],['fphtr','fphdc'],['bphtr','bphdc'],['fptr','fpdc'],['bptr','bpdc'],['fpdtr','fptr'],['bpdtr','bptr'],['miss','skip'],['missed','skipped'],['ss','sl st'],['tension','gauge'],['yarn round hook','yarn over'],['yarn over hook','yarn over'],['yrh','yo'],['yoh','yo']],
+  us:[['single crochet','double crochet'],['sc','dc'],['half double crochet','half treble'],['hdc','htr'],['double crochet','treble'],['dc','tr'],['treble crochet','double treble'],['treble','double treble'],['tr','dtr'],['double treble crochet','triple treble'],['double treble','triple treble'],['dtr','trtr'],['fphdc','fphtr'],['bphdc','bphtr'],['fpsc','fpdc'],['bpsc','bpdc'],['fpdc','fptr'],['bpdc','bptr'],['fptr','fpdtr'],['bptr','bpdtr'],['skip','miss'],['skipped','missed'],['sk','miss'],['gauge','tension'],['yarn over','yarn round hook'],['yo','yrh']]},
  knit:{
   uk:[['double moss stitch','moss stitch'],['moss stitch','seed stitch'],['reverse stocking stitch','reverse stockinette stitch'],['stocking stitch','stockinette stitch'],['cast off','bind off'],['cast-off','bind-off'],['casting off','binding off'],['tension','gauge'],['work straight','work even'],['yarn forward','yarn over'],['yarn round needle','yarn over'],['yarn over needle','yarn over'],['yfwd','yo'],['yf','yo'],['yrn','yo'],['yon','yo']],
   us:[['seed stitch','moss stitch'],['moss stitch','double moss stitch'],['reverse stockinette stitch','reverse stocking stitch'],['stockinette stitch','stocking stitch'],['stockinette','stocking stitch'],['bind off','cast off'],['bind-off','cast-off'],['binding off','casting off'],['bound off','cast off'],['gauge','tension'],['work even','work straight'],['yarn over','yarn forward'],['yo','yfwd']]}};

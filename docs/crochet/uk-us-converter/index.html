@@ -19,10 +19,14 @@
 <meta name="verification" content="Awin">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "UK ⇄ US converter", "description": "Paste a crochet pattern and swap UK and US stitch names in one go, so double crochet never gets converted twice.", "url": "https://makedoandmeasure.co.uk/crochet/uk-us-converter/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "en-GB", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Make Do & Measure", "item": "https://makedoandmeasure.co.uk/"}, {"@type": "ListItem", "position": 2, "name": "Crochet", "item": "https://makedoandmeasure.co.uk/crochet/"}, {"@type": "ListItem", "position": 3, "name": "UK ⇄ US converter", "item": "https://makedoandmeasure.co.uk/crochet/uk-us-converter/"}]}]</script>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css?v=77eee160">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#F7F5F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#221f28" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/nunito-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="../../assets/site.css?v=c92e52e0">
 </head>
 <body data-craft="crochet" data-tool="terms">
 <header>
@@ -31,7 +35,7 @@
     <nav class="crafts" aria-label="Crafts">
       <a href="../../knitting/">Knitting</a>
       <a href="../../crochet/" aria-current="page">Crochet</a>
-      <a href="../../#puzzles">Puzzles <small class="wide">daily</small></a>
+      <a href="../../games/">Puzzles <small class="wide">daily</small></a>
       <a href="../../#soon">More crafts <small>soon</small></a>
     </nav>
   </div>
@@ -67,7 +71,7 @@
       <div class="out" id="c-out"></div>
       <button class="copy" type="button" id="c-copy">Copy converted pattern</button>
       <p class="note">Only the terms change. Stitch counts, hook and needle sizes stay as written, so check those with the size charts.</p>
-      <details class="ref"><summary>All the swaps it makes</summary><div class="scroll"><table id="c-ref"></table></div></details>
+      <details class="ref"><summary>All the swaps it makes</summary><div class="scroll" tabindex="0" role="region" aria-label="All the swaps"><table id="c-ref"></table></div></details>
     </div>
   </section>
   <aside class="tip"><svg class="tip-ball" aria-hidden="true" viewBox="0 0 52 48" width="52" height="48"><path class="tail" d="M37 37c4 4 10 4 13 0" fill="none" stroke-width="2.2" stroke-linecap="round"/><clipPath id="tip-ball-c"><circle cx="23" cy="24" r="19.2"/></clipPath><circle cx="23" cy="24" r="20" fill="var(--pink)"/><g fill="none" stroke="var(--dark)" stroke-width="1.8" stroke-linecap="round" clip-path="url(#tip-ball-c)"><path d="M8 12c12 2 26 14 30 26M14 6c10 6 21 19 25 31M4 22c11-1 25 5 35 16"/><path d="M31 6c-9 6-15 20-14 37M39 13c-9 5-14 17-13 29"/></g><path class="base" d="M38 38c-5 4-13 6-19 5" fill="none" stroke-width="1.8" stroke-linecap="round"/></svg><p><b>Saved you some sums?</b> These tools are free, made by one person who loves yarn. If this one helped, you can say thanks with a small tip.</p>
@@ -75,7 +79,7 @@
   <article class="guide">
     <div class="guide-text"><h2>UK and US crochet terms: the difference</h2>
 <p>UK and US crochet use the <b>same names for different stitches</b>. A UK double crochet is a US single crochet, and a US double crochet is a UK treble. Get it wrong and your project comes out a very different size.</p>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
 <thead><tr><th>UK</th><th>US</th></tr></thead>
 <tbody>
 <tr><td>double crochet (dc)</td><td>single crochet (sc)</td></tr>
@@ -102,16 +106,6 @@
   </article>
 </main>
 
-<section class="soon" id="soon">
-  <div class="wrap">
-    <div>
-      <span class="pill">Coming soon</span>
-      <h2>Charts made just for you</h2>
-      <p>Custom patterns to download, drawn from the things you love. Cross-stitch, sewing and paper tools are on their way too.</p>
-    </div>
-  </div>
-</section>
-
 <section class="ideas" id="ideas">
   <div class="wrap">
     <div>
@@ -136,7 +130,7 @@
       <div class="field"><label for="fb-email">Your email <span class="hint">optional, only if you'd like a reply</span></label><input id="fb-email" type="email" autocomplete="email" inputmode="email"></div>
       <input type="checkbox" id="fb-bot" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
       <div class="fb-acts"><button class="btn" type="submit" id="fb-send">Send</button><button class="btn ghost" type="button" id="fb-cancel">Cancel</button></div>
-      <p class="fb-small">We only use your email to reply to this message.</p>
+      <p class="fb-small">We only use your email to reply to this message. <a href="../../privacy/">Privacy</a></p>
     </form>
     <div class="fb-done" id="fb-done" tabindex="-1" hidden>
       <span class="pill">Thank you</span>
@@ -148,9 +142,9 @@
 </dialog>
 
 <footer>
-  <div class="wrap"><b>Make Do &amp; Measure</b><span>Little tools for knitters and makers. <span class="flinks"><button class="linkbtn" type="button" data-fb="feedback">Send feedback</button> &middot; <a class="tiplink" href="../../about/">About &amp; contact</a> &middot; <a class="tiplink" href="https://ko-fi.com/makedoandmeasure" target="_blank" rel="noopener">Leave a tip</a></span></span></div>
+  <div class="wrap"><b>Make Do &amp; Measure</b><span>Little tools for knitters and makers. <span class="flinks"><button class="linkbtn" type="button" data-fb="feedback">Send feedback</button> &middot; <a class="tiplink" href="../../about/">About &amp; contact</a> &middot; <a class="tiplink" href="https://ko-fi.com/makedoandmeasure" target="_blank" rel="noopener">Leave a tip</a> &middot; <a class="tiplink" href="../../privacy/">Privacy</a></span></span></div>
 </footer>
-<script src="../../assets/tools.js?v=8cc15439"></script>
+<script src="../../assets/tools.js?v=71f6eec5"></script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6ba941dad64244bcb9a4bd2995ecaea8"}'></script>
 </body>
 </html>

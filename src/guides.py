@@ -17,7 +17,7 @@ GUIDES = {
 <h2>How much yarn do I need?</h2>
 <p>It mostly depends on two things: how big the project is, and how thick the yarn is. Thicker yarn covers more ground per stitch, so you need fewer metres of it. A jumper in chunky yarn takes about half the metres of the same jumper in 4 ply.</p>
 <p>These are the typical amounts the calculator uses, for plain stocking stitch:</p>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
 <thead><tr><th>Project</th><th>4 ply</th><th>DK</th><th>Aran</th><th>Chunky</th></tr></thead>
 <tbody>
 <tr><td>Hat, adult</td><td>250 m</td><td>200 m</td><td>160 m</td><td>110 m</td></tr>
@@ -70,7 +70,7 @@ GUIDES = {
  body="""
 <h2>How long a tail for a long-tail cast-on?</h2>
 <p>Each long-tail cast-on stitch uses a little piece of the tail. How much depends on the yarn, the needle and how firmly you cast on. As a starting point, the calculator allows:</p>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
 <thead><tr><th>Yarn</th><th>Tail per stitch</th></tr></thead>
 <tbody>
 <tr><td>Lace</td><td>about 1 cm</td></tr>
@@ -189,7 +189,7 @@ GUIDES = {
 <h3>Old UK sizes go backwards</h3>
 <p>In old UK sizes, a <b>bigger number means a thinner needle</b>. A UK 14 is a fine 2 mm, and a UK 000 is a chunky 10 mm. US sizes go the other way: bigger number, thicker needle.</p>
 <h3>Common sizes</h3>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
 <thead><tr><th>Metric</th><th>US</th><th>Old UK</th><th>Usually for</th></tr></thead>
 <tbody>
 <tr><td>3.25 mm</td><td>3</td><td>10</td><td>4 ply</td></tr>
@@ -212,7 +212,7 @@ GUIDES = {
  body="""
 <h2>UK and US knitting terms: what's different</h2>
 <p>Knitting terms are mostly the same either side of the Atlantic, but a few will trip you up. These are the ones to watch:</p>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
 <thead><tr><th>UK</th><th>US</th></tr></thead>
 <tbody>
 <tr><td>stocking stitch</td><td>stockinette stitch</td></tr>
@@ -312,7 +312,7 @@ GUIDES = {
  body="""
 <h2>UK and US crochet terms: the difference</h2>
 <p>UK and US crochet use the <b>same names for different stitches</b>. A UK double crochet is a US single crochet, and a US double crochet is a UK treble. Get it wrong and your project comes out a very different size.</p>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
 <thead><tr><th>UK</th><th>US</th></tr></thead>
 <tbody>
 <tr><td>double crochet (dc)</td><td>single crochet (sc)</td></tr>
@@ -343,7 +343,7 @@ GUIDES = {
 <h2>Crochet hook sizes: metric, US and old UK</h2>
 <p>Hooks are sized by the diameter of the shaft in millimetres. US hooks add a letter and often a number, and older UK patterns use numbers that go the opposite way.</p>
 <h3>Common sizes</h3>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
 <thead><tr><th>Metric</th><th>US</th><th>Old UK</th><th>Usually for</th></tr></thead>
 <tbody>
 <tr><td>2.25 mm</td><td>B/1</td><td>13</td><td>4 ply</td></tr>

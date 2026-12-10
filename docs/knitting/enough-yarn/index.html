@@ -19,10 +19,14 @@
 <meta name="verification" content="Awin">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Enough yarn?", "description": "Check whether the yarn in your stash is enough for a hat, socks, jumper or blanket, and how many more balls to buy. Free, metric first.", "url": "https://makedoandmeasure.co.uk/knitting/enough-yarn/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "en-GB", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Make Do & Measure", "item": "https://makedoandmeasure.co.uk/"}, {"@type": "ListItem", "position": 2, "name": "Knitting", "item": "https://makedoandmeasure.co.uk/knitting/"}, {"@type": "ListItem", "position": 3, "name": "Enough yarn?", "item": "https://makedoandmeasure.co.uk/knitting/enough-yarn/"}]}]</script>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css?v=77eee160">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#F7F5F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#221f28" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/nunito-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="../../assets/site.css?v=c92e52e0">
 </head>
 <body data-craft="knit" data-tool="enough-yarn">
 <header>
@@ -31,7 +35,7 @@
     <nav class="crafts" aria-label="Crafts">
       <a href="../../knitting/" aria-current="page">Knitting</a>
       <a href="../../crochet/">Crochet</a>
-      <a href="../../#puzzles">Puzzles <small class="wide">daily</small></a>
+      <a href="../../games/">Puzzles <small class="wide">daily</small></a>
       <a href="../../#soon">More crafts <small>soon</small></a>
     </nav>
   </div>
@@ -60,14 +64,16 @@
     <div class="panel">
       <h1>Have I got enough yarn?</h1>
       <p>Pick a project, then tell it what's in your stash.</p>
-      <div class="field"><label for="y-project">Project</label><select id="y-project"></select></div>
+      <div class="field"><label>How much it needs</label><div class="seg" id="y-src"><button type="button" data-v="typical" aria-pressed="true">a typical amount</button><button type="button" data-v="pattern" aria-pressed="false">my pattern says</button></div></div>
+      <div class="field" id="y-pat-f" hidden><label for="y-pat">Pattern needs <span class="hint">(total length, in your size)</span></label><input id="y-pat" type="number" inputmode="decimal" min="1" value="1400"></div>
+      <div class="field" id="y-project-f"><label for="y-project">Project</label><select id="y-project"></select></div>
       <div class="field" id="y-size-f"><label for="y-size">Size <span class="hint">(chest)</span></label><select id="y-size"></select></div>
       <div class="field"><label for="y-weight">Yarn weight</label><select id="y-weight"></select></div>
       <div class="row2">
         <div class="field"><label for="y-balls">Balls you have</label><input id="y-balls" type="number" inputmode="decimal" min="0" step="0.5" value="12"></div>
         <div class="field"><label for="y-per">Length per ball</label><input id="y-per" type="number" inputmode="decimal" min="1" value="100"></div>
       </div>
-      <div class="field"><label>Ball band says</label><div class="seg" id="y-unit"><button type="button" data-v="m" aria-pressed="true">metres</button><button type="button" data-v="yd" aria-pressed="false">yards</button></div></div>
+      <div class="field"><label>Lengths are in</label><div class="seg" id="y-unit"><button type="button" data-v="m" aria-pressed="true">metres</button><button type="button" data-v="yd" aria-pressed="false">yards</button></div></div>
     </div>
     <div class="result" aria-live="polite">
       <div class="big" id="y-big"></div>
@@ -85,7 +91,7 @@
     <div class="guide-text"><h2>How much yarn do I need?</h2>
 <p>It mostly depends on two things: how big the project is, and how thick the yarn is. Thicker yarn covers more ground per stitch, so you need fewer metres of it. A jumper in chunky yarn takes about half the metres of the same jumper in 4 ply.</p>
 <p>These are the typical amounts the calculator uses, for plain stocking stitch:</p>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
 <thead><tr><th>Project</th><th>4 ply</th><th>DK</th><th>Aran</th><th>Chunky</th></tr></thead>
 <tbody>
 <tr><td>Hat, adult</td><td>250 m</td><td>200 m</td><td>160 m</td><td>110 m</td></tr>
@@ -111,16 +117,6 @@
   </article>
 </main>
 
-<section class="soon" id="soon">
-  <div class="wrap">
-    <div>
-      <span class="pill">Coming soon</span>
-      <h2>Charts made just for you</h2>
-      <p>Custom patterns to download, drawn from the things you love. Cross-stitch, sewing and paper tools are on their way too.</p>
-    </div>
-  </div>
-</section>
-
 <section class="ideas" id="ideas">
   <div class="wrap">
     <div>
@@ -145,7 +141,7 @@
       <div class="field"><label for="fb-email">Your email <span class="hint">optional, only if you'd like a reply</span></label><input id="fb-email" type="email" autocomplete="email" inputmode="email"></div>
       <input type="checkbox" id="fb-bot" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
       <div class="fb-acts"><button class="btn" type="submit" id="fb-send">Send</button><button class="btn ghost" type="button" id="fb-cancel">Cancel</button></div>
-      <p class="fb-small">We only use your email to reply to this message.</p>
+      <p class="fb-small">We only use your email to reply to this message. <a href="../../privacy/">Privacy</a></p>
     </form>
     <div class="fb-done" id="fb-done" tabindex="-1" hidden>
       <span class="pill">Thank you</span>
@@ -157,9 +153,9 @@
 </dialog>
 
 <footer>
-  <div class="wrap"><b>Make Do &amp; Measure</b><span>Little tools for knitters and makers. <span class="flinks"><button class="linkbtn" type="button" data-fb="feedback">Send feedback</button> &middot; <a class="tiplink" href="../../about/">About &amp; contact</a> &middot; <a class="tiplink" href="https://ko-fi.com/makedoandmeasure" target="_blank" rel="noopener">Leave a tip</a></span></span></div>
+  <div class="wrap"><b>Make Do &amp; Measure</b><span>Little tools for knitters and makers. <span class="flinks"><button class="linkbtn" type="button" data-fb="feedback">Send feedback</button> &middot; <a class="tiplink" href="../../about/">About &amp; contact</a> &middot; <a class="tiplink" href="https://ko-fi.com/makedoandmeasure" target="_blank" rel="noopener">Leave a tip</a> &middot; <a class="tiplink" href="../../privacy/">Privacy</a></span></span></div>
 </footer>
-<script src="../../assets/tools.js?v=8cc15439"></script>
+<script src="../../assets/tools.js?v=71f6eec5"></script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6ba941dad64244bcb9a4bd2995ecaea8"}'></script>
 </body>
 </html>

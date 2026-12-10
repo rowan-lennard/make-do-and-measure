@@ -19,10 +19,14 @@
 <meta name="verification" content="Awin">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Hook sizes", "description": "Convert crochet hook sizes between metric, US letters and old UK numbers, for vintage patterns and unlabelled hooks.", "url": "https://makedoandmeasure.co.uk/crochet/hook-sizes/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "en-GB", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Make Do & Measure", "item": "https://makedoandmeasure.co.uk/"}, {"@type": "ListItem", "position": 2, "name": "Crochet", "item": "https://makedoandmeasure.co.uk/crochet/"}, {"@type": "ListItem", "position": 3, "name": "Hook sizes", "item": "https://makedoandmeasure.co.uk/crochet/hook-sizes/"}]}]</script>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css?v=77eee160">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#F7F5F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#221f28" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/nunito-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="../../assets/site.css?v=c92e52e0">
 </head>
 <body data-craft="crochet" data-tool="hooks">
 <header>
@@ -31,7 +35,7 @@
     <nav class="crafts" aria-label="Crafts">
       <a href="../../knitting/">Knitting</a>
       <a href="../../crochet/" aria-current="page">Crochet</a>
-      <a href="../../#puzzles">Puzzles <small class="wide">daily</small></a>
+      <a href="../../games/">Puzzles <small class="wide">daily</small></a>
       <a href="../../#soon">More crafts <small>soon</small></a>
     </nav>
   </div>
@@ -57,7 +61,7 @@
       <h1>Hook sizes</h1>
       <p>Metric, US letters and old UK numbers, for vintage patterns and hooks without labels.</p>
       <div class="field"><label for="h-pick">Hook size</label><select id="h-pick"></select></div>
-      <div class="scroll"><table id="h-table"></table></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Hook size table"><table id="h-table"></table></div>
     </div>
     <div class="result" aria-live="polite">
       <div class="big" id="h-big"></div>
@@ -72,7 +76,7 @@
     <div class="guide-text"><h2>Crochet hook sizes: metric, US and old UK</h2>
 <p>Hooks are sized by the diameter of the shaft in millimetres. US hooks add a letter and often a number, and older UK patterns use numbers that go the opposite way.</p>
 <h3>Common sizes</h3>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
 <thead><tr><th>Metric</th><th>US</th><th>Old UK</th><th>Usually for</th></tr></thead>
 <tbody>
 <tr><td>2.25 mm</td><td>B/1</td><td>13</td><td>4 ply</td></tr>
@@ -93,16 +97,6 @@
       <a class="btn" href="https://www.pinterest.com/pin/create/button/?url=https%3A%2F%2Fmakedoandmeasure.co.uk%2Fcrochet%2Fhook-sizes%2F&amp;media=https%3A%2F%2Fmakedoandmeasure.co.uk%2Fpins%2Fcrochet-hook-sizes.png&amp;description=Crochet%20hook%20size%20conversion%20chart%3A%20metric%20mm%2C%20US%20letters%20and%20old%20UK%20numbers%20side%20by%20side.%20Handy%20for%20vintage%20patterns%20and%20unlabelled%20hooks." target="_blank" rel="noopener">Save to Pinterest</a></aside>
   </article>
 </main>
-
-<section class="soon" id="soon">
-  <div class="wrap">
-    <div>
-      <span class="pill">Coming soon</span>
-      <h2>Charts made just for you</h2>
-      <p>Custom patterns to download, drawn from the things you love. Cross-stitch, sewing and paper tools are on their way too.</p>
-    </div>
-  </div>
-</section>
 
 <section class="ideas" id="ideas">
   <div class="wrap">
@@ -128,7 +122,7 @@
       <div class="field"><label for="fb-email">Your email <span class="hint">optional, only if you'd like a reply</span></label><input id="fb-email" type="email" autocomplete="email" inputmode="email"></div>
       <input type="checkbox" id="fb-bot" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
       <div class="fb-acts"><button class="btn" type="submit" id="fb-send">Send</button><button class="btn ghost" type="button" id="fb-cancel">Cancel</button></div>
-      <p class="fb-small">We only use your email to reply to this message.</p>
+      <p class="fb-small">We only use your email to reply to this message. <a href="../../privacy/">Privacy</a></p>
     </form>
     <div class="fb-done" id="fb-done" tabindex="-1" hidden>
       <span class="pill">Thank you</span>
@@ -140,9 +134,9 @@
 </dialog>
 
 <footer>
-  <div class="wrap"><b>Make Do &amp; Measure</b><span>Little tools for knitters and makers. <span class="flinks"><button class="linkbtn" type="button" data-fb="feedback">Send feedback</button> &middot; <a class="tiplink" href="../../about/">About &amp; contact</a> &middot; <a class="tiplink" href="https://ko-fi.com/makedoandmeasure" target="_blank" rel="noopener">Leave a tip</a></span></span></div>
+  <div class="wrap"><b>Make Do &amp; Measure</b><span>Little tools for knitters and makers. <span class="flinks"><button class="linkbtn" type="button" data-fb="feedback">Send feedback</button> &middot; <a class="tiplink" href="../../about/">About &amp; contact</a> &middot; <a class="tiplink" href="https://ko-fi.com/makedoandmeasure" target="_blank" rel="noopener">Leave a tip</a> &middot; <a class="tiplink" href="../../privacy/">Privacy</a></span></span></div>
 </footer>
-<script src="../../assets/tools.js?v=8cc15439"></script>
+<script src="../../assets/tools.js?v=71f6eec5"></script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6ba941dad64244bcb9a4bd2995ecaea8"}'></script>
 </body>
 </html>
