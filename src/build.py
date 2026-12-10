@@ -39,7 +39,7 @@ TOOLS = {
  "knit": [
   ("enough-yarn", "enough-yarn", "Enough yarn?", None,
    "Have I got enough yarn? Yarn calculator for knitters",
-   "Check whether the yarn in your stash is enough for a hat, socks, jumper or blanket, and how many more balls to buy. Free, metric first.",
+   "Check whether the yarn in your stash is enough for a hat, socks, jumper or blanket, and how many more balls to buy. Free, in metres or yards.",
    "Check your stash against a project."),
   ("yarn-swap", "yarn-swap", "Yarn swap", None,
    "Yarn substitution calculator: how many balls to buy",
@@ -85,7 +85,7 @@ TOOLS = {
  "crochet": [
   ("enough-yarn", "enough-yarn", "Enough yarn?", None,
    "Have I got enough yarn? Yarn calculator for crochet",
-   "Check whether your stash is enough for a crochet hat, blanket, shawl or jumper, and how many more balls to buy. Free, metric first.",
+   "Check whether your stash is enough for a crochet hat, blanket, shawl or jumper, and how many more balls to buy. Free, in metres or yards.",
    "Check your stash against a project."),
   ("yarn-swap", "yarn-swap", "Yarn swap", None,
    "Yarn substitution calculator for crochet",
@@ -130,7 +130,7 @@ GROUPS = [("Yarn", {"enough-yarn", "yarn-swap", "cast-on-tail"}),
           ("Pattern maths", {"tension-converter", "increase-decrease-evenly", "row-counter"}),
           ("Colour & charts", {"stripes", "name-chart"}),
           ("Sizes & terms", {"needle-sizes", "uk-us-terms", "hook-sizes", "uk-us-converter", "yarn-weights"})]
-CRAFT = {"knit": ("knitting", "Knitting", "Knitting tools", "Quick sums for knitters, in metric first with US sizes alongside."),
+CRAFT = {"knit": ("knitting", "Knitting", "Knitting tools", "Quick sums for knitters, with UK and US side by side."),
          "crochet": ("crochet", "Crochet", "Crochet tools", "Stitch names, hooks and sums for crocheters, with UK and US side by side.")}
 
 SECTIONS = {m.group(1): m.group(0) for m in re.finditer(r'  <section class="tool[^"]*" id="([^"]+)">.*?</section>', (HERE / "tools.html").read_text(), re.S)}
@@ -144,7 +144,7 @@ CSS_V, JS_V = ver("site.css"), ver("tools.js")
 
 PAGES = []   # every page's address, for sitemap.xml
 
-def page(path, title, desc, body, craft=None, tool=None, tabs="", intro=("Free little tools", "Quick sums for knitters and crocheters, metric first, with UK and US side by side."), share="home", schema=None, index=True):
+def page(path, title, desc, body, craft=None, tool=None, tabs="", intro=("Free little tools", "Quick sums for knitters and crocheters, with UK and US side by side."), share="home", schema=None, index=True):
     depth = path.count("/") + 1 if path else 0
     url = BASE + (path + "/" if path else "")
     if index:
