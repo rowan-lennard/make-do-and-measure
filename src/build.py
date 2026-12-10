@@ -57,6 +57,10 @@ TOOLS = {
    "Increase or decrease evenly across a row calculator",
    "Written instructions for 'increase 8 sts evenly across the row' and similar, for flat or in-the-round knitting.",
    "Space shaping evenly across a row."),
+  ("row-counter", "counter", "Row counter", None,
+   "Row counter for knitting: a big tap button that remembers your place",
+   "A free online row counter for knitting. Tap a big button at the end of each row, track a pattern repeat, and pick up where you left off.",
+   "Tap at the end of every row."),
   ("stripes", "stripes", "Stripes", None,
    "Stripe generator for knitting, with a preview",
    "Pick colours and a style (even, Fibonacci or random) and get a stripe sequence with a preview and how much of each colour you need.",
@@ -73,12 +77,32 @@ TOOLS = {
    "UK to US knitting terms converter",
    "Paste a knitting pattern and swap UK and US terms in one go: stocking stitch, cast off, moss stitch, tension and more.",
    "Swap terms in a whole pattern."),
+  ("yarn-weights", "weights", "Yarn weights", "Yarn weight chart",
+   "Yarn weight chart: UK, US and Australian names",
+   "4 ply, DK, Aran, chunky: what each yarn weight is called in the UK, US and Australia, with needle and hook sizes, tension and metres per 100 g.",
+   "UK, US and Australian names."),
  ],
  "crochet": [
+  ("enough-yarn", "enough-yarn", "Enough yarn?", None,
+   "Have I got enough yarn? Yarn calculator for crochet",
+   "Check whether your stash is enough for a crochet hat, blanket, shawl or jumper, and how many more balls to buy. Free, metric first.",
+   "Check your stash against a project."),
   ("yarn-swap", "yarn-swap", "Yarn swap", None,
    "Yarn substitution calculator for crochet",
    "Using a different yarn from the crochet pattern? Work out how many balls to buy and whether it's the same thickness.",
    "Swapping yarn? How many balls to buy."),
+  ("tension-converter", "tension", "Tension converter", None,
+   "Crochet tension (gauge) converter",
+   "Crochet to a different tension from the pattern and still get the right size. New stitch and row counts in seconds.",
+   "New counts when your tension doesn't match."),
+  ("increase-decrease-evenly", "evenly", "Increase or decrease evenly", None,
+   "Increase or decrease evenly in crochet: calculator",
+   "Written instructions for 'increase 6 sts evenly across the row' in crochet, in UK terms, for rows or rounds.",
+   "Space shaping evenly across a row."),
+  ("row-counter", "counter", "Row counter", None,
+   "Row counter for crochet: a big tap button that remembers your place",
+   "A free online row counter for crochet. Tap a big button at the end of each row, track a pattern repeat, and pick up where you left off.",
+   "Tap at the end of every row."),
   ("stripes", "stripes", "Stripes", None,
    "Stripe generator for crochet, with a preview",
    "Pick colours and a style (even, Fibonacci or random) and get a stripe sequence with a preview and how much of each colour you need.",
@@ -95,13 +119,17 @@ TOOLS = {
    "Crochet hook size chart: metric, US and old UK",
    "Convert crochet hook sizes between metric, US letters and old UK numbers, for vintage patterns and unlabelled hooks.",
    "Metric, US letters and old UK sizes."),
+  ("yarn-weights", "weights", "Yarn weights", "Yarn weight chart",
+   "Yarn weight chart: UK, US and Australian names",
+   "4 ply, DK, Aran, chunky: what each yarn weight is called in the UK, US and Australia, with hook and needle sizes, tension and metres per 100 g.",
+   "UK, US and Australian names."),
  ],
 }
 # Tools are grouped on the home and craft pages, in this order. A group shows only if the craft has tools in it.
 GROUPS = [("Yarn", {"enough-yarn", "yarn-swap", "cast-on-tail"}),
-          ("Pattern maths", {"tension-converter", "increase-decrease-evenly"}),
+          ("Pattern maths", {"tension-converter", "increase-decrease-evenly", "row-counter"}),
           ("Colour & charts", {"stripes", "name-chart"}),
-          ("Sizes & terms", {"needle-sizes", "uk-us-terms", "hook-sizes", "uk-us-converter"})]
+          ("Sizes & terms", {"needle-sizes", "uk-us-terms", "hook-sizes", "uk-us-converter", "yarn-weights"})]
 CRAFT = {"knit": ("knitting", "Knitting", "Knitting tools", "Quick sums for knitters, in metric first with US sizes alongside."),
          "crochet": ("crochet", "Crochet", "Crochet tools", "Stitch names, hooks and sums for crocheters, with UK and US side by side.")}
 
@@ -302,10 +330,25 @@ def guide(path, g, name):
             f' alt="{e(g["pin"][0])}: {e(g["pin"][1])}. {e(name)}, a free tool from {e(SITE)}." data-pin-description="{e(g["save"])}">\n'
             f'      <a class="btn" href="{save}" target="_blank" rel="noopener">Save to Pinterest</a></aside>\n  </article>')
 
+# Knitting words in the shared tool sections, and what crochet pages say instead.
+CROCHET_WORDS = {
+ "tension": [("Knit to a different tension", "Crochet to a different tension"),
+             ('Pattern says cast on</label>', 'Pattern says work <span class="hint">stitches across</span></label>')],
+ "weights": [("Tension is stitches per 10 cm in stocking stitch.", "Tension is UK double crochet (US single crochet) per 10 cm, or trebles for lace.")],
+ "evenly": [("<label>Knitting</label>", "<label>Working</label>"), ('data-v="round" aria-pressed="false">in the round', 'data-v="round" aria-pressed="false">in rounds'),
+            ("M1 = make one, K2tog = knit two together. On a purl row, read P for K.",
+             "UK terms: dc = double crochet (US single crochet), dc2tog = two stitches together. If your pattern uses another stitch, swap it in for dc.")],
+}
+
 for craft, tools in TOOLS.items():
     folder, name, label, sub = CRAFT[craft]
     for slug, sec, tab, heading, title, desc, blurb in tools:
-        body = '  <p class="sample">Example numbers are filled in so you can see each tool working. Change them to yours.</p>\n\n' + SECTIONS[sec]
+        sample = "" if sec in ("counter", "weights") else '  <p class="sample">Example numbers are filled in so you can see each tool working. Change them to yours.</p>\n\n'
+        body = sample + SECTIONS[sec]
+        if craft == "crochet":
+            for old, new in CROCHET_WORDS.get(sec, []):
+                assert old in body, old
+                body = body.replace(old, new)
         # the tool's own heading becomes the page's main heading
         body = re.sub(r"<h2( id=\"c-title\")?>(.*?)</h2>", lambda m: f"<h1{m.group(1) or ''}>{e(heading) if heading else m.group(2)}</h1>", body, count=1)
         path = f"{folder}/{slug}"

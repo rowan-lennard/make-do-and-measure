@@ -168,6 +168,37 @@
     </div>
   </section>
 
+  <section class="tool counter" id="counter">
+    <div class="result">
+      <p class="count-l">Row</p>
+      <div class="count" id="r-n" aria-live="polite">0</div>
+      <p class="sub" id="r-sub"></p>
+      <button class="btn add" type="button" id="r-add">Add a row</button>
+      <div class="count-acts"><button class="btn ghost" type="button" id="r-less">Take one off</button><button class="btn ghost" type="button" id="r-reset">Start again</button></div>
+      <p class="note" id="r-note">Your count is saved on this phone or computer, so it's still here when you come back.</p>
+    </div>
+    <div class="panel">
+      <h2>Row counter</h2>
+      <p>A big button to tap at the end of every row. It remembers where you got to.</p>
+      <div class="field"><label for="r-rep">Pattern repeat <span class="hint">rows, optional</span></label><input id="r-rep" type="number" inputmode="numeric" min="0" placeholder="e.g. 8"></div>
+      <div class="field"><label for="r-goal">Rows to work <span class="hint">optional</span></label><input id="r-goal" type="number" inputmode="numeric" min="0" placeholder="e.g. 120"></div>
+      <div class="field" id="r-wake-f" hidden><label>Keep the screen on</label><div class="seg" id="r-wake"><button type="button" data-v="off" aria-pressed="true">no</button><button type="button" data-v="on" aria-pressed="false">yes, while counting</button></div></div>
+    </div>
+  </section>
+  <section class="tool" id="weights">
+    <div class="panel">
+      <h2>Yarn weights</h2>
+      <p>UK, US and Australian names for the same thickness of yarn, with the needles and hooks that usually go with it.</p>
+      <div class="field"><label for="w-pick">Yarn weight</label><select id="w-pick"></select></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Yarn weight table"><table id="w-table"></table></div>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="big" id="w-big"></div>
+      <p class="sub" id="w-sub"></p>
+      <div class="facts" id="w-facts"></div>
+      <p class="note">Ranges from the Craft Yarn Council's standard yarn weights. Tension is stitches per 10 cm in stocking stitch. The ball band always wins.</p>
+    </div>
+  </section>
   <section class="tool" id="needles">
     <div class="panel">
       <h2>Needle sizes</h2>

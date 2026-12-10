@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Have I got enough yarn? Yarn calculator for crochet | Make Do &amp; Measure</title>
+<meta name="description" content="Check whether your stash is enough for a crochet hat, blanket, shawl or jumper, and how many more balls to buy. Free, metric first.">
+<link rel="canonical" href="https://makedoandmeasure.co.uk/crochet/enough-yarn/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Make Do &amp; Measure">
+<meta property="og:title" content="Have I got enough yarn? Yarn calculator for crochet">
+<meta property="og:description" content="Check whether your stash is enough for a crochet hat, blanket, shawl or jumper, and how many more balls to buy. Free, metric first.">
+<meta property="og:url" content="https://makedoandmeasure.co.uk/crochet/enough-yarn/">
+<meta property="og:image" content="https://makedoandmeasure.co.uk/assets/share/crochet-enough-yarn.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="p:domain_verify" content="a1ca922e815964bb3248039beacd6de8">
+<meta name="verification" content="Awin">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Enough yarn?", "description": "Check whether your stash is enough for a crochet hat, blanket, shawl or jumper, and how many more balls to buy. Free, metric first.", "url": "https://makedoandmeasure.co.uk/crochet/enough-yarn/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "en-GB", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Make Do & Measure", "item": "https://makedoandmeasure.co.uk/"}, {"@type": "ListItem", "position": 2, "name": "Crochet", "item": "https://makedoandmeasure.co.uk/crochet/"}, {"@type": "ListItem", "position": 3, "name": "Enough yarn?", "item": "https://makedoandmeasure.co.uk/crochet/enough-yarn/"}]}]</script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#F7F5F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#221f28" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/nunito-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="../../assets/site.css?v=18ff6f81">
+</head>
+<body data-craft="crochet" data-tool="enough-yarn">
+<header>
+  <div class="wrap top">
+    <a class="logo" href="../../">Make Do &amp; Measure</a>
+    <nav class="crafts" aria-label="Crafts">
+      <a href="../../knitting/">Knitting</a>
+      <a href="../../crochet/" aria-current="page">Crochet</a>
+      <a href="../../games/">Puzzles <small class="wide">daily</small></a>
+      <a href="../../#soon">More crafts <small>soon</small></a>
+    </nav>
+  </div>
+  <svg class="tape" id="tape" aria-hidden="true"></svg>
+  <div class="wrap intro">
+    <p class="pill">Crochet tools</p>
+    <p>Stitch names, hooks and sums for crocheters, with UK and US side by side.</p>
+  </div>
+  <nav class="wrap tabs" aria-label="Crochet tools">
+    <a href="../enough-yarn/" aria-current="page">Enough yarn?</a>
+    <a href="../yarn-swap/">Yarn swap</a>
+    <a href="../tension-converter/">Tension converter</a>
+    <a href="../increase-decrease-evenly/">Increase or decrease evenly</a>
+    <a href="../row-counter/">Row counter</a>
+    <a href="../stripes/">Stripes</a>
+    <a href="../name-chart/">Name chart</a>
+    <a href="../uk-us-converter/">UK ⇄ US converter</a>
+    <a href="../hook-sizes/">Hook sizes</a>
+    <a href="../yarn-weights/">Yarn weights</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <p class="sample">Example numbers are filled in so you can see each tool working. Change them to yours.</p>
+
+  <section class="tool" id="enough-yarn">
+    <div class="panel">
+      <h1>Have I got enough yarn?</h1>
+      <p>Pick a project, then tell it what's in your stash.</p>
+      <div class="field"><label>How much it needs</label><div class="seg" id="y-src"><button type="button" data-v="typical" aria-pressed="true">a typical amount</button><button type="button" data-v="pattern" aria-pressed="false">my pattern says</button></div></div>
+      <div class="field" id="y-pat-f" hidden><label for="y-pat">Pattern needs <span class="hint">(total length, in your size)</span></label><input id="y-pat" type="number" inputmode="decimal" min="1" value="1400">
+        <div class="seg" id="y-pat-unit" aria-label="Pattern length in"><button type="button" data-v="m" aria-pressed="true">metres</button><button type="button" data-v="yd" aria-pressed="false">yards</button></div></div>
+      <div class="field" id="y-project-f"><label for="y-project">Project</label><select id="y-project"></select></div>
+      <div class="field" id="y-size-f"><label for="y-size">Size <span class="hint">(chest)</span></label><select id="y-size"></select></div>
+      <div class="field"><label for="y-weight">Yarn weight</label><select id="y-weight"></select></div>
+      <div class="row2">
+        <div class="field"><label for="y-balls">Balls you have</label><input id="y-balls" type="number" inputmode="decimal" min="0" step="0.5" value="12"></div>
+        <div class="field"><label for="y-per">Length per ball</label><input id="y-per" type="number" inputmode="decimal" min="1" value="100"></div>
+      </div>
+      <div class="field"><label>Ball band says</label><div class="seg" id="y-unit"><button type="button" data-v="m" aria-pressed="true">metres</button><button type="button" data-v="yd" aria-pressed="false">yards</button></div></div>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="big" id="y-big"></div>
+      <p class="sub" id="y-sub"></p>
+      <div class="bars">
+        <div class="bar"><span>You'll need</span><div class="track"><div class="fill w" id="y-need-b"></div></div><span class="num" id="y-need"></span></div>
+        <div class="bar"><span>You have</span><div class="track"><div class="fill" id="y-have-b"></div></div><span class="num" id="y-have"></span></div>
+      </div>
+      <p class="note" id="y-note"></p>
+    </div>
+  </section>
+  <aside class="tip"><svg class="tip-ball" aria-hidden="true" viewBox="0 0 52 48" width="52" height="48"><path class="tail" d="M37 37c4 4 10 4 13 0" fill="none" stroke-width="2.2" stroke-linecap="round"/><clipPath id="tip-ball-c"><circle cx="23" cy="24" r="19.2"/></clipPath><circle cx="23" cy="24" r="20" fill="var(--pink)"/><g fill="none" stroke="var(--dark)" stroke-width="1.8" stroke-linecap="round" clip-path="url(#tip-ball-c)"><path d="M8 12c12 2 26 14 30 26M14 6c10 6 21 19 25 31M4 22c11-1 25 5 35 16"/><path d="M31 6c-9 6-15 20-14 37M39 13c-9 5-14 17-13 29"/></g><path class="base" d="M38 38c-5 4-13 6-19 5" fill="none" stroke-width="1.8" stroke-linecap="round"/></svg><p><b>Saved you some sums?</b> These tools are free, made by one person who loves yarn. If this one helped, you can say thanks with a small tip.</p>
+    <a class="btn" href="https://ko-fi.com/makedoandmeasure" target="_blank" rel="noopener">Buy me a ball of yarn</a></aside>
+  <article class="guide">
+    <div class="guide-text"><h2>How much yarn do I need for crochet?</h2>
+<p>Crochet uses more yarn than knitting: around a third more for the same size of fabric, because each stitch is built from several loops. The calculator allows for that. Like knitting, the two things that matter most are the size of the project and the thickness of the yarn.</p>
+<p>These are the typical amounts the calculator uses, in plain stitches such as UK double crochet or trebles:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead><tr><th>Project</th><th>4 ply</th><th>DK</th><th>Aran</th><th>Chunky</th></tr></thead>
+<tbody>
+<tr><td>Hat, adult</td><td>330 m</td><td>260 m</td><td>210 m</td><td>140 m</td></tr>
+<tr><td>Shawl, 180 × 90 cm</td><td>910 m</td><td>720 m</td><td>560 m</td><td>390 m</td></tr>
+<tr><td>Baby blanket, 75 × 90 cm</td><td>1,430 m</td><td>1,110 m</td><td>850 m</td><td>590 m</td></tr>
+<tr><td>Jumper, adult M</td><td>2,340 m</td><td>1,820 m</td><td>1,430 m</td><td>980 m</td></tr>
+</tbody></table></div>
+<h3>Stitches that eat yarn</h3>
+<p>Bobbles, puff stitches, clusters and the moss (granite) stitch all use more than plain rows. Allow 10 to 20% extra. Lacy patterns with lots of chain spaces use a little less.</p>
+<h3>Count metres, not balls</h3>
+<p>Multiply the number of balls by the length on the ball band. If your pattern gives the yarn in yards and your ball band in metres, or the other way round, switch each one separately and the calculator converts for you.</p>
+<p>If your pattern gives a yarn amount, trust that over any rule of thumb. Choose "my pattern says" and type it in.</p>
+    </div>
+    <aside class="pin"><img src="../../pins/crochet-enough-yarn.png" width="1000" height="1500" loading="lazy" decoding="async" alt="Have I got enough yarn?: Check your stash before you start crocheting. Enough yarn?, a free tool from Make Do &amp; Measure." data-pin-description="How much yarn do you need for a crochet blanket, hat, shawl or jumper? Free calculator: check your stash in metres and see how many more balls to buy.">
+      <a class="btn" href="https://www.pinterest.com/pin/create/button/?url=https%3A%2F%2Fmakedoandmeasure.co.uk%2Fcrochet%2Fenough-yarn%2F&amp;media=https%3A%2F%2Fmakedoandmeasure.co.uk%2Fpins%2Fcrochet-enough-yarn.png&amp;description=How%20much%20yarn%20do%20you%20need%20for%20a%20crochet%20blanket%2C%20hat%2C%20shawl%20or%20jumper%3F%20Free%20calculator%3A%20check%20your%20stash%20in%20metres%20and%20see%20how%20many%20more%20balls%20to%20buy." target="_blank" rel="noopener">Save to Pinterest</a></aside>
+  </article>
+</main>
+
+<section class="ideas" id="ideas">
+  <div class="wrap">
+    <div>
+      <span class="pill">Your ideas</span>
+      <h2>What should we make next?</h2>
+      <p>Missing a tool you'd reach for? Spotted a sum that looks off, or something that's just confusing? Tell us. Every message gets read.</p>
+    </div>
+    <button class="btn" type="button" data-fb="idea">Suggest a tool or send feedback</button>
+  </div>
+</section>
+
+<dialog class="fb" id="fb" aria-labelledby="fb-h">
+  <div class="fb-in">
+    <button class="fb-x" type="button" id="fb-x" aria-label="Close">×</button>
+    <form id="fb-form" novalidate>
+      <h2 id="fb-h">Tell us what you think</h2>
+      <p>Ideas for new tools, feedback on the ones here, or anything that went wrong.</p>
+      <div class="field"><label>This is</label><div class="seg" id="fb-type"><button type="button" data-v="idea" aria-pressed="true">a tool idea</button><button type="button" data-v="feedback" aria-pressed="false">feedback</button><button type="button" data-v="bug" aria-pressed="false">a problem</button></div></div>
+      <div class="field"><label for="fb-craft">For which craft?</label><select id="fb-craft"><option>Knitting</option><option>Crochet</option><option>Cross-stitch</option><option>Sewing</option><option>Paper</option><option>Something else</option></select></div>
+      <div class="field"><label for="fb-msg" id="fb-msg-l">What would the tool do?</label><textarea id="fb-msg" rows="5" maxlength="2000" required></textarea></div>
+      <p class="fb-err" id="fb-err" role="alert" hidden>Write a few words first, then send.</p>
+      <div class="field"><label for="fb-email">Your email <span class="hint">optional, only if you'd like a reply</span></label><input id="fb-email" type="email" autocomplete="email" inputmode="email"></div>
+      <input type="checkbox" id="fb-bot" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      <div class="fb-acts"><button class="btn" type="submit" id="fb-send">Send</button><button class="btn ghost" type="button" id="fb-cancel">Cancel</button></div>
+      <p class="fb-small">We only use your email to reply to this message. <a href="../../privacy/">Privacy</a></p>
+    </form>
+    <div class="fb-done" id="fb-done" tabindex="-1" hidden>
+      <span class="pill">Thank you</span>
+      <div class="big">Got it, thanks!</div>
+      <p class="sub" id="fb-done-s">Your idea is on the list. The most asked-for tools get made first.</p>
+      <button class="btn" type="button" id="fb-close">Back to the tools</button>
+    </div>
+  </div>
+</dialog>
+
+<footer>
+  <div class="wrap"><b>Make Do &amp; Measure</b><span>Little tools for knitters and makers. <span class="flinks"><button class="linkbtn" type="button" data-fb="feedback">Send feedback</button> &middot; <a class="tiplink" href="../../about/">About &amp; contact</a> &middot; <a class="tiplink" href="https://ko-fi.com/makedoandmeasure" target="_blank" rel="noopener">Leave a tip</a> &middot; <a class="tiplink" href="../../privacy/">Privacy</a></span></span></div>
+</footer>
+<script src="../../assets/tools.js?v=507b93b9"></script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6ba941dad64244bcb9a4bd2995ecaea8"}'></script>
+</body>
+</html>

@@ -2,7 +2,7 @@
    Each page holds one tool; the code for the others is skipped. */
 {
 const $=id=>document.getElementById(id);
-const PAGE=document.body.dataset;            // data-craft="knit|crochet", data-tool="enough-yarn" ...
+const PAGE=document.body.dataset,CRO=PAGE.craft=='crochet';            // data-craft="knit|crochet", data-tool="enough-yarn" ...
 let S={};try{S=JSON.parse(localStorage.getItem('mdm')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('mdm',JSON.stringify(S))}catch(e){}};
 const fmt=n=>Math.round(n).toLocaleString('en-GB');
@@ -35,7 +35,7 @@ $('y-size').innerHTML=SZ.map((s,i)=>`<option value="${i}">${s[0]}</option>`).joi
 $('y-project').value='jumper';$('y-weight').value='dk';$('y-size').value='1';
 const yarn=()=>{const p=P.find(x=>x[0]==$('y-project').value)||P[0],w=Math.max(0,WK.indexOf($('y-weight').value)),sz=SZ[+$('y-size').value]||SZ[1],own=S.ysrc=='pattern',u=S.yunit=='yd'?.9144:1,pu=S.ypunit=='yd'?.9144:1;
   $('y-pat-f').hidden=!own;$('y-project-f').hidden=own;$('y-weight').parentNode.hidden=own;$('y-size-f').hidden=own||!p[3];
-  const need=own?Math.round((+$('y-pat').value||0)*pu):Math.round(p[2][w]*(p[3]?sz[1]:1)/10)*10;
+  const need=own?Math.round((+$('y-pat').value||0)*pu):Math.round(p[2][w]*(p[3]?sz[1]:1)*(CRO?1.3:1)/10)*10;
   const per=(+$('y-per').value||0)*u,have=(+$('y-balls').value||0)*per,spare=have-need;
   let big,sub,cls;
   if(own&&!need){big='Add your pattern\'s figure';sub='Patterns usually give the total length, or a number of balls and their length, for each size.';cls=''}
@@ -46,7 +46,7 @@ const yarn=()=>{const p=P.find(x=>x[0]==$('y-project').value)||P[0],w=Math.max(0
   $('y-big').textContent=big;$('y-big').className='big '+cls;$('y-sub').innerHTML=sub;
   const m=Math.max(need,have,1);$('y-need-b').style.width=need/m*100+'%';$('y-have-b').style.width=have/m*100+'%';$('y-have-b').style.background=need>0&&have>need?`linear-gradient(90deg,var(--teal) ${need/have*100}%,var(--pink) 0)`:'';
   $('y-need').textContent=(own?'':'≈ ')+fmt(need)+' m';$('y-have').textContent=fmt(have)+' m';
-  $('y-note').textContent=own?`Using your pattern's figure of ${S.ypunit=='yd'?`${fmt(+$('y-pat').value)} yd, which is ${fmt(need)} m`:`${fmt(need)} m`}${S.yunit=='yd'?`. Your yarn comes to ${fmt(have)} m`:''}. If the pattern only gives balls, multiply the number of balls by the length of one.`:`A typical ${p[1].toLowerCase()}${p[3]?' in size '+sz[0].split(',')[0]:''} in ${W[w].split(' (')[0]} takes about ${fmt(need)} m in stocking stitch${have>need&&need>0?' (pink shows the spare)':''}. Cables and textured stitches use more, so your pattern's own figure wins if it has one.`};
+  $('y-note').textContent=own?`Using your pattern's figure of ${S.ypunit=='yd'?`${fmt(+$('y-pat').value)} yd, which is ${fmt(need)} m`:`${fmt(need)} m`}${S.yunit=='yd'?`. Your yarn comes to ${fmt(have)} m`:''}. If the pattern only gives balls, multiply the number of balls by the length of one.`:`A typical ${p[1].toLowerCase()}${p[3]?' in size '+sz[0].split(',')[0]:''} in ${W[w].split(' (')[0]} takes about ${fmt(need)} m in ${CRO?'plain crochet':'stocking stitch'}${have>need&&need>0?' (pink shows the spare)':''}. ${CRO?'Bobbles, puffs and clusters':'Cables and textured stitches'} use more, so your pattern's own figure wins if it has one.`};
 bind(['y-project','y-weight','y-size','y-balls','y-per','y-pat'],yarn);seg('y-unit','yunit','m',yarn);seg('y-src','ysrc','typical',yarn);seg('y-pat-unit','ypunit','m',yarn);
 yarn()}
 
@@ -55,27 +55,30 @@ if($('tension')){
 const tens=()=>{const ps=+$('g-ps').value,pr=+$('g-pr').value,ys=+$('g-ys').value,yr=+$('g-yr').value,c=+$('g-cast').value,r=+$('g-rows').value;
   if(!(ps>0&&ys>0&&c>0)){$('g-big').textContent='Add both tensions';$('g-sub').textContent='Stitches per 10 cm from the pattern and from your swatch.';return}
   const w=c/ps*10,yc=Math.round(w*ys/10),yw=c/ys*10;
-  $('g-big').textContent=`Cast on ${yc}`;
+  $('g-big').textContent=CRO?`Work ${yc} stitches`:`Cast on ${yc}`;
   const rowsOK=pr>0&&yr>0&&r>0;
   $('g-sub').textContent=(yc==c?'Same as the pattern. ':`Instead of ${c}. `)+(rowsOK?`Work ${Math.round(r/pr*yr)} rows instead of ${r}.`:'');
   const m=Math.max(w,yw);$('g-pw-b').style.width=w/m*100+'%';$('g-yw-b').style.width=yw/m*100+'%';
   $('g-pw').textContent=w.toFixed(1)+' cm';$('g-yw').textContent=yw.toFixed(1)+' cm';
   const d=(ys-ps)/ps;
-  $('g-note').textContent=Math.abs(d)<.03?'Your tension is close enough to follow the pattern as written.':d<0?`You knit looser than the pattern. Going down a needle size might match it, and then nothing needs changing. Shaping in stitch counts will need the same adjustment.`:`You knit tighter than the pattern. Going up a needle size might match it, and then nothing needs changing. Shaping in stitch counts will need the same adjustment.`};
+  $('g-note').textContent=Math.abs(d)<.03?'Your tension is close enough to follow the pattern as written.':d<0?`You ${CRO?'crochet':'knit'} looser than the pattern. Going down a ${CRO?'hook':'needle'} size might match it, and then nothing needs changing. Shaping in stitch counts will need the same adjustment.`:`You ${CRO?'crochet':'knit'} tighter than the pattern. Going up a ${CRO?'hook':'needle'} size might match it, and then nothing needs changing. Shaping in stitch counts will need the same adjustment.`};
 bind(['g-ps','g-pr','g-ys','g-yr','g-cast','g-rows'],tens);
 tens()}
 
 /* increase or decrease evenly */
 if($('evenly')){
-const grp=(len,op,times)=>{if(times<=0)return'';const b=(len?`K${len}, `:'')+op;return times==1?b:`(${b}) ${times} times`};
-const even=()=>{const n=Math.floor(+$('e-n').value),k=Math.floor(+$('e-k').value),inc=S.emode!='dec',flat=S.eway!='round',op=inc?'M1':'K2tog';
+// Plain stitches: K7 in knitting, '1 dc in each of next 7 sts' in crochet (UK terms).
+const run=len=>CRO?(len==1?'1 dc in next st':`1 dc in each of next ${len} sts`):`K${len}`;
+const grp=(len,op,times)=>{if(times<=0)return'';const b=(len?run(len)+', ':'')+op;return times==1?b:`(${b}) ${times} times`};
+const even=()=>{const n=Math.floor(+$('e-n').value),k=Math.floor(+$('e-k').value),inc=S.emode!='dec',flat=S.eway!='round',op=CRO?(inc?'2 dc in next st':'dc2tog'):(inc?'M1':'K2tog');
   $('e-keyl').textContent=inc?'increase':'decrease';
   const bad=t=>{$('e-big').textContent=t;$('e-sub').textContent='';$('e-code').textContent='';$('e-sts').innerHTML=''};
   if(!(n>=2&&k>=1))return bad('Add your stitch counts');
   if(!inc&&k>Math.floor(n/2))return bad(`You can take off at most ${Math.floor(n/2)}`);
-  if(inc&&k>(flat?n-1:n)){bad(`At most ${flat?n-1:n} increases fit`);$('e-sub').textContent=`That's one between every pair of stitches. For more, knit into the front and back of each stitch (kfb), or spread the increases over two rows.`;return}
-  const plain=inc?n:n-2*k,segs=flat?k+1:k,b=Math.floor(plain/segs),e=plain%segs;
-  const parts=[grp(b+1,op,e),grp(b,op,k-e)];if(flat&&b)parts.push(`K${b}`);
+  if(CRO&&inc&&k>n){bad(`At most ${n} increases fit`);$('e-sub').textContent=`That's 2 dc in every stitch. For more, work 3 dc into some stitches, or spread the increases over two rows.`;return}
+  if(!CRO&&inc&&k>(flat?n-1:n)){bad(`At most ${flat?n-1:n} increases fit`);$('e-sub').textContent=`That's one between every pair of stitches. For more, knit into the front and back of each stitch (kfb), or spread the increases over two rows.`;return}
+  const plain=inc?(CRO?n-k:n):n-2*k,segs=flat?k+1:k,b=Math.floor(plain/segs),e=plain%segs;
+  const parts=[grp(b+1,op,e),grp(b,op,k-e)];if(flat&&b)parts.push(run(b));
   const txt=parts.filter(Boolean).join(', ')+'.';
   $('e-big').textContent=`${n} to ${inc?n+k:n-k} sts`;
   $('e-sub').textContent=`${inc?'Increase':'Decrease'} ${plural(k,'time')}, spaced as evenly as the numbers allow${flat?', with no shaping at the edges':''}.`;
@@ -85,6 +88,51 @@ const even=()=>{const n=Math.floor(+$('e-n').value),k=Math.floor(+$('e-k').value
 bind(['e-n','e-k'],even);seg('e-mode','emode','inc',even);seg('e-way','eway','flat',even);
 copyBtn('e-copy','Copy instructions',()=>$('e-code').textContent);
 even()}
+
+/* row counter */
+if($('counter')){
+let n=Math.max(0,Math.floor(+S.rcount||0)),armed=0,lock=null;
+const show=()=>{$('r-n').textContent=fmt(n);const rep=Math.floor(+$('r-rep').value||0),goal=Math.floor(+$('r-goal').value||0),t=[];
+  if(rep>0&&n>0)t.push(`Row ${(n-1)%rep+1} of ${rep} in the repeat, repeat ${Math.floor((n-1)/rep)+1}`);
+  if(goal>0)t.push(n>=goal?`All ${fmt(goal)} rows done`:`${plural(goal-n,'row')} to go`);
+  $('r-sub').textContent=t.length?t.join('. ')+'.':n?'Tap the button at the end of each row.':'Tap the button when you finish a row.';
+  $('r-less').disabled=n<=0};
+const set=v=>{n=Math.max(0,v);S.rcount=n;save();show()};
+$('r-add').addEventListener('click',()=>{set(n+1);if(navigator.vibrate)navigator.vibrate(15)});
+$('r-less').addEventListener('click',()=>set(n-1));
+// no pop-up to confirm: the first tap arms the button, a second tap within 3 seconds resets
+$('r-reset').addEventListener('click',()=>{const b=$('r-reset');
+  if(armed){clearTimeout(armed);armed=0;b.textContent='Start again';set(0);return}
+  b.textContent='Tap again to reset';armed=setTimeout(()=>{armed=0;b.textContent='Start again'},3000)});
+bind(['r-rep','r-goal'],show);
+if('wakeLock' in navigator){$('r-wake-f').hidden=false;
+  const grab=async()=>{if(S.rwake=='on'&&!lock&&document.visibilityState=='visible'){try{lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>{lock=null})}catch(e){}}};
+  seg('r-wake','rwake','off',()=>{if(S.rwake=='on')grab();else if(lock){lock.release();lock=null}});
+  document.addEventListener('visibilitychange',grab)}
+show()}
+
+/* yarn weights: Craft Yarn Council categories, with UK, US and Australian names */
+if($('weights')){
+// short name, UK, US, Australia/NZ, category, needles, hooks, knitting tension (sts per 10 cm), length per 100 g, crochet tension (UK dc per 10 cm)
+const YW=[['Lace','Lace, 1 ply, 2 ply','Lace','2 ply',0,'1.5 to 2.25 mm','1.5 to 2.25 mm','33 to 40','600 m or more','32 to 42 tr'],
+ ['4 ply','4 ply','Fingering, sock','4 ply',1,'2.25 to 3.25 mm','2.25 to 3.5 mm','27 to 32','350 to 425 m','21 to 32 dc'],
+ ['Sport','5 ply, sport','Sport','5 ply',2,'3.25 to 3.75 mm','3.5 to 4.5 mm','23 to 26','280 to 350 m','16 to 20 dc'],
+ ['DK','DK (double knitting)','DK, light worsted','8 ply',3,'3.75 to 4.5 mm','4.5 to 5.5 mm','21 to 24','200 to 250 m','12 to 17 dc'],
+ ['Aran','Aran','Worsted, Aran','10 ply',4,'4.5 to 5.5 mm','5.5 to 6.5 mm','16 to 20','160 to 200 m','11 to 14 dc'],
+ ['Chunky','Chunky','Bulky','12 ply',5,'5.5 to 8 mm','6.5 to 9 mm','12 to 15','100 to 150 m','8 to 11 dc'],
+ ['Super chunky','Super chunky','Super bulky','14 ply',6,'8 to 12.75 mm','9 to 15 mm','7 to 11','under 100 m','7 to 9 dc'],
+ ['Jumbo','Jumbo','Jumbo','–',7,'12.75 mm or more','15 mm or more','6 or fewer','under 50 m','6 or fewer dc']];
+$('w-pick').innerHTML=YW.map((r,i)=>`<option value="${i}">${r[0]}</option>`).join('');$('w-pick').value='3';
+$('w-table').innerHTML='<thead><tr><th>UK</th><th>US</th><th>Australia</th><th>No.</th></tr></thead><tbody>'+YW.map((r,i)=>`<tr data-i="${i}"><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('')+'</tbody>';
+const draw=()=>{const i=+$('w-pick').value,r=YW[i]||YW[3];
+  $('w-big').textContent=r[0];
+  $('w-sub').textContent=`In the US: ${r[2].toLowerCase().replace('dk','DK').replace('aran','Aran')}. In Australia and New Zealand: ${r[3]=='–'?'no ply name':r[3]}. Yarn Council number ${r[4]}.`;
+  const tool=CRO?[['Hooks',r[6]],['Needles',r[5]]]:[['Needles',r[5]],['Hooks',r[6]]];
+  $('w-facts').innerHTML=tool.concat([['Tension',CRO?r[9]+' per 10 cm':r[7]+' sts per 10 cm'],['Length',r[8]+' per 100 g']]).map(([a,b])=>`<span>${a}</span><b>${b}</b>`).join('');
+  document.querySelectorAll('#w-table tr[data-i]').forEach(t=>t.classList.toggle('on',+t.dataset.i==i))};
+bind(['w-pick'],draw);
+$('w-table').addEventListener('click',e=>{const t=e.target.closest('tr[data-i]');if(t){$('w-pick').value=t.dataset.i;S['w-pick']=t.dataset.i;save();draw()}});
+draw()}
 
 /* needle and hook sizes */
 const use=mm=>mm<=3.25?'4 ply, sock':mm<=4.5?'DK':mm<=5.5?'Aran':mm<=9?'chunky':'super chunky';
