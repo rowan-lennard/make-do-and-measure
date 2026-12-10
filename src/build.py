@@ -293,7 +293,7 @@ def contents(craft):
     folder, _, label, _ = CRAFT[craft]
     out = []
     for name, tools in groups(craft):
-        links = "".join(f'<li><a href="{folder}/{slug}/"><b>{e(heading or tab)}</b><small>{e(blurb)}</small></a></li>'
+        links = "".join(f'<li><a href="{folder}/{slug}/"><b><span>{e(heading or tab)}</span></b><small>{e(blurb)}</small></a></li>'
                         for slug, _, tab, heading, _, _, blurb in tools)
         out.append(f'    <div><h3 class="pill">{e(name)}</h3><ul>{links}</ul></div>')
     return (f'  <section class="craftbox">\n    <div class="craftbox-head"><h2><a href="{folder}/">{label}</a></h2><a class="all" href="{folder}/">See all</a></div>\n'
