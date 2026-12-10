@@ -117,7 +117,7 @@ const stripePin=(name,cols,widths,title,sub)=>`${CSS}<div class="pg" style="widt
  for(const [k,v] of Object.entries(PINS)){if(only.length&&!only.includes(k))continue;const n=k.replace('/','-');
    await shot(pinHTML(k,v),1000,1500,`${OUT}/pins/${n}.png`);await shot(shareHTML(k,v),1200,630,`${OUT}/assets/share/${n}.png`)}
  if(only.length){await b.close();return}
- await shot(hubHTML('Free tools for knitters and crocheters','Quick sums, with UK and US side by side.'),1200,630,`${OUT}/assets/share/home.png`);
+ await shot(hubHTML('Free tools for knitters and crocheters','Yarn, tension, sizes and stripes, worked out for you.'),1200,630,`${OUT}/assets/share/home.png`);
  await shot(hubHTML('Knitting tools','Enough yarn, tension, stripes, needle sizes and more.'),1200,630,`${OUT}/assets/share/knitting.png`);
  await shot(hubHTML('Crochet tools','UK and US terms, hook sizes, stripes, name charts and more.'),1200,630,`${OUT}/assets/share/crochet.png`);
  await shot(stripePin('Fibonacci stripes',STRIPE_SETS.sherbet,[1,1,2,3,5,8],'Fibonacci stripes','Stripes that grow 1, 1, 2, 3, 5, 8. Planned, never boring.'),1000,1500,`${OUT}/pins/extra-fibonacci-stripes.png`);
