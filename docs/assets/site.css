@@ -142,7 +142,12 @@ tr.on td{background:var(--pink);color:var(--dark);font-weight:800}
 .craftbox-groups a{display:grid;gap:3px;padding:8px 0 10px;color:var(--ink);text-decoration:none}
 .craftbox-groups b{font-family:'Young Serif',Georgia,serif;font-weight:400;font-size:18px;line-height:1.2;justify-self:start;text-decoration:underline;text-decoration-color:var(--teal);text-decoration-thickness:1.5px;text-underline-offset:4px}
 .craftbox-groups small{font-size:14px;line-height:1.35;color:var(--muted);text-wrap:pretty}
-.craftbox-groups a:hover b{background:linear-gradient(transparent 55%,var(--pink) 55%)}
+.craftbox-groups a:hover b span{background:linear-gradient(transparent 55%,var(--pink) 55%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* dark mode: pink only ever behind dark text, so the hover swipe fills the line */
+:root[data-theme=dark] main p a:hover,:root[data-theme=dark] .soon p a:hover,:root[data-theme=dark] .ideas p a:hover,:root[data-theme=dark] .craftbox-groups a:hover b span{background:var(--pink);color:var(--dark);border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) main p a:hover,:root:not([data-theme=light]) .soon p a:hover,:root:not([data-theme=light]) .ideas p a:hover,:root:not([data-theme=light]) .craftbox-groups a:hover b span{background:var(--pink);color:var(--dark);border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}}
+:root[data-theme=dark] .craftbox .all:hover{background:linear-gradient(transparent 24%,var(--pink) 24% 80%,transparent 80%);color:var(--dark)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .craftbox .all:hover{background:linear-gradient(transparent 24%,var(--pink) 24% 80%,transparent 80%);color:var(--dark)}}
 
 /* coming soon, adverts, footer */
 .soon{background:var(--soft)}
