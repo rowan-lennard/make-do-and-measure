@@ -66,6 +66,8 @@ main{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;gap
 .pulse{animation:pulse 1s infinite}
 .toast{position:fixed;left:50%;top:max(8px,env(safe-area-inset-top,0px));transform:translateX(-50%);width:max-content;max-width:min(92%,420px);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;font-size:15px;font-weight:600;line-height:1.35;z-index:30;pointer-events:none;opacity:0;transition:opacity .25s;box-shadow:0 6px 18px rgba(0,0,0,.25);text-align:center}
 .toast.on{opacity:1}
+.toast.live.on{pointer-events:auto}
+.toast .skip{display:block;margin-top:6px;font:inherit;font-size:13px;font-weight:800;color:inherit;opacity:.8;text-decoration:underline;text-underline-offset:3px;padding:4px 0;background:none;border:0;cursor:pointer}
 .toast.tip{display:flex;align-items:center;gap:12px;text-align:left;font-size:14px;width:min(92%,420px)}
 .toast.tip svg.strip{width:126px;height:17px}
 .toast.tip svg{width:66px;height:70px;flex:none;border-radius:4px}
@@ -270,7 +272,7 @@ body{padding-bottom:84px}body:has(.peek.fin){padding-bottom:130px}
   <li>Every pattern has one answer and never needs a guess. Monday is small and gentle, Sunday is big and tricky.</li>
   <li>Your progress <b>saves in this browser</b> on this device. Come back in the same browser to carry on.</li>
  </ul>
- <div class="row"><button class="btn pri" data-close>Start knitting</button></div>
+ <div class="row"><button class="btn pri" data-close>Start knitting</button><button class="btn" id="tipsBtn">Show the tips again</button></div>
 </div></div>
 
 <div class="ov" id="doneOv" hidden><div class="pn" role="dialog" aria-modal="true" aria-labelledby="doneH">
@@ -495,7 +497,12 @@ function draw(){
 let toastT;
 // Toasts sit just under the tape measure, so they never cover the back link or the title.
 function placeToast(el){const t=document.querySelector('.tape'),b=t?t.getBoundingClientRect().bottom:0;el.style.top=b>0?Math.round(b+8)+'px':''}
-function toast(msg,ms,pic){const t=$('toast');placeToast(t);t.textContent='';t.classList.toggle('tip',!!pic);if(pic){t.innerHTML=pic+'<span></span>';t.lastChild.textContent=msg}else t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),ms||1800)}
+function toast(msg,ms,pic,tip){const t=$('toast');placeToast(t);t.textContent='';t.classList.toggle('tip',!!(pic||tip));t.classList.toggle('live',!!tip);
+ if(pic||tip){t.innerHTML=(pic||'')+'<span><span></span></span>';t.lastChild.firstChild.textContent=msg;
+  if(tip){const b=document.createElement('button');b.className='skip';b.textContent=tipN<TIPS.length?'Skip tips':'Got it';b.onclick=skipTips;t.lastChild.appendChild(b)}}
+ else t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),ms||1800)}
+function skipTips(){tipN=TIPS.length;store.set('lu-tips',tipN);clearTimeout(tipT);$('toast').classList.remove('on')}
+function replayTips(){tipN=0;latches=0;store.set('lu-tips',0);closeOv($('howOv'));if(!S.done)setTimeout(()=>tipAt('start'),300);else toast('The tips will show on your next unfinished pattern.',3000)}
 /* First-game tips: one short tip at a time, as you play, instead of all the rules up front */
 const TIPS=[
  ['start',"The gaps are ladders, where stitches dropped. Each has an arch at the bottom and a bar for every row above.",'ladder'],
@@ -509,7 +516,7 @@ function tipAt(ev){if(tipN>=TIPS.length||S.done)return;
  const [e,msg,pic]=TIPS[tipN];
  if(ev!='next'&&(e!=ev||(ev=='latch'&&latches<TIP_AT[tipN])))return;
  tipN++;store.set('lu-tips',tipN);clearTimeout(tipT);
- toast(msg,Math.max(5000,msg.length*70),pic?tipPic(pic):null);
+ toast(msg,Math.max(6500,msg.length*80),pic?tipPic(pic):null,1);
  if(tipN==1)tipT=setTimeout(()=>{if(tipN==1)tipAt('next')},9000)}
 function tipPic(k){const K=P.K,id='tp'+Date.now();
  if(k=='ladder')return`<svg viewBox="0 0 ${3*W} ${4*H}" aria-hidden="true">${swatch([[0,1,0],[1,-1,1],[0,-1,0],[1,-1,1]],K,id)}</svg>`;
@@ -629,6 +636,7 @@ function openPat(){const n=P.n;$('patSub').textContent=`Daily No. ${P.idx+1}, ${
  t.children[3].textContent='k = knit, p = purl, RS = right side, WS = wrong side. Row 1 is the bottom of the swatch, and the picture shows the right side.';
  $('patCopy').textContent='Copy pattern';$('patSave').textContent='Save';closeOv($('doneOv'));openOv('patOv')}
 $('patBtn').onclick=openPat;
+$('tipsBtn').onclick=replayTips;
 $('patBack').onclick=()=>{closeOv($('patOv'));finish()};
 $('patCopy').onclick=async()=>{try{await navigator.clipboard.writeText(patText());$('patCopy').textContent='Copied'}catch(e){toast('Copying isn’t allowed here. Try Save instead.')}};
 $('patSave').onclick=async()=>{const name=`ladder-up-${P.idx+1}-pattern.txt`,f=new File([patText()],name,{type:'text/plain'});
