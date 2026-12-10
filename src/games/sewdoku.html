@@ -81,7 +81,8 @@ main{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;jus
 .c.same{background-color:color-mix(in srgb,var(--t) 20%,var(--cloth))}
 .c.bad{background-color:color-mix(in srgb,var(--bad) 18%,var(--cloth))}
 .c.bad::after{content:"";position:absolute;inset:3px;border:2px dashed var(--bad);border-radius:4px}
-.c.s{box-shadow:inset 0 0 0 3px var(--sel);z-index:2}
+.c.s{z-index:2}
+.c.s::before{content:"";position:absolute;inset:1px;border:3px solid var(--sel);border-radius:6px;pointer-events:none;z-index:3}
 .c b{position:absolute;inset:0;display:grid;place-items:center;font:700 calc(var(--cs) * .56)/1 'Nunito Sans',system-ui,sans-serif;color:var(--stamp)}
 .c em{position:absolute;inset:0;display:grid;place-items:center;font:400 calc(var(--cs) * .6)/1 'Young Serif',Georgia,serif;font-style:normal}
 .c svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:.34;stroke-linecap:round}
@@ -185,6 +186,7 @@ main{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;jus
 .diffs strong i{width:10px;height:10px;border-radius:50%;flex:none}
 .diffs span{display:block;font-size:13px;color:var(--soft);margin-top:4px;line-height:1.3}
 .links{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.pn .saved{font-size:13px;color:var(--soft);margin:16px 0 0;line-height:1.4}
 .links button,.btn{flex:1;min-height:46px;border-radius:999px;background:var(--wash);font-weight:800;font-size:15px;padding:0 16px;white-space:nowrap}
 .btn.pri{background:var(--acc);color:var(--on)}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
@@ -653,7 +655,8 @@ const VIEWS={
 ${F&&!F.done&&L.cur!=='free'?`<button class="cont" data-act="free">Carry on with your ${DN[F.d]} pattern<span>${fmt(F.t)}</span></button>`:''}
 <h3>Start a new pattern</h3>
 <div class="diffs">${DN.map((n,j)=>`<button data-act="new" data-d="${j}"><strong><i style="background:${DQ[j]}"></i>${n}</strong><span>${DD[j]}</span></button>`).join('')}</div>
-<div class="links"><button data-act="how">How to play</button><button data-act="stats">Stats</button><button data-act="settings">Settings</button></div>`;
+<div class="links"><button data-act="how">How to play</button><button data-act="stats">Stats</button><button data-act="settings">Settings</button></div>
+<p class="saved">Your progress saves in this browser on this device, so come back in the same browser to carry on. Private browsing and in-app browsers (like Messenger’s) may not keep it.</p>`;
   },
   past(){
     const now=today(),[y0,m0]=FIRST.split('-').map(Number),[y1,m1]=now.split('-').map(Number);
@@ -697,6 +700,7 @@ ${rows?`<h3>Your times</h3><table class="bt"><tbody>${rows}</tbody></table>`:''}
 <li><b>Today's pattern</b> is the same for everyone and changes at midnight. Mondays are Tacking, Saturdays are Couture.</li>
 <li><b>Past patterns</b> in the menu lets you go back and sew any day you missed. Sewing a missed day darns the hole, so your streak is mended and the day gets a darned patch on the calendar.</li>
 <li>The <b>clock</b> only runs while you sew. It stops when you pause, open the menu or leave the page.</li>
+<li>Your progress <b>saves in this browser</b> on this device. Come back in the same browser to carry on.</li>
 </ul>`;
   },
   stats(){
