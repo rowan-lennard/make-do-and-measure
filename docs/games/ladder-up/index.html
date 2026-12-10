@@ -83,8 +83,8 @@ main{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;gap
 .toast{position:fixed;left:50%;top:max(8px,env(safe-area-inset-top,0px));transform:translateX(-50%);width:max-content;max-width:min(92%,420px);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;font-size:15px;font-weight:600;line-height:1.35;z-index:30;pointer-events:none;opacity:0;transition:opacity .25s;box-shadow:0 6px 18px rgba(0,0,0,.25);text-align:center}
 .toast.on{opacity:1}
 .toast.tip{display:flex;align-items:center;gap:12px;text-align:left;font-size:14px;width:min(92%,420px)}
-.toast.tip svg.strip{width:120px;height:20px}
-.toast.tip svg{width:54px;height:72px;flex:none;border-radius:4px}
+.toast.tip svg.strip{width:126px;height:17px}
+.toast.tip svg{width:66px;height:70px;flex:none;border-radius:4px}
 .side{width:min(100%,calc(var(--bs) + 16px));display:flex;flex-direction:column;gap:8px}
 .tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .tl{height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:14px;background:var(--bg);border:1.5px solid var(--rule);color:var(--ink);font-size:13px;font-weight:700;white-space:nowrap}
@@ -242,8 +242,8 @@ body{padding-bottom:84px}body:has(.peek.fin){padding-bottom:130px}
    <button class="tl" id="hb"><svg class="i" viewBox="0 0 24 24"><path d="M12 3.5a5.5 5.5 0 0 1 5.5 5.5c0 2.6-1.7 4.6-4 5.3L12 20.5 10.5 14.3c-2.3-.7-4-2.7-4-5.3A5.5 5.5 0 0 1 12 3.5z"/><circle cx="12" cy="9" r="1.9" fill="var(--yellow)" stroke="var(--dark)" stroke-width="1.1"/></svg><span>Lifeline</span></button>
   </div>
   <div class="pad" id="pad">
-   <button class="sp" id="kb"><svg id="kIco" viewBox="-2 -2 28 28"></svg><span>Knit<small>a V</small></span></button>
-   <button class="sp" id="pb"><svg id="pIco" viewBox="-2 -2 28 28"></svg><span>Purl<small>a bump</small></span></button>
+   <button class="sp" id="kb"><svg id="kIco" viewBox="-2 -5 34 34"></svg><span>Knit<small>a V</small></span></button>
+   <button class="sp" id="pb"><svg id="pIco" viewBox="-2 -5 34 34"></svg><span>Purl<small>a bump</small></span></button>
   </div>
   <div class="why" id="why" role="status" hidden></div>
   <p class="keys">On a keyboard: arrows pick a ladder, K knit, P purl, Backspace unpick, Z undo, H lifeline.</p>
@@ -268,13 +268,13 @@ body{padding-bottom:84px}body:has(.peek.fin){padding-bottom:130px}
  <button class="ib x" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
  <h2 id="howH">How to play</h2>
  <p>Some stitches have dropped and run into ladders. Latch each ladder back up so the swatch follows two rules.</p>
- <div class="rl lad"><svg id="howL" viewBox="0 0 120 96" aria-hidden="true"></svg><div><b>A ladder</b><br><span class="sub">A dropped stitch leaves an arch at the bottom and a bar for every row above. Latch it from the arch up.</span></div></div>
- <div class="rl"><svg id="howR1" viewBox="0 0 144 24" aria-hidden="true"></svg><div><b>Balanced</b><br><span class="sub" id="howBal"></span></div></div>
- <div class="rl"><svg id="howR2" viewBox="0 0 144 24" aria-hidden="true"></svg><div><b>No three in a line</b><br><span class="sub">Never three of the same stitch side by side, or one above another.</span></div></div>
+ <div class="rl lad"><svg id="howL" aria-hidden="true"></svg><div><b>A ladder</b><br><span class="sub">A dropped stitch leaves an arch at the bottom and a bar for every row above. Latch it from the arch up.</span></div></div>
+ <div class="rl"><svg id="howR1" aria-hidden="true"></svg><div><b>Balanced</b><br><span class="sub" id="howBal"></span></div></div>
+ <div class="rl"><svg id="howR2" aria-hidden="true"></svg><div><b>No three in a line</b><br><span class="sub">Never three of the same stitch side by side, or one above another.</span></div></div>
  <ul>
   <li>Tap a ladder to pick it. Then press <b>Knit</b> or <b>Purl</b> to latch the arched bar at the bottom. The arch moves up as you go.</li>
   <li>To change a stitch, <b>Unpick</b> from the top down, just like the real thing.</li>
-  <li>Your stitches have a darker outline, so you can tell them from the original fabric.</li>
+  <li>Your stitches have a pale outline, so you can tell them from the original fabric.</li>
   <li>Nothing tells you you've gone wrong until every ladder is latched. Stuck? Throw in a <b>Lifeline</b>: it mends one stitch and tells you why.</li>
   <li>Every pattern has one answer and never needs a guess. Monday is small and gentle, Sunday is big and tricky.</li>
   <li>Your progress <b>saves in this browser</b> on this device. Come back in the same browser to carry on.</li>
@@ -421,14 +421,15 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){retu
 const fmt=ms=>{const s=Math.floor(ms/1000);return`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
 
 /* drawing */
-const W=24,H=24;
+const W=30,H=24; // stitches 1.25 times as wide as tall, like the stripe planner's
 /* flat stitches, drawn like the stripe planner's: solid leaf-shaped legs on a slightly darker gap */
 function vee(x,y){const leg=f=>{const X=v=>f?x+W-v*W:x+v*W,Y=v=>y+v*H;return`M${X(.5)},${Y(.97)}C${X(.16)},${Y(.82)} ${X(.02)},${Y(.36)} ${X(.1)},${Y(.04)}C${X(.34)},${Y(.1)} ${X(.5)},${Y(.48)} ${X(.5)},${Y(.97)}Z`};return leg(0)+leg(1)}
-function cols(y){return{col:y,back:shade(y,.55),hole:shade(y,.88),rung:y,loop:shade(y,.82),dk:shade(y,-.22),mark:'#22202A',halo:shade(y,-.18)}}
+/* Like the stripe planner: light stitches on a slightly darker yarn gap. Your stitches and the ladder bars are picked out in a pale yarn tint. */
+function cols(y){return{col:shade(y,.07),back:shade(y,-.13),hole:shade(y,.88),rung:y,loop:shade(y,.82),dk:'#ffffff',mark:'#22202A',halo:shade(y,.55),bar:shade(y,.42)}}
 function stitch(v,x,y,K,mine){const ol=!mine?'':K.halo?` stroke="${K.halo}" stroke-width="3" paint-order="stroke" stroke-linejoin="round"`:` stroke="${K.mark}" stroke-width="1.4" stroke-linejoin="round"`;
  if(v==0)return`<path d="${vee(x,y)}" fill="${K.col}"${ol}/>`;
  if(v==1){const c=y+H/2;return`<path d="M${x+W*.08-1.5} ${c}C${x+W*.29} ${c-H*.27-.6} ${x+W*.71} ${c-H*.27-.6} ${x+W*.92+1.5} ${c}C${x+W*.71} ${c+H*.27+.6} ${x+W*.29} ${c+H*.27+.6} ${x+W*.08-1.5} ${c}Z" fill="${K.col}"${ol}/>`}
- {const cl=K.halo||shade(K.col,.4);if(mine==1)return`<path d="M${x+W*.08+1.5} ${y+H/2}Q${x+W/2} ${y-H*.04} ${x+W*.92-1.5} ${y+H/2}" fill="none" stroke="${cl}" stroke-width="3" stroke-linecap="round"/>`;
+ {const cl=K.bar||K.halo||shade(K.col,.4);if(mine==1)return`<path d="M${x+W*.08+1.5} ${y+H/2}Q${x+W/2} ${y-H*.04} ${x+W*.92-1.5} ${y+H/2}" fill="none" stroke="${cl}" stroke-width="3" stroke-linecap="round"/>`;
  return`<rect x="${x+W*.08}" y="${y+H/2-1.5}" width="${W*.84}" height="3" rx="1.5" fill="${cl}"/>`}}
 function swatch(grid,K,id,given){const rows=grid.length,cn=grid[0].length,mine=(r,c)=>given&&!given[r][c];
  let s=`<defs><clipPath id="${id}"><rect width="${cn*W}" height="${rows*H}"/></clipPath></defs><g clip-path="url(#${id})"><rect width="${cn*W}" height="${rows*H}" fill="${K.back}"/>`;
@@ -509,8 +510,8 @@ function tipAt(ev){if(tipN>=TIPS.length||S.done)return;
  toast(msg,Math.max(5000,msg.length*70),pic?tipPic(pic):null);
  if(tipN==1)tipT=setTimeout(()=>{if(tipN==1)tipAt('next')},9000)}
 function tipPic(k){const K=P.K,id='tp'+Date.now();
- if(k=='ladder')return`<svg viewBox="0 0 72 96" aria-hidden="true">${swatch([[0,1,0],[1,-1,1],[0,-1,0],[1,-1,1]],K,id)}</svg>`;
- return`<svg class="strip" viewBox="0 0 144 24" aria-hidden="true">${swatch([k=='bal'?[0,1,1,0,1,0]:[1,0,0,1,1,0]],K,id)}</svg>`}
+ if(k=='ladder')return`<svg viewBox="0 0 ${3*W} ${4*H}" aria-hidden="true">${swatch([[0,1,0],[1,-1,1],[0,-1,0],[1,-1,1]],K,id)}</svg>`;
+ return`<svg class="strip" viewBox="0 0 ${6*W} ${H}" aria-hidden="true">${swatch([k=='bal'?[0,1,1,0,1,0]:[1,0,0,1,1,0]],K,id)}</svg>`}
 function why(label,msg){const w=$('why');w.innerHTML='<b></b><span></span><button class="ib" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';w.firstChild.textContent=label;w.children[1].textContent=msg;w.lastChild.onclick=hideWhy;w.hidden=false;$('side').classList.add('note')}
 function hideWhy(){$('why').hidden=true;$('side').classList.remove('note')}
 function setCell(r,c,v,rec=true){if(rec)undo.push([r,c,S.cur[r][c],sel]);S.cur[r][c]=v;startClock();save()}
@@ -608,7 +609,7 @@ $('todayBtn').onclick=()=>{bank();save();runFrom=0;load(todayIdx);closeOv($('men
 $('howBtn').onclick=()=>{closeOv($('menuOv'));openOv('howOv')};
 $('resetBtn').onclick=()=>{store.del('lu-'+P.idx);runFrom=0;clearInterval(tick);load(P.idx);closeOv($('menuOv'));toast('Fresh swatch, ready to mend')};
 $('pickBtn').onclick=()=>{closeOv($('doneOv'));openOv('menuOv')};
-function fillHow(){const K=cols(YARNS[6]);$('howL').innerHTML=swatch([[0,1,1,0,1],[1,0,-1,1,0],[0,1,-1,0,1],[1,0,-1,1,0]],K,'hl');$('howR1').innerHTML=swatch([[0,1,1,0,1,0]],K,'h1');$('howR2').innerHTML=swatch([[1,0,0,1,1,0]],K,'h2');
+function fillHow(){const K=cols(YARNS[6]);$('howL').setAttribute('viewBox',`0 0 ${5*W} ${4*H}`);for(const i of ['howR1','howR2'])$(i).setAttribute('viewBox',`0 0 ${6*W} ${H}`);$('howL').innerHTML=swatch([[0,1,1,0,1],[1,0,-1,1,0],[0,1,-1,0,1],[1,0,-1,1,0]],K,'hl');$('howR1').innerHTML=swatch([[0,1,1,0,1,0]],K,'h1');$('howR2').innerHTML=swatch([[1,0,0,1,1,0]],K,'h2');
  $('howBal').textContent='Every row and every column has as many knits as purls.'}
 
 function finish(){
