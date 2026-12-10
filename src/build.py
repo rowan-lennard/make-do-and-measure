@@ -18,7 +18,7 @@ CF_ANALYTICS_TOKEN = "6ba941dad64244bcb9a4bd2995ecaea8"
 # Tips: the address of the Ko-fi page, e.g. "https://ko-fi.com/makedoandmeasure". Left empty, no tip buttons show anywhere.
 KOFI = "https://ko-fi.com/makedoandmeasure"
 # The Pinterest profile, e.g. "https://www.pinterest.co.uk/yourname/". Linked from the footer and About page once filled in.
-PINTEREST_PROFILE = ""
+PINTEREST_PROFILE = "https://www.pinterest.co.uk/makedoandmeasure/"
 
 def icons(root):
     """Tab icon, the phone home-screen icon and the app manifest (so 'Add to Home Screen' gets a proper icon)."""

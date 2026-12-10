@@ -225,7 +225,7 @@ dialog.fb::backdrop{background:rgba(34,32,42,.55)}
 @media(min-width:820px){.tip{grid-template-columns:auto minmax(0,1fr) auto}.tip .btn{grid-column:auto}}
 .tip-ball{flex:none}
 footer .tiplink{color:inherit;text-underline-offset:3px;display:inline-block;padding-block:12px}
-footer .flinks{white-space:normal}
+footer .flinks{white-space:normal;display:block;margin-top:2px}
 .about{max-width:68ch;font-size:17px}
 .about h1{font-size:clamp(32px,4.5vw,42px);margin:8px 0 16px}
 .about h2{font-size:23px;margin:28px 0 8px}
