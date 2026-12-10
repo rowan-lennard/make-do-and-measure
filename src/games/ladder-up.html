@@ -139,7 +139,7 @@ main{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;gap
 .badge{display:block;width:max-content;max-width:100%;margin:10px auto 0;background:var(--pink);color:var(--dark);font-weight:800;padding:6px 16px;border-radius:99px}
 .badge[hidden]{display:none}
 .proto{font-size:13px;color:var(--soft);margin:12px 0 0}
-.peek{position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:15;width:min(240px,64vw);background:light-dark(#fff,#25222c);color:var(--ink);border:0;border-radius:20px 20px 0 0;box-shadow:0 -3px 18px rgba(34,32,42,.13);padding:20px 18px calc(12px + env(safe-area-inset-bottom,0px));font:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;touch-action:none;transition:width .25s}
+.peek{position:fixed;left:50%;bottom:0;transform:translate(-50%,var(--dy,0px));user-select:none;-webkit-user-select:none;z-index:15;width:min(100%,470px);background:light-dark(#fff,#25222c);color:var(--ink);border:0;border-radius:20px 20px 0 0;box-shadow:0 -3px 18px rgba(34,32,42,.13);padding:20px 18px calc(12px + env(safe-area-inset-bottom,0px));font:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;touch-action:none}
 .peek::before{content:"";position:absolute;top:8px;left:50%;width:36px;height:4px;border-radius:2px;background:var(--line);transform:translateX(-50%)}
 .peek b{font-weight:700;font-size:16px}.peek small{display:none}
 .peek svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -149,6 +149,44 @@ main{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;gap
 body{padding-bottom:84px}body:has(.peek.fin){padding-bottom:130px}
 .pn .next{margin-top:14px;color:var(--soft)}
 .pn .streak{margin:-2px 0 14px;color:var(--soft)}.pn .streak b{color:var(--ink)}.pn .cnt{color:var(--soft);font-size:14px;margin:-2px 0 10px}
+@keyframes pnUp{from{transform:translateY(100%)}to{transform:none}}@keyframes ovIn{from{background:rgba(34,32,42,0)}}
+@media (max-width:599px) and (prefers-reduced-motion:no-preference){.ov:not([hidden]){animation:ovIn .3s ease-out}.ov:not([hidden])>.pn{animation:pnUp .38s cubic-bezier(.2,.9,.25,1)}}
+.peek::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:240px;background:inherit}
+@media (max-width:599px){.ov>.pn{overscroll-behavior:contain}}
+.k0{background-image:repeating-linear-gradient(-45deg,rgba(0,0,0,.1) 0 2px,transparent 2px 7px)}
+/* A fabric patch: printed cotton with a running stitch sewn round the edge */
+.pt{position:relative;box-shadow:0 1px 2px rgba(0,0,0,.22)}
+.pt::after{content:"";position:absolute;inset:3px;border:1.5px dashed rgba(255,255,255,.75);border-radius:3px;pointer-events:none}
+.lgd i.pt::after{inset:2px;border-width:1px;border-radius:1px}
+.k1{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.2) 0 4px,transparent 4px 9px)}
+.k2{background-image:radial-gradient(rgba(255,255,255,.34) 1.5px,transparent 2px);background-size:8px 8px}
+.k3{background-image:linear-gradient(90deg,rgba(255,255,255,.2) 50%,transparent 50%),linear-gradient(rgba(255,255,255,.2) 50%,transparent 50%);background-size:10px 10px}
+.k4{background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.12) 0 3px,transparent 3px 8px)}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--soft);margin-top:10px;font-weight:600}
+.lgd span{display:flex;align-items:center;gap:5px}.lgd i{width:14px;height:14px;flex:none;border-radius:3px;background:var(--q)}
+.mh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 8px}
+.mh b{font:400 20px/1.1 'Young Serif',Georgia,serif}
+.mh .ib:disabled{opacity:.25;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal>span{font-size:12px;font-weight:800;color:var(--soft);text-align:center}
+.cal button,.cal i{aspect-ratio:1;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:15px;font-style:normal;font-variant-numeric:tabular-nums;position:relative}
+.cal button{border:1.5px dashed color-mix(in srgb,var(--ink) 30%,transparent)}
+.cal button:hover{border-color:var(--teal)}
+.cal button.y{border:0;background-color:var(--q);color:#22202A}
+.cal button.ip{border:2.5px solid var(--q);background:color-mix(in srgb,var(--q) 18%,transparent)}
+.cal button.t{outline:2px solid var(--ink);outline-offset:2px}
+.cal button.dn{border:0;background:none;border-radius:0}
+.dn svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cal b{position:relative;z-index:1;background:var(--bg);color:var(--ink);border-radius:6px;padding:0 4px;line-height:1.3}
+.dq i.dn{position:relative;border:0;border-radius:0}
+.lgd i.dn{position:relative;border-radius:3px;overflow:hidden;background:color-mix(in srgb,var(--soft) 30%,transparent)}
+.lgd i.dn svg{overflow:hidden}
+
+.cal i{color:color-mix(in srgb,var(--ink) 25%,transparent);font-weight:600}
+.lgd i.ip{background:color-mix(in srgb,var(--ink) 10%,transparent);box-shadow:inset 0 0 0 2px var(--ink)}
+.lgd i.no{background:none;border:1.5px dashed color-mix(in srgb,var(--ink) 35%,transparent)}
+.cal button.cur{box-shadow:0 0 0 2px var(--teal)}
+.cal button.kn{border:0;overflow:hidden;background:none}.kn svg{position:absolute;inset:0;width:100%;height:100%}.lgd i.kn{position:relative;overflow:hidden;background:none}
 </style>
 </head>
 <body>
@@ -193,8 +231,8 @@ body{padding-bottom:84px}body:has(.peek.fin){padding-bottom:130px}
  <p class="streak" id="streakLine"></p>
  <button class="today" id="todayBtn"><span><strong>Today's pattern</strong><span id="todaySub"></span></span><span class="chip" id="todayChip"></span></button>
  <h3>Past patterns</h3>
- <p class="cnt">Missed a day? Mend it now and your streak is mended too.</p>
- <div class="days" id="days"></div>
+ <p class="cnt" id="calCnt"></p>
+ <div id="days"></div>
  <div class="links"><button id="howBtn">How to play</button><button id="resetBtn">Start again</button></div>
 </div></div>
 
@@ -265,12 +303,19 @@ function solves(g0,n,level){const g=g0.map(x=>x.slice());
  for(;;){if(!propagate(g,n))return false;
   if(g.every(row=>row.every(v=>v!=-1)))return true;
   if(level<2)return false;const s=lookStep(g,n);if(!s)return false;g[s.r][s.c]=s.v}}
+const LFC={};
+/* every legal way to finish one row or column; returns the forced value at k, or -1 */
+function lineForced(vals,n,k){const key=vals.join(',')+'|'+k;if(key in LFC)return LFC[key];const h=n/2,u=[];vals.forEach((v,i)=>{if(v==-1)u.push(i)});let seen=0;const t=vals.slice();
+ for(let m=0;m<1<<u.length&&seen!=3;m++){u.forEach((i,j)=>t[i]=m>>j&1);let a=0,ok=true;for(let i=0;i<n&&ok;i++){if(t[i]==0)a++;if(i>=2&&t[i]==t[i-1]&&t[i]==t[i-2])ok=false}
+  if(ok&&a==h)seen|=1<<t[k]}
+ return LFC[key]=seen==1?0:seen==2?1:-1}
 function cellForced(g,n,r,c,level){const h=n/2;
  for(const isRow of [true,false]){const at=k=>isRow?g[r][k]:g[k][c],k=isRow?c:r;const vals=Array.from({length:n},(_,i)=>at(i));
   for(const v of [0,1]){
    if((k>=2&&vals[k-1]==v&&vals[k-2]==v)||(k<=n-3&&vals[k+1]==v&&vals[k+2]==v)||(k>=1&&k<=n-2&&vals[k-1]==v&&vals[k+1]==v))return 1-v;
    if(vals.filter(x=>x==v).length==h)return 1-v}}
- if(level>1)for(const v of [0,1]){const t=g.map(x=>x.slice());t[r][c]=v;if(!propagate(t,n))return 1-v}
+ if(level==2||level==3){let v=lineForced(g[r],n,c);if(v>=0)return v;v=lineForced(g.map(x=>x[c]),n,r);if(v>=0)return v}
+ if(level>=3)for(const v of [0,1]){const t=g.map(x=>x.slice());t[r][c]=v;if(!propagate(t,n))return 1-v}
  return -1}
 function solvesOrdered(g0,n,level){const g=g0.map(x=>x.slice());
  for(;;){let moved=false;
@@ -279,7 +324,9 @@ function solvesOrdered(g0,n,level){const g=g0.map(x=>x.slice());
   if(bad(g,n))return false;
   if(g.every(row=>row.every(v=>v!=-1)))return true;
   if(!moved)return false}}
-function makePuzzle(idx,L){
+/* Puzzles got harder from No. 5 (Fri 11 Dec 2026). Earlier days keep their original puzzle so saves still match. */
+const HARD_FROM=4;
+function makePuzzleV1(idx,L){
  const R=rng(idx*7919+31),n=L.n,sol=fullGrid(n,R),g=sol.map(x=>x.slice());
  const cand=[];for(let c=0;c<n;c++)for(let r=0;r<n;r++)for(let len=L.minLen||2;len<=L.maxLen;len++)if(r+len<=n)cand.push([c,r,len]);
  for(let i=cand.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[cand[i],cand[j]]=[cand[j],cand[i]]}
@@ -289,9 +336,23 @@ function makePuzzle(idx,L){
    // keep ladders apart: not touching another ladder end in same column
    if(level<2&&((r>0&&g[r-1][c]==-1)||(r+len<n&&g[r+len][c]==-1)))continue;
    for(let k=0;k<len;k++)g[r+k][c]=-1;
-   if(solvesOrdered(g,n,level))empty+=len;else for(let k=0;k<len;k++)g[r+k][c]=sol[r+k][c]}};
+   if(solvesOrdered(g,n,level>1?4:1))empty+=len;else for(let k=0;k<len;k++)g[r+k][c]=sol[r+k][c]}};
  tryList(1);if(L.level>1){empty=Math.min(empty,target);tryList(2)}
  return{sol,given:g.map(row=>row.map(v=>v!=-1)),start:g}}
+function makePuzzle(idx,L){if(idx<HARD_FROM)return makePuzzleV1(idx,LV1[idx%7]);let best=null;
+ for(let at=0;at<40;at++){const R=rng(idx*7919+31+at*104729),n=L.n,sol=fullGrid(n,R),g=sol.map(x=>x.slice());
+  const cand=[];for(let c=0;c<n;c++)for(let r=0;r<n;r++)for(let len=L.minLen||2;len<=L.maxLen;len++)if(r+len<=n)cand.push([c,r,len]);
+  for(let i=cand.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[cand[i],cand[j]]=[cand[j],cand[i]]}
+  let empty=0;const tg=Math.round(L.target*n*n);
+  for(const [c,r,len] of cand){if(empty>=tg)break;
+   let fresh=true;for(let k=0;k<len;k++)if(g[r+k][c]==-1)fresh=false;if(!fresh)continue;
+   if(!L.minLen&&((r>0&&g[r-1][c]==-1)||(r+len<n&&g[r+len][c]==-1)))continue;
+   for(let k=0;k<len;k++)g[r+k][c]=-1;
+   if(solvesOrdered(g,n,L.level))empty+=len;else for(let k=0;k<len;k++)g[r+k][c]=sol[r+k][c]}
+  const pz={sol,given:g.map(row=>row.map(v=>v!=-1)),start:g};
+  // a day must really need its level: the easier toolkit alone must get stuck
+  if(L.level==1||!solvesOrdered(g,n,L.level-1))return pz;if(!best)best=pz}
+ return best}
 
 
 
@@ -304,6 +365,14 @@ const tapeRO=new ResizeObserver(drawTape);tapeRO.observe(tape);
 
 const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 const LV=[
+ {name:'Cast on',say:'Gentle, a small swatch',n:6,maxLen:3,target:.5,level:1},
+ {name:'Garter',say:'Small, a little trickier',n:6,maxLen:3,target:.6,level:2},
+ {name:'Stocking',say:'Steady, a good daily knit',n:8,maxLen:4,target:.6,level:2},
+ {name:'Ribbing',say:'Steady, longer ladders',n:8,maxLen:5,target:.66,level:2},
+ {name:'Moss',say:'Tricky, think a few stitches ahead',n:8,minLen:1,maxLen:5,target:.7,level:3},
+ {name:'Aran',say:'A big swatch with lots to mend',n:10,maxLen:6,target:.66,level:2},
+ {name:'Fair Isle',say:'Fiendish, for bold needles',n:10,minLen:1,maxLen:6,target:.72,level:3}];
+const LV1=[
  {name:'Cast on',say:'Gentle, a small swatch',n:6,maxLen:3,target:.5,level:1},
  {name:'Garter',say:'Small, a few more ladders',n:6,maxLen:3,target:.6,level:1},
  {name:'Stocking',say:'Steady, a good daily knit',n:8,maxLen:4,target:.5,level:1},
@@ -396,7 +465,7 @@ function why(label,msg){const w=$('why');w.innerHTML='<b></b><span></span>';w.fi
 function setCell(r,c,v,rec=true){if(rec)undo.push([r,c,S.cur[r][c],sel]);S.cur[r][c]=v;startClock();save()}
 function after(){
  if(flash&&S.cur[flash.r][flash.c]!=-1&&!flash.keep)flash=null;
- if(won()){bank();S.done=1;runFrom=0;clearInterval(tick);save();draw();showTime();setTimeout(finish,600);return}
+ if(won()){bank();S.done=1;S.late=P.idx<todayIdx?1:0;S.at=Date.now();runFrom=0;clearInterval(tick);save();draw();showTime();setTimeout(finish,600);return}
  if(full())why('Hmm','Every ladder is latched, but something doesn’t follow the rules yet. Unpick and have another look, or try a lifeline.');
  else if(!$('why').hidden&&$('why').textContent.startsWith('Hmm'))$('why').hidden=true;
  const u=P.runs[sel];if(u&&loopRow(u)<0){const m=P.runs.length;for(let k=1;k<m;k++){const j=(sel+k)%m;if(loopRow(P.runs[j])>=0){sel=j;break}}}
@@ -423,6 +492,8 @@ function reasonFor(g,r,c){const n=P.n,h=n/2;
    if((k>=2&&vals[k-1]==v&&vals[k-2]==v)||(k<=n-3&&vals[k+1]==v&&vals[k+2]==v))return{v:1-v,ln,msg:`Two ${NMS(v)} sit together in this ${line}, so the stitch next to them has to be a ${NM(1-v)}.`};
    if(k>=1&&k<=n-2&&vals[k-1]==v&&vals[k+1]==v)return{v:1-v,ln,msg:`There's a ${NM(v)} on each side in this ${line}, so the one in the middle has to be a ${NM(1-v)}.`};
    if(vals.filter(x=>x==v).length==h)return{v:1-v,ln,msg:`This ${line} already has all ${h} of its ${NMS(v)}, so the rest are ${NMS(1-v)}.`}}}
+ {const rv=lineForced(g[r],n,c);if(rv>=0)return{v:rv,ln:Array.from({length:n},(_,k)=>[r,k]),msg:`Try every way to finish this row without breaking a rule: this stitch comes out a ${NM(rv)} every time.`};
+  const cv=lineForced(g.map(x=>x[c]),n,r);if(cv>=0)return{v:cv,ln:Array.from({length:n},(_,k)=>[k,c]),msg:`Try every way to finish this column without breaking a rule: this stitch comes out a ${NM(cv)} every time.`}}
  for(const v of [0,1]){const t=g.map(x=>x.slice());t[r][c]=v;if(!propagate(t,n))return{v:1-v,msg:`Try a ${NM(v)} here and follow the rules: a few stitches on, a row or column breaks. So it has to be a ${NM(1-v)}.`}}
  return null}
 $('hb').onclick=()=>{if(S.done)return;if(paused)pause(false);
@@ -453,13 +524,35 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'){const o=document.que
 $('mb').onclick=()=>openOv('menuOv');
 function status(i){const s=store.get('lu-'+i);if(!s)return'';if(s.done)return`Finished in ${fmt(s.el)}`;if(s.cur&&s.el)return'In progress';return''}
 function streaks(){const dn=i=>i==P.idx?!!S.done:!!(store.get('lu-'+i)||{}).done;let i=todayIdx,cur=0,best=0,run=0;if(!dn(i))i--;while(i>=0&&dn(i)){cur++;i--}for(let j=0;j<=todayIdx;j++){run=dn(j)?run+1:0;best=Math.max(best,run)}return[cur,best]}
+let calM=null;
+// A darned patch: threads woven over and under, the way you mend a hole in a sock
+function darn(q,n){
+  // warp threads run down; weft threads go over every other one, so the patch reads as woven. Fills the square edge to edge.
+  let w='',f='';n=n||7;const a=n<6?1.7:.8,gap=(10-2*a)/(n-1),P=[...Array(n)].map((_,k)=>+(a+k*gap).toFixed(2)),sw=n<6?gap*.62:.88;
+  P.forEach((x,k)=>{w+=`M${x} .3V9.7`;P.forEach((y,r)=>{if((k+r)%2)f+=`M${x-gap/2} ${y}H${x+gap/2}`})});
+  P.forEach(y=>{f+=`M.3 ${y}H.1M9.7 ${y}H9.9`});
+  return`<svg viewBox="0 0 10 10" aria-hidden="true"><path d="${w}" stroke="${q}" stroke-width="${sw}" stroke-linecap="round"/><path d="${f}" stroke="color-mix(in srgb,${q} 62%,#fff)" stroke-width="${sw}" stroke-linecap="round"/></svg>`;
+}
+function knitSq(q,n){n=n||3;const K=cols(q);let g='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)g+=`<path d="${vee(c*W,r*H)}" fill="${q}"/>`;return`<svg viewBox="0 0 ${n*W} ${n*H}" aria-hidden="true"><rect width="${n*W}" height="${n*H}" fill="${K.back}"/>${g}</svg>`}
+function fillCal(){
+ const t0=new Date(DAY0),tn=new Date(DAY0+todayIdx*864e5),y0=t0.getUTCFullYear(),m0=t0.getUTCMonth(),last=(tn.getUTCFullYear()-y0)*12+tn.getUTCMonth()-m0;
+ calM=Math.max(0,Math.min(last,calM==null?last:calM));
+ const y=y0+((m0+calM)/12|0),m=(m0+calM)%12,days=new Date(Date.UTC(y,m+1,0)).getUTCDate(),lead=(new Date(Date.UTC(y,m,1)).getUTCDay()+6)%7;
+ const MON=new Date(Date.UTC(y,m,1)).toLocaleDateString('en-GB',{month:'long',year:'numeric',timeZone:'UTC'});
+ let cells=['M','T','W','T','F','S','S'].map(d=>`<span aria-hidden="true">${d}</span>`).join('')+'<i></i>'.repeat(lead),done=0,open=0;
+ for(let n=1;n<=days;n++){const idx=Math.round((Date.UTC(y,m,n)-DAY0)/864e5);
+  if(idx<0||idx>todayIdx){cells+=`<i>${n}</i>`;continue}
+  const s=idx==P.idx?S:store.get('lu-'+idx),R=!!(s&&s.done),ip=!R&&!!(s&&s.el),dn=R&&!!s.late,q=YARNS[idx%7];open++;if(R)done++;
+  const what=R?'finished in '+fmt(s.el):ip?'started':'not started';
+  cells+=`<button class="${dn?'dn':R?'y kn':ip?'ip':''}${idx==todayIdx?' t':''}${idx==P.idx?' cur':''}" style="--q:${q}" data-i="${idx}" aria-label="${DAYS[idx%7]} ${n}, No. ${idx+1}, ${LV[idx%7].name}, ${dn?'darned, ':''}${what}">${dn?darn(q)+'<b>'+n+'</b>':R?knitSq(q)+'<b>'+n+'</b>':n}</button>`}
+ $('calCnt').innerHTML=`Missed a day? Darn the hole: mend it now and your streak is mended. <b>${done}</b> of ${open} mended this month.`;
+ $('days').innerHTML=`<div class="mh"><button class="ib" data-m="-1" aria-label="Earlier month"${calM?'':' disabled'}><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><b>${MON}</b><button class="ib" data-m="1" aria-label="Later month"${calM<last?'':' disabled'}><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="cal">${cells}</div><div class="lgd"><span><i class="kn">${knitSq(YARNS[3],2)}</i>Mended</span><span><i class="ip"></i>Started</span><span><i class="no"></i>Not started</span><span><i class="dn">${darn('var(--soft)',4)}</i>Darned</span></div>`}
 function fillMenu(){
  {const[c,b]=streaks();$('streakLine').innerHTML=`Streak: <b>${c} day${c==1?'':'s'}</b> · Best: <b>${b}</b>`}
  $('todaySub').textContent=`No. ${todayIdx+1}, ${DAYS[todayIdx%7]}, ${LV[todayIdx%7].name}`;
  const st=status(todayIdx);$('todayChip').textContent=st||'Start';
- const list=[];for(let i=todayIdx-1;i>=Math.max(0,todayIdx-14);i--)list.push(i);
- $('days').innerHTML=list.length?list.map(idx=>{const d=new Date(DAY0+idx*864e5),L=LV[idx%7];return`<button data-i="${idx}"${idx==P.idx?' aria-current="true"':''}><span><strong>No. ${idx+1}: ${L.name}</strong><small>${DAYS[idx%7]} ${d.getUTCDate()} ${d.toLocaleString('en-GB',{month:'short',timeZone:'UTC'})}, ${L.n}×${L.n}</small></span><em>${status(idx)}</em></button>`}).join(''):'<p class="sub">Past patterns will show here from tomorrow.</p>'}
-$('days').onclick=e=>{const b=e.target.closest('button');if(!b)return;bank();save();runFrom=0;load(+b.dataset.i);closeOv($('menuOv'))};
+ fillCal()}
+$('days').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m){calM+=+b.dataset.m;fillCal();return}bank();save();runFrom=0;load(+b.dataset.i);closeOv($('menuOv'));if(S.done)setTimeout(finish,300)};
 $('todayBtn').onclick=()=>{bank();save();runFrom=0;load(todayIdx);closeOv($('menuOv'))};
 $('howBtn').onclick=()=>{closeOv($('menuOv'));openOv('howOv')};
 $('resetBtn').onclick=()=>{store.del('lu-'+P.idx);runFrom=0;clearInterval(tick);load(P.idx);closeOv($('menuOv'));toast('Fresh swatch, ready to mend')};
@@ -481,12 +574,24 @@ fillHow();load(todayIdx);
 if(S.done)setTimeout(finish,300);
 else if(!store.get('lu-seen')){store.set('lu-seen',1);openOv('howOv')}
 function peekOpen(){ if(S.done)finish();else openOv('menuOv'); }
-(()=>{const p=document.getElementById('peek');let y0=null,sw=0;
-p.addEventListener('pointerdown',e=>{y0=e.clientY;sw=0});
-p.addEventListener('pointermove',e=>{if(y0!=null&&y0-e.clientY>24&&!sw){sw=1;y0=null;peekOpen()}});
-p.addEventListener('pointerup',()=>{y0=null});
-p.addEventListener('click',()=>{if(sw){sw=0;return}peekOpen()})})();
+(()=>{const p=document.getElementById('peek');let y0=null,dy=0,moved=0;
+const set=(v,anim)=>{p.style.transition=anim?'transform .32s cubic-bezier(.3,1.4,.5,1)':'none';p.style.setProperty('--dy',-v+'px')};
+const lift=()=>{const th=p.offsetHeight,up=Math.max(0,dy);p.style.transition='none';p.style.opacity='0';peekOpen();const pn=document.querySelector('.ov:not([hidden])>.pn');if(pn&&pn.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&innerWidth<600){const h=pn.offsetHeight;pn.animate([{transform:`translateY(${Math.max(0,h-th-up)}px)`},{transform:'none'}],{duration:340,easing:'cubic-bezier(.2,.9,.25,1)'})}p.style.setProperty('--dy','0px');setTimeout(()=>{p.style.transition='opacity .2s';p.style.opacity=''},400)};
+p.addEventListener('pointerdown',e=>{y0=e.clientY;dy=0;moved=0;p.setPointerCapture(e.pointerId);set(0)});
+p.addEventListener('pointermove',e=>{if(y0==null)return;const d=y0-e.clientY;if(Math.abs(d)>4)moved=1;dy=d>0?(d<90?d:90+(d-90)*.35):d*.15;set(dy)});
+const end=()=>{if(y0==null)return;y0=null;if(!moved||dy>45)lift();else set(0,1)};
+p.addEventListener('pointerup',end);p.addEventListener('pointercancel',()=>{y0=null;set(0,1)});
+p.addEventListener('click',e=>{if(e.detail===0)peekOpen()})})();
 function updPeek(fin,title,sub){const p=document.getElementById('peek');p.classList.toggle('fin',!!fin);document.getElementById('peekT').textContent=title;document.getElementById('peekS').textContent=sub||'';p.setAttribute('aria-label',fin?title+'. '+sub:title)}
+(()=>{let pn=null,y0=0,dy=0;const small=()=>innerWidth<600;
+const start=(y,t)=>{const p=t.closest&&t.closest('.ov>.pn');if(!p||!small()||t.closest('button,a,input,select,textarea,label'))return false;if(y-p.getBoundingClientRect().top>84)return false;pn=p;y0=y;dy=0;pn.style.transition='none';return true};
+const move=y=>{if(!pn)return;dy=Math.max(0,y-y0);pn.style.transform=`translateY(${dy}px)`;pn.parentNode.style.background=`rgba(34,32,42,${.42*Math.max(0,1-dy/400)})`};
+const end=()=>{if(!pn)return;const p=pn;pn=null;if(dy>80){p.style.transition='transform .2s ease-in';p.style.transform='translateY(100%)';setTimeout(()=>{const x=p.querySelector('.x,[data-close],[data-act="close"]');x&&x.click();p.style.transition='none';p.style.transform='';p.parentNode.style.background=''},190)}else{p.style.transition='transform .3s cubic-bezier(.3,1.3,.5,1)';p.style.transform='';p.parentNode.style.background=''}};
+document.addEventListener('touchstart',e=>{start(e.touches[0].clientY,e.target)},{passive:true});
+document.addEventListener('touchmove',e=>{if(pn){e.preventDefault();move(e.touches[0].clientY)}},{passive:false});
+document.addEventListener('touchend',end);document.addEventListener('touchcancel',end);
+document.addEventListener('mousedown',e=>{if(start(e.clientY,e.target))e.preventDefault()});
+document.addEventListener('mousemove',e=>move(e.clientY));document.addEventListener('mouseup',end)})();
 }
 </script>
 <!--BEACON--></body>
