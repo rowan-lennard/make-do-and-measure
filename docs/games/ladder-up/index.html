@@ -259,7 +259,6 @@ body{padding-bottom:84px}body:has(.peek.fin){padding-bottom:130px}
   <li>To change a stitch, <b>Unpick</b> from the top down, just like the real thing.</li>
   <li>Your stitches have a darker outline, so you can tell them from the original fabric.</li>
   <li>Nothing tells you you've gone wrong until every ladder is latched. Stuck? Throw in a <b>Lifeline</b>: it mends one stitch and tells you why.</li>
-  <li>Stuck later in the week? Look along a whole row or column: sometimes there's only one way to finish it without breaking a rule.</li>
   <li>Every pattern has one answer and never needs a guess. Monday is small and gentle, Sunday is big and tricky.</li>
  </ul>
  <div class="row"><button class="btn pri" data-close>Start knitting</button></div>
@@ -379,9 +378,9 @@ const tapeRO=new ResizeObserver(drawTape);tapeRO.observe(tape);
 const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 const LV=[
  {name:'Cast on',say:'Gentle, a small swatch',n:6,maxLen:3,target:.5,level:1},
- {name:'Garter',say:'Small, with a few sneaky rows',n:6,maxLen:3,target:.6,level:2},
- {name:'Stocking',say:'Steady, look along whole rows',n:8,maxLen:4,target:.6,level:2},
- {name:'Ribbing',say:'Longer ladders, whole-row thinking',n:8,maxLen:5,target:.66,level:2},
+ {name:'Garter',say:'Small, a little trickier',n:6,maxLen:3,target:.6,level:2},
+ {name:'Stocking',say:'Steady, a good daily knit',n:8,maxLen:4,target:.6,level:2},
+ {name:'Ribbing',say:'Steady, longer ladders',n:8,maxLen:5,target:.66,level:2},
  {name:'Moss',say:'Tricky, think a few stitches ahead',n:8,minLen:1,maxLen:5,target:.7,level:3},
  {name:'Aran',say:'A big swatch with lots to mend',n:10,maxLen:6,target:.66,level:2},
  {name:'Fair Isle',say:'Fiendish, for bold needles',n:10,minLen:1,maxLen:6,target:.72,level:3}];
