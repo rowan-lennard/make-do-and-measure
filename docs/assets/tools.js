@@ -33,9 +33,9 @@ $('y-project').innerHTML=P.map(p=>`<option value="${p[0]}">${p[1]}</option>`).jo
 $('y-weight').innerHTML=W.map((w,i)=>`<option value="${WK[i]}">${w}</option>`).join('');
 $('y-size').innerHTML=SZ.map((s,i)=>`<option value="${i}">${s[0]}</option>`).join('');
 $('y-project').value='jumper';$('y-weight').value='dk';$('y-size').value='1';
-const yarn=()=>{const p=P.find(x=>x[0]==$('y-project').value)||P[0],w=Math.max(0,WK.indexOf($('y-weight').value)),sz=SZ[+$('y-size').value]||SZ[1],own=S.ysrc=='pattern',u=S.yunit=='yd'?.9144:1;
+const yarn=()=>{const p=P.find(x=>x[0]==$('y-project').value)||P[0],w=Math.max(0,WK.indexOf($('y-weight').value)),sz=SZ[+$('y-size').value]||SZ[1],own=S.ysrc=='pattern',u=S.yunit=='yd'?.9144:1,pu=S.ypunit=='yd'?.9144:1;
   $('y-pat-f').hidden=!own;$('y-project-f').hidden=own;$('y-weight').parentNode.hidden=own;$('y-size-f').hidden=own||!p[3];
-  const need=own?Math.round((+$('y-pat').value||0)*u):Math.round(p[2][w]*(p[3]?sz[1]:1)/10)*10;
+  const need=own?Math.round((+$('y-pat').value||0)*pu):Math.round(p[2][w]*(p[3]?sz[1]:1)/10)*10;
   const per=(+$('y-per').value||0)*u,have=(+$('y-balls').value||0)*per,spare=have-need;
   let big,sub,cls;
   if(own&&!need){big='Add your pattern\'s figure';sub='Patterns usually give the total length, or a number of balls and their length, for each size.';cls=''}
@@ -46,8 +46,8 @@ const yarn=()=>{const p=P.find(x=>x[0]==$('y-project').value)||P[0],w=Math.max(0
   $('y-big').textContent=big;$('y-big').className='big '+cls;$('y-sub').innerHTML=sub;
   const m=Math.max(need,have,1);$('y-need-b').style.width=need/m*100+'%';$('y-have-b').style.width=have/m*100+'%';$('y-have-b').style.background=need>0&&have>need?`linear-gradient(90deg,var(--teal) ${need/have*100}%,var(--pink) 0)`:'';
   $('y-need').textContent=(own?'':'≈ ')+fmt(need)+' m';$('y-have').textContent=fmt(have)+' m';
-  $('y-note').textContent=own?`Using your pattern's figure of ${fmt(need)} m${S.yunit=='yd'?` (${fmt(need/.9144)} yd)`:''}. If it only gives balls, multiply the number of balls by the length of one.`:`A typical ${p[1].toLowerCase()}${p[3]?' in size '+sz[0].split(',')[0]:''} in ${W[w].split(' (')[0]} takes about ${fmt(need)} m in stocking stitch${have>need&&need>0?' (pink shows the spare)':''}. Cables and textured stitches use more, so your pattern's own figure wins if it has one.`};
-bind(['y-project','y-weight','y-size','y-balls','y-per','y-pat'],yarn);seg('y-unit','yunit','m',yarn);seg('y-src','ysrc','typical',yarn);
+  $('y-note').textContent=own?`Using your pattern's figure of ${S.ypunit=='yd'?`${fmt(+$('y-pat').value)} yd, which is ${fmt(need)} m`:`${fmt(need)} m`}${S.yunit=='yd'?`. Your yarn comes to ${fmt(have)} m`:''}. If the pattern only gives balls, multiply the number of balls by the length of one.`:`A typical ${p[1].toLowerCase()}${p[3]?' in size '+sz[0].split(',')[0]:''} in ${W[w].split(' (')[0]} takes about ${fmt(need)} m in stocking stitch${have>need&&need>0?' (pink shows the spare)':''}. Cables and textured stitches use more, so your pattern's own figure wins if it has one.`};
+bind(['y-project','y-weight','y-size','y-balls','y-per','y-pat'],yarn);seg('y-unit','yunit','m',yarn);seg('y-src','ysrc','typical',yarn);seg('y-pat-unit','ypunit','m',yarn);
 yarn()}
 
 /* tension */

@@ -26,7 +26,7 @@
 <link rel="preload" href="../../assets/fonts/nunito-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/fonts.css">
-<link rel="stylesheet" href="../../assets/site.css?v=c92e52e0">
+<link rel="stylesheet" href="../../assets/site.css?v=df073ae2">
 </head>
 <body data-craft="knit" data-tool="enough-yarn">
 <header>
@@ -65,7 +65,8 @@
       <h1>Have I got enough yarn?</h1>
       <p>Pick a project, then tell it what's in your stash.</p>
       <div class="field"><label>How much it needs</label><div class="seg" id="y-src"><button type="button" data-v="typical" aria-pressed="true">a typical amount</button><button type="button" data-v="pattern" aria-pressed="false">my pattern says</button></div></div>
-      <div class="field" id="y-pat-f" hidden><label for="y-pat">Pattern needs <span class="hint">(total length, in your size)</span></label><input id="y-pat" type="number" inputmode="decimal" min="1" value="1400"></div>
+      <div class="field" id="y-pat-f" hidden><label for="y-pat">Pattern needs <span class="hint">(total length, in your size)</span></label><input id="y-pat" type="number" inputmode="decimal" min="1" value="1400">
+        <div class="seg" id="y-pat-unit" aria-label="Pattern length in"><button type="button" data-v="m" aria-pressed="true">metres</button><button type="button" data-v="yd" aria-pressed="false">yards</button></div></div>
       <div class="field" id="y-project-f"><label for="y-project">Project</label><select id="y-project"></select></div>
       <div class="field" id="y-size-f"><label for="y-size">Size <span class="hint">(chest)</span></label><select id="y-size"></select></div>
       <div class="field"><label for="y-weight">Yarn weight</label><select id="y-weight"></select></div>
@@ -73,7 +74,7 @@
         <div class="field"><label for="y-balls">Balls you have</label><input id="y-balls" type="number" inputmode="decimal" min="0" step="0.5" value="12"></div>
         <div class="field"><label for="y-per">Length per ball</label><input id="y-per" type="number" inputmode="decimal" min="1" value="100"></div>
       </div>
-      <div class="field"><label>Lengths are in</label><div class="seg" id="y-unit"><button type="button" data-v="m" aria-pressed="true">metres</button><button type="button" data-v="yd" aria-pressed="false">yards</button></div></div>
+      <div class="field"><label>Ball band says</label><div class="seg" id="y-unit"><button type="button" data-v="m" aria-pressed="true">metres</button><button type="button" data-v="yd" aria-pressed="false">yards</button></div></div>
     </div>
     <div class="result" aria-live="polite">
       <div class="big" id="y-big"></div>
@@ -155,7 +156,7 @@
 <footer>
   <div class="wrap"><b>Make Do &amp; Measure</b><span>Little tools for knitters and makers. <span class="flinks"><button class="linkbtn" type="button" data-fb="feedback">Send feedback</button> &middot; <a class="tiplink" href="../../about/">About &amp; contact</a> &middot; <a class="tiplink" href="https://ko-fi.com/makedoandmeasure" target="_blank" rel="noopener">Leave a tip</a> &middot; <a class="tiplink" href="../../privacy/">Privacy</a></span></span></div>
 </footer>
-<script src="../../assets/tools.js?v=71f6eec5"></script>
+<script src="../../assets/tools.js?v=44accbf8"></script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6ba941dad64244bcb9a4bd2995ecaea8"}'></script>
 </body>
 </html>
