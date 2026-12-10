@@ -168,5 +168,75 @@
   "description": "Four colours, four rows each. Plan even stripes and see how much of each colour you need, free.",
   "link": "https://makedoandmeasure.co.uk/knitting/stripes/",
   "auto": true
+ },
+ {
+  "n": 18,
+  "image": "knitting-row-counter.png",
+  "feed": "knitting",
+  "date": "2026-12-23",
+  "title": "Row counter for knitting: a big tap button that remembers your place",
+  "description": "A free online row counter for knitters: tap a big button at the end of each row, keep track of a pattern repeat, and pick up where you left off.",
+  "link": "https://makedoandmeasure.co.uk/knitting/row-counter/",
+  "auto": true
+ },
+ {
+  "n": 19,
+  "image": "crochet-enough-yarn.png",
+  "feed": "crochet",
+  "date": "2026-12-24",
+  "title": "Have I got enough yarn? Yarn calculator for crochet",
+  "description": "How much yarn do you need for a crochet blanket, hat, shawl or jumper? Free calculator: check your stash in metres and see how many more balls to buy.",
+  "link": "https://makedoandmeasure.co.uk/crochet/enough-yarn/",
+  "auto": true
+ },
+ {
+  "n": 20,
+  "image": "crochet-yarn-weights.png",
+  "feed": "crochet",
+  "date": "2026-12-25",
+  "title": "Yarn weight chart for crocheters: UK, US and Australian names",
+  "description": "What is DK in US terms? What is 8 ply? Free yarn weight chart with UK, US and Australian names, plus hooks sizes, tension and metres per 100 g.",
+  "link": "https://makedoandmeasure.co.uk/crochet/yarn-weights/",
+  "auto": true
+ },
+ {
+  "n": 21,
+  "image": "knitting-yarn-weights.png",
+  "feed": "knitting",
+  "date": "2026-12-26",
+  "title": "Yarn weight chart for knitters: UK, US and Australian names",
+  "description": "What is DK in US terms? What is 8 ply? Free yarn weight chart with UK, US and Australian names, plus needles sizes, tension and metres per 100 g.",
+  "link": "https://makedoandmeasure.co.uk/knitting/yarn-weights/",
+  "auto": true
+ },
+ {
+  "n": 22,
+  "image": "crochet-tension-converter.png",
+  "feed": "crochet",
+  "date": "2026-12-27",
+  "title": "Crochet tension (gauge) converter",
+  "description": "Your crochet tension square doesn't match the pattern? Free crochet tension (gauge) converter: new stitch and row counts so it comes out the right size.",
+  "link": "https://makedoandmeasure.co.uk/crochet/tension-converter/",
+  "auto": true
+ },
+ {
+  "n": 23,
+  "image": "crochet-increase-decrease-evenly.png",
+  "feed": "crochet",
+  "date": "2026-12-28",
+  "title": "Increase or decrease evenly in crochet: calculator",
+  "description": "How to increase or decrease evenly across a row or round in crochet. Free calculator: written instructions in UK terms, spaced as evenly as the numbers allow.",
+  "link": "https://makedoandmeasure.co.uk/crochet/increase-decrease-evenly/",
+  "auto": true
+ },
+ {
+  "n": 24,
+  "image": "crochet-row-counter.png",
+  "feed": "crochet",
+  "date": "2026-12-29",
+  "title": "Row counter for crochet: a big tap button that remembers your place",
+  "description": "A free online row counter for crocheters: tap a big button at the end of each row, keep track of a pattern repeat, and pick up where you left off.",
+  "link": "https://makedoandmeasure.co.uk/crochet/row-counter/",
+  "auto": true
  }
 ]
