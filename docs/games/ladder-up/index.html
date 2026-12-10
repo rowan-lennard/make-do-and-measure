@@ -165,6 +165,40 @@ body{padding-bottom:84px}body:has(.peek.fin){padding-bottom:130px}
 @media (max-width:599px) and (prefers-reduced-motion:no-preference){.ov:not([hidden]){animation:ovIn .3s ease-out}.ov:not([hidden])>.pn{animation:pnUp .38s cubic-bezier(.2,.9,.25,1)}}
 .peek::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:240px;background:inherit}
 @media (max-width:599px){.ov>.pn{overscroll-behavior:contain}}
+.k0{background-image:repeating-linear-gradient(-45deg,rgba(0,0,0,.1) 0 2px,transparent 2px 7px)}
+/* A fabric patch: printed cotton with a running stitch sewn round the edge */
+.pt{position:relative;box-shadow:0 1px 2px rgba(0,0,0,.22)}
+.pt::after{content:"";position:absolute;inset:3px;border:1.5px dashed rgba(255,255,255,.75);border-radius:3px;pointer-events:none}
+.lgd i.pt::after{inset:2px;border-width:1px;border-radius:1px}
+.k1{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.2) 0 4px,transparent 4px 9px)}
+.k2{background-image:radial-gradient(rgba(255,255,255,.34) 1.5px,transparent 2px);background-size:8px 8px}
+.k3{background-image:linear-gradient(90deg,rgba(255,255,255,.2) 50%,transparent 50%),linear-gradient(rgba(255,255,255,.2) 50%,transparent 50%);background-size:10px 10px}
+.k4{background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.12) 0 3px,transparent 3px 8px)}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--soft);margin-top:10px;font-weight:600}
+.lgd span{display:flex;align-items:center;gap:5px}.lgd i{width:14px;height:14px;flex:none;border-radius:3px;background:var(--q)}
+.mh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 8px}
+.mh b{font:400 20px/1.1 'Young Serif',Georgia,serif}
+.mh .ib:disabled{opacity:.25;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal>span{font-size:12px;font-weight:800;color:var(--soft);text-align:center}
+.cal button,.cal i{aspect-ratio:1;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:15px;font-style:normal;font-variant-numeric:tabular-nums;position:relative}
+.cal button{border:1.5px dashed color-mix(in srgb,var(--ink) 30%,transparent)}
+.cal button:hover{border-color:var(--teal)}
+.cal button.y{border:0;background-color:var(--q);color:#22202A}
+.cal button.ip{border:2.5px solid var(--q);background:color-mix(in srgb,var(--q) 18%,transparent)}
+.cal button.t{outline:2px solid var(--ink);outline-offset:2px}
+.cal button.dn{border:0;background:none;border-radius:0}
+.dn svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cal b{position:relative;z-index:1;background:var(--bg);color:var(--ink);border-radius:6px;padding:0 4px;line-height:1.3}
+.dq i.dn{position:relative;border:0;border-radius:0}
+.lgd i.dn{position:relative;border-radius:3px;overflow:hidden;background:color-mix(in srgb,var(--soft) 30%,transparent)}
+.lgd i.dn svg{overflow:hidden}
+
+.cal i{color:color-mix(in srgb,var(--ink) 25%,transparent);font-weight:600}
+.lgd i.ip{background:color-mix(in srgb,var(--ink) 10%,transparent);box-shadow:inset 0 0 0 2px var(--ink)}
+.lgd i.no{background:none;border:1.5px dashed color-mix(in srgb,var(--ink) 35%,transparent)}
+.cal button.cur{box-shadow:0 0 0 2px var(--teal)}
+.cal button.kn{border:0;overflow:hidden;background:none}.kn svg{position:absolute;inset:0;width:100%;height:100%}.lgd i.kn{position:relative;overflow:hidden;background:none}
 </style>
 </head>
 <body>
@@ -209,8 +243,8 @@ body{padding-bottom:84px}body:has(.peek.fin){padding-bottom:130px}
  <p class="streak" id="streakLine"></p>
  <button class="today" id="todayBtn"><span><strong>Today's pattern</strong><span id="todaySub"></span></span><span class="chip" id="todayChip"></span></button>
  <h3>Past patterns</h3>
- <p class="cnt">Missed a day? Mend it now and your streak is mended too.</p>
- <div class="days" id="days"></div>
+ <p class="cnt" id="calCnt"></p>
+ <div id="days"></div>
  <div class="links"><button id="howBtn">How to play</button><button id="resetBtn">Start again</button></div>
 </div></div>
 
@@ -412,7 +446,7 @@ function why(label,msg){const w=$('why');w.innerHTML='<b></b><span></span>';w.fi
 function setCell(r,c,v,rec=true){if(rec)undo.push([r,c,S.cur[r][c],sel]);S.cur[r][c]=v;startClock();save()}
 function after(){
  if(flash&&S.cur[flash.r][flash.c]!=-1&&!flash.keep)flash=null;
- if(won()){bank();S.done=1;runFrom=0;clearInterval(tick);save();draw();showTime();setTimeout(finish,600);return}
+ if(won()){bank();S.done=1;S.late=P.idx<todayIdx?1:0;S.at=Date.now();runFrom=0;clearInterval(tick);save();draw();showTime();setTimeout(finish,600);return}
  if(full())why('Hmm','Every ladder is latched, but something doesn’t follow the rules yet. Unpick and have another look, or try a lifeline.');
  else if(!$('why').hidden&&$('why').textContent.startsWith('Hmm'))$('why').hidden=true;
  const u=P.runs[sel];if(u&&loopRow(u)<0){const m=P.runs.length;for(let k=1;k<m;k++){const j=(sel+k)%m;if(loopRow(P.runs[j])>=0){sel=j;break}}}
@@ -469,13 +503,35 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'){const o=document.que
 $('mb').onclick=()=>openOv('menuOv');
 function status(i){const s=store.get('lu-'+i);if(!s)return'';if(s.done)return`Finished in ${fmt(s.el)}`;if(s.cur&&s.el)return'In progress';return''}
 function streaks(){const dn=i=>i==P.idx?!!S.done:!!(store.get('lu-'+i)||{}).done;let i=todayIdx,cur=0,best=0,run=0;if(!dn(i))i--;while(i>=0&&dn(i)){cur++;i--}for(let j=0;j<=todayIdx;j++){run=dn(j)?run+1:0;best=Math.max(best,run)}return[cur,best]}
+let calM=null;
+// A darned patch: threads woven over and under, the way you mend a hole in a sock
+function darn(q,n){
+  // warp threads run down; weft threads go over every other one, so the patch reads as woven. Fills the square edge to edge.
+  let w='',f='';n=n||7;const a=n<6?1.7:.8,gap=(10-2*a)/(n-1),P=[...Array(n)].map((_,k)=>+(a+k*gap).toFixed(2)),sw=n<6?gap*.62:.88;
+  P.forEach((x,k)=>{w+=`M${x} .3V9.7`;P.forEach((y,r)=>{if((k+r)%2)f+=`M${x-gap/2} ${y}H${x+gap/2}`})});
+  P.forEach(y=>{f+=`M.3 ${y}H.1M9.7 ${y}H9.9`});
+  return`<svg viewBox="0 0 10 10" aria-hidden="true"><path d="${w}" stroke="${q}" stroke-width="${sw}" stroke-linecap="round"/><path d="${f}" stroke="color-mix(in srgb,${q} 62%,#fff)" stroke-width="${sw}" stroke-linecap="round"/></svg>`;
+}
+function knitSq(q,n){n=n||3;const K=cols(q);let g='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)g+=`<path d="${vee(c*W,r*H)}" fill="${q}"/>`;return`<svg viewBox="0 0 ${n*W} ${n*H}" aria-hidden="true"><rect width="${n*W}" height="${n*H}" fill="${K.back}"/>${g}</svg>`}
+function fillCal(){
+ const t0=new Date(DAY0),tn=new Date(DAY0+todayIdx*864e5),y0=t0.getUTCFullYear(),m0=t0.getUTCMonth(),last=(tn.getUTCFullYear()-y0)*12+tn.getUTCMonth()-m0;
+ calM=Math.max(0,Math.min(last,calM==null?last:calM));
+ const y=y0+((m0+calM)/12|0),m=(m0+calM)%12,days=new Date(Date.UTC(y,m+1,0)).getUTCDate(),lead=(new Date(Date.UTC(y,m,1)).getUTCDay()+6)%7;
+ const MON=new Date(Date.UTC(y,m,1)).toLocaleDateString('en-GB',{month:'long',year:'numeric',timeZone:'UTC'});
+ let cells=['M','T','W','T','F','S','S'].map(d=>`<span aria-hidden="true">${d}</span>`).join('')+'<i></i>'.repeat(lead),done=0,open=0;
+ for(let n=1;n<=days;n++){const idx=Math.round((Date.UTC(y,m,n)-DAY0)/864e5);
+  if(idx<0||idx>todayIdx){cells+=`<i>${n}</i>`;continue}
+  const s=idx==P.idx?S:store.get('lu-'+idx),R=!!(s&&s.done),ip=!R&&!!(s&&s.el),dn=R&&!!s.late,q=YARNS[idx%7];open++;if(R)done++;
+  const what=R?'finished in '+fmt(s.el):ip?'started':'not started';
+  cells+=`<button class="${dn?'dn':R?'y kn':ip?'ip':''}${idx==todayIdx?' t':''}${idx==P.idx?' cur':''}" style="--q:${q}" data-i="${idx}" aria-label="${DAYS[idx%7]} ${n}, No. ${idx+1}, ${LV[idx%7].name}, ${dn?'darned, ':''}${what}">${dn?darn(q)+'<b>'+n+'</b>':R?knitSq(q)+'<b>'+n+'</b>':n}</button>`}
+ $('calCnt').innerHTML=`Missed a day? Darn the hole: mend it now and your streak is mended. <b>${done}</b> of ${open} mended this month.`;
+ $('days').innerHTML=`<div class="mh"><button class="ib" data-m="-1" aria-label="Earlier month"${calM?'':' disabled'}><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><b>${MON}</b><button class="ib" data-m="1" aria-label="Later month"${calM<last?'':' disabled'}><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="cal">${cells}</div><div class="lgd"><span><i class="kn">${knitSq(YARNS[3],2)}</i>Mended</span><span><i class="ip"></i>Started</span><span><i class="no"></i>Not started</span><span><i class="dn">${darn('var(--soft)',4)}</i>Darned</span></div>`}
 function fillMenu(){
  {const[c,b]=streaks();$('streakLine').innerHTML=`Streak: <b>${c} day${c==1?'':'s'}</b> · Best: <b>${b}</b>`}
  $('todaySub').textContent=`No. ${todayIdx+1}, ${DAYS[todayIdx%7]}, ${LV[todayIdx%7].name}`;
  const st=status(todayIdx);$('todayChip').textContent=st||'Start';
- const list=[];for(let i=todayIdx-1;i>=Math.max(0,todayIdx-14);i--)list.push(i);
- $('days').innerHTML=list.length?list.map(idx=>{const d=new Date(DAY0+idx*864e5),L=LV[idx%7];return`<button data-i="${idx}"${idx==P.idx?' aria-current="true"':''}><span><strong>No. ${idx+1}: ${L.name}</strong><small>${DAYS[idx%7]} ${d.getUTCDate()} ${d.toLocaleString('en-GB',{month:'short',timeZone:'UTC'})}, ${L.n}×${L.n}</small></span><em>${status(idx)}</em></button>`}).join(''):'<p class="sub">Past patterns will show here from tomorrow.</p>'}
-$('days').onclick=e=>{const b=e.target.closest('button');if(!b)return;bank();save();runFrom=0;load(+b.dataset.i);closeOv($('menuOv'))};
+ fillCal()}
+$('days').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m){calM+=+b.dataset.m;fillCal();return}bank();save();runFrom=0;load(+b.dataset.i);closeOv($('menuOv'));if(S.done)setTimeout(finish,300)};
 $('todayBtn').onclick=()=>{bank();save();runFrom=0;load(todayIdx);closeOv($('menuOv'))};
 $('howBtn').onclick=()=>{closeOv($('menuOv'));openOv('howOv')};
 $('resetBtn').onclick=()=>{store.del('lu-'+P.idx);runFrom=0;clearInterval(tick);load(P.idx);closeOv($('menuOv'));toast('Fresh swatch, ready to mend')};
