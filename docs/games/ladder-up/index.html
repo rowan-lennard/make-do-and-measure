@@ -259,6 +259,7 @@ body{padding-bottom:84px}body:has(.peek.fin){padding-bottom:130px}
   <li>To change a stitch, <b>Unpick</b> from the top down, just like the real thing.</li>
   <li>Your stitches have a darker outline, so you can tell them from the original fabric.</li>
   <li>Nothing tells you you've gone wrong until every ladder is latched. Stuck? Throw in a <b>Lifeline</b>: it mends one stitch and tells you why.</li>
+  <li>Stuck later in the week? Look along a whole row or column: sometimes there's only one way to finish it without breaking a rule.</li>
   <li>Every pattern has one answer and never needs a guess. Monday is small and gentle, Sunday is big and tricky.</li>
  </ul>
  <div class="row"><button class="btn pri" data-close>Start knitting</button></div>
@@ -315,12 +316,19 @@ function solves(g0,n,level){const g=g0.map(x=>x.slice());
  for(;;){if(!propagate(g,n))return false;
   if(g.every(row=>row.every(v=>v!=-1)))return true;
   if(level<2)return false;const s=lookStep(g,n);if(!s)return false;g[s.r][s.c]=s.v}}
+const LFC={};
+/* every legal way to finish one row or column; returns the forced value at k, or -1 */
+function lineForced(vals,n,k){const key=vals.join(',')+'|'+k;if(key in LFC)return LFC[key];const h=n/2,u=[];vals.forEach((v,i)=>{if(v==-1)u.push(i)});let seen=0;const t=vals.slice();
+ for(let m=0;m<1<<u.length&&seen!=3;m++){u.forEach((i,j)=>t[i]=m>>j&1);let a=0,ok=true;for(let i=0;i<n&&ok;i++){if(t[i]==0)a++;if(i>=2&&t[i]==t[i-1]&&t[i]==t[i-2])ok=false}
+  if(ok&&a==h)seen|=1<<t[k]}
+ return LFC[key]=seen==1?0:seen==2?1:-1}
 function cellForced(g,n,r,c,level){const h=n/2;
  for(const isRow of [true,false]){const at=k=>isRow?g[r][k]:g[k][c],k=isRow?c:r;const vals=Array.from({length:n},(_,i)=>at(i));
   for(const v of [0,1]){
    if((k>=2&&vals[k-1]==v&&vals[k-2]==v)||(k<=n-3&&vals[k+1]==v&&vals[k+2]==v)||(k>=1&&k<=n-2&&vals[k-1]==v&&vals[k+1]==v))return 1-v;
    if(vals.filter(x=>x==v).length==h)return 1-v}}
- if(level>1)for(const v of [0,1]){const t=g.map(x=>x.slice());t[r][c]=v;if(!propagate(t,n))return 1-v}
+ if(level==2||level==3){let v=lineForced(g[r],n,c);if(v>=0)return v;v=lineForced(g.map(x=>x[c]),n,r);if(v>=0)return v}
+ if(level>=3)for(const v of [0,1]){const t=g.map(x=>x.slice());t[r][c]=v;if(!propagate(t,n))return 1-v}
  return -1}
 function solvesOrdered(g0,n,level){const g=g0.map(x=>x.slice());
  for(;;){let moved=false;
@@ -329,7 +337,9 @@ function solvesOrdered(g0,n,level){const g=g0.map(x=>x.slice());
   if(bad(g,n))return false;
   if(g.every(row=>row.every(v=>v!=-1)))return true;
   if(!moved)return false}}
-function makePuzzle(idx,L){
+/* Puzzles got harder from No. 5 (Fri 11 Dec 2026). Earlier days keep their original puzzle so saves still match. */
+const HARD_FROM=4;
+function makePuzzleV1(idx,L){
  const R=rng(idx*7919+31),n=L.n,sol=fullGrid(n,R),g=sol.map(x=>x.slice());
  const cand=[];for(let c=0;c<n;c++)for(let r=0;r<n;r++)for(let len=L.minLen||2;len<=L.maxLen;len++)if(r+len<=n)cand.push([c,r,len]);
  for(let i=cand.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[cand[i],cand[j]]=[cand[j],cand[i]]}
@@ -339,9 +349,23 @@ function makePuzzle(idx,L){
    // keep ladders apart: not touching another ladder end in same column
    if(level<2&&((r>0&&g[r-1][c]==-1)||(r+len<n&&g[r+len][c]==-1)))continue;
    for(let k=0;k<len;k++)g[r+k][c]=-1;
-   if(solvesOrdered(g,n,level))empty+=len;else for(let k=0;k<len;k++)g[r+k][c]=sol[r+k][c]}};
+   if(solvesOrdered(g,n,level>1?4:1))empty+=len;else for(let k=0;k<len;k++)g[r+k][c]=sol[r+k][c]}};
  tryList(1);if(L.level>1){empty=Math.min(empty,target);tryList(2)}
  return{sol,given:g.map(row=>row.map(v=>v!=-1)),start:g}}
+function makePuzzle(idx,L){if(idx<HARD_FROM)return makePuzzleV1(idx,LV1[idx%7]);let best=null;
+ for(let at=0;at<40;at++){const R=rng(idx*7919+31+at*104729),n=L.n,sol=fullGrid(n,R),g=sol.map(x=>x.slice());
+  const cand=[];for(let c=0;c<n;c++)for(let r=0;r<n;r++)for(let len=L.minLen||2;len<=L.maxLen;len++)if(r+len<=n)cand.push([c,r,len]);
+  for(let i=cand.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[cand[i],cand[j]]=[cand[j],cand[i]]}
+  let empty=0;const tg=Math.round(L.target*n*n);
+  for(const [c,r,len] of cand){if(empty>=tg)break;
+   let fresh=true;for(let k=0;k<len;k++)if(g[r+k][c]==-1)fresh=false;if(!fresh)continue;
+   if(!L.minLen&&((r>0&&g[r-1][c]==-1)||(r+len<n&&g[r+len][c]==-1)))continue;
+   for(let k=0;k<len;k++)g[r+k][c]=-1;
+   if(solvesOrdered(g,n,L.level))empty+=len;else for(let k=0;k<len;k++)g[r+k][c]=sol[r+k][c]}
+  const pz={sol,given:g.map(row=>row.map(v=>v!=-1)),start:g};
+  // a day must really need its level: the easier toolkit alone must get stuck
+  if(L.level==1||!solvesOrdered(g,n,L.level-1))return pz;if(!best)best=pz}
+ return best}
 
 
 
@@ -354,6 +378,14 @@ const tapeRO=new ResizeObserver(drawTape);tapeRO.observe(tape);
 
 const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 const LV=[
+ {name:'Cast on',say:'Gentle, a small swatch',n:6,maxLen:3,target:.5,level:1},
+ {name:'Garter',say:'Small, with a few sneaky rows',n:6,maxLen:3,target:.6,level:2},
+ {name:'Stocking',say:'Steady, look along whole rows',n:8,maxLen:4,target:.6,level:2},
+ {name:'Ribbing',say:'Longer ladders, whole-row thinking',n:8,maxLen:5,target:.66,level:2},
+ {name:'Moss',say:'Tricky, think a few stitches ahead',n:8,minLen:1,maxLen:5,target:.7,level:3},
+ {name:'Aran',say:'A big swatch with lots to mend',n:10,maxLen:6,target:.66,level:2},
+ {name:'Fair Isle',say:'Fiendish, for bold needles',n:10,minLen:1,maxLen:6,target:.72,level:3}];
+const LV1=[
  {name:'Cast on',say:'Gentle, a small swatch',n:6,maxLen:3,target:.5,level:1},
  {name:'Garter',say:'Small, a few more ladders',n:6,maxLen:3,target:.6,level:1},
  {name:'Stocking',say:'Steady, a good daily knit',n:8,maxLen:4,target:.5,level:1},
@@ -473,6 +505,8 @@ function reasonFor(g,r,c){const n=P.n,h=n/2;
    if((k>=2&&vals[k-1]==v&&vals[k-2]==v)||(k<=n-3&&vals[k+1]==v&&vals[k+2]==v))return{v:1-v,ln,msg:`Two ${NMS(v)} sit together in this ${line}, so the stitch next to them has to be a ${NM(1-v)}.`};
    if(k>=1&&k<=n-2&&vals[k-1]==v&&vals[k+1]==v)return{v:1-v,ln,msg:`There's a ${NM(v)} on each side in this ${line}, so the one in the middle has to be a ${NM(1-v)}.`};
    if(vals.filter(x=>x==v).length==h)return{v:1-v,ln,msg:`This ${line} already has all ${h} of its ${NMS(v)}, so the rest are ${NMS(1-v)}.`}}}
+ {const rv=lineForced(g[r],n,c);if(rv>=0)return{v:rv,ln:Array.from({length:n},(_,k)=>[r,k]),msg:`Try every way to finish this row without breaking a rule: this stitch comes out a ${NM(rv)} every time.`};
+  const cv=lineForced(g.map(x=>x[c]),n,r);if(cv>=0)return{v:cv,ln:Array.from({length:n},(_,k)=>[k,c]),msg:`Try every way to finish this column without breaking a rule: this stitch comes out a ${NM(cv)} every time.`}}
  for(const v of [0,1]){const t=g.map(x=>x.slice());t[r][c]=v;if(!propagate(t,n))return{v:1-v,msg:`Try a ${NM(v)} here and follow the rules: a few stitches on, a row or column breaks. So it has to be a ${NM(1-v)}.`}}
  return null}
 $('hb').onclick=()=>{if(S.done)return;if(paused)pause(false);
