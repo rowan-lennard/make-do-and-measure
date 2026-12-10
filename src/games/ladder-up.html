@@ -159,6 +159,13 @@ main{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;gap
 .peek:focus-visible{outline:3px solid var(--teal,#0E6E73);outline-offset:-3px}
 body{padding-bottom:84px}body:has(.peek.fin){padding-bottom:130px}
 .pn .next{margin-top:14px;color:var(--soft)}
+.sw.sm{width:min(150px,45%)}
+.pat{font-size:15px;line-height:1.5}
+.pat p{margin:0 0 8px}
+.pat ol{list-style:none;padding:0;margin:0 0 8px}
+.pat li{padding:5px 0;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+.pat li b{display:inline-block;min-width:96px}
+.pat .fine{font-size:13px;color:var(--soft)}
 .pn .streak{margin:-2px 0 14px;color:var(--soft)}.pn .streak b{color:var(--ink)}.pn .cnt{color:var(--soft);font-size:14px;margin:-2px 0 10px}
 @keyframes pnUp{from{transform:translateY(100%)}to{transform:none}}@keyframes ovIn{from{background:rgba(34,32,42,0)}}
 @media (max-width:599px) and (prefers-reduced-motion:no-preference){.ov:not([hidden]){animation:ovIn .3s ease-out}.ov:not([hidden])>.pn{animation:pnUp .38s cubic-bezier(.2,.9,.25,1)}}
@@ -251,8 +258,8 @@ body{padding-bottom:84px}body:has(.peek.fin){padding-bottom:130px}
 <div class="ov" id="howOv" hidden><div class="pn" role="dialog" aria-modal="true" aria-labelledby="howH">
  <button class="ib x" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
  <h2 id="howH">How to play</h2>
- <p>Some stitches have dropped and run into ladders. Latch each ladder back up so the swatch follows two rules.</p>
- <div class="rl lad"><svg id="howL" aria-hidden="true"></svg><div><b>A ladder</b><br><span class="sub">A dropped stitch leaves an arch at the bottom and a bar for every row above. Latch it from the arch up.</span></div></div>
+ <div class="rl lad"><svg id="howL" aria-hidden="true"></svg><p style="margin:0">Some stitches have dropped and run into ladders. A ladder has an arch at the bottom and a bar for every row above.</p></div>
+ <p>Latch each ladder back up, from the arch up, so the swatch follows these two rules:</p>
  <div class="rl"><svg id="howR1" aria-hidden="true"></svg><div><b>Balanced</b><br><span class="sub" id="howBal"></span></div></div>
  <div class="rl"><svg id="howR2" aria-hidden="true"></svg><div><b>No three in a line</b><br><span class="sub">Never three of the same stitch side by side, or one above another.</span></div></div>
  <ul>
@@ -275,7 +282,18 @@ body{padding-bottom:84px}body:has(.peek.fin){padding-bottom:130px}
  <div class="figs"><div><b id="fT"></b><span>time</span></div><div><b id="fL"></b><span>day streak</span></div><div><b id="fH"></b><span>lifelines</span></div></div>
  <span class="badge" id="doneBadge" hidden>Invisible mend: no lifelines!</span>
  <div class="row"><button class="btn pri" id="copyBtn">Copy result</button><button class="btn" id="pickBtn">Pick a pattern</button></div>
+ <div class="row"><button class="btn" id="patBtn">Written pattern</button></div>
  <p class="next" id="doneNext"></p>
+</div></div>
+
+<div class="ov" id="patOv" hidden><div class="pn" role="dialog" aria-modal="true" aria-labelledby="patH">
+ <button class="ib x" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+ <h2 id="patH">Written pattern</h2>
+ <p class="sub" id="patSub"></p>
+ <div class="sw sm" id="patSw"></div>
+ <div class="pat" id="patTxt"></div>
+ <div class="row"><button class="btn pri" id="patCopy">Copy pattern</button><button class="btn" id="patSave">Save</button></div>
+ <div class="row"><button class="btn" id="patBack">Back to result</button></div>
 </div></div>
 
 <script>
@@ -592,6 +610,30 @@ $('days').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.datas
 $('todayBtn').onclick=()=>{bank();save();runFrom=0;load(todayIdx);closeOv($('menuOv'))};
 $('howBtn').onclick=()=>{closeOv($('menuOv'));openOv('howOv')};
 $('resetBtn').onclick=()=>{store.del('lu-'+P.idx);runFrom=0;clearInterval(tick);load(P.idx);closeOv($('menuOv'));toast('Fresh swatch, ready to mend')};
+/* Written pattern: the finished swatch as flat knitting. Row 1 is the bottom row.
+   Right-side rows are read right to left as shown; wrong-side rows left to right with knits and purls swapped. */
+function patRows(){const n=P.n,out=[];
+ for(let k=1;k<=n;k++){const r=n-k,rs=k%2==1,cs=[];for(let i=0;i<n;i++)cs.push(rs?S.cur[r][n-1-i]:1-S.cur[r][i]);
+  const g=[];for(const v of cs){const t=v?'p':'k';if(g.length&&g[g.length-1][0]==t)g[g.length-1][1]++;else g.push([t,1])}
+  out.push({k,side:rs?'RS':'WS',txt:g.length==1?(g[0][0]=='k'?'knit to end':'purl to end'):g.map(([t,c])=>t+c).join(', ')})}
+ return out}
+function patTitle(){return`Ladder Up No. ${P.idx+1}: ${P.L.name} swatch`}
+function patText(){const n=P.n,rows=patRows();
+ return[patTitle(),`${n} stitches and ${n} rows, worked flat.`,'',`Cast on ${n} stitches.`,...rows.map(x=>`Row ${x.k} (${x.side}): ${x.txt}.`),'Cast off in pattern.','','k = knit, p = purl, RS = right side, WS = wrong side. The swatch in the game shows the right side.','From Make Do & Measure: makedoandmeasure.co.uk'].join('\n')}
+function openPat(){const n=P.n;$('patSub').textContent=`Daily No. ${P.idx+1}, ${P.L.name}: ${n} stitches and ${n} rows, worked flat`;
+ $('patSw').innerHTML=`<svg viewBox="0 0 ${n*W} ${n*H}">${swatch(S.cur,P.K,'pt')}</svg>`;
+ const t=$('patTxt');t.innerHTML='<p></p><ol></ol><p></p><p class="fine"></p>';
+ t.children[0].textContent=`Cast on ${n} stitches.`;
+ for(const x of patRows()){const li=document.createElement('li');li.innerHTML='<b></b><span></span>';li.firstChild.textContent=`Row ${x.k} (${x.side})`;li.lastChild.textContent=x.txt;t.children[1].appendChild(li)}
+ t.children[2].textContent='Cast off in pattern.';
+ t.children[3].textContent='k = knit, p = purl, RS = right side, WS = wrong side. Row 1 is the bottom of the swatch, and the picture shows the right side.';
+ $('patCopy').textContent='Copy pattern';$('patSave').textContent='Save';closeOv($('doneOv'));openOv('patOv')}
+$('patBtn').onclick=openPat;
+$('patBack').onclick=()=>{closeOv($('patOv'));finish()};
+$('patCopy').onclick=async()=>{try{await navigator.clipboard.writeText(patText());$('patCopy').textContent='Copied'}catch(e){toast('Copying isn’t allowed here. Try Save instead.')}};
+$('patSave').onclick=async()=>{const name=`ladder-up-${P.idx+1}-pattern.txt`,f=new File([patText()],name,{type:'text/plain'});
+ try{if(navigator.canShare&&navigator.canShare({files:[f]})&&matchMedia('(pointer:coarse)').matches){await navigator.share({files:[f],title:patTitle()});return}}catch(e){if(e&&e.name=='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);$('patSave').textContent='Saved'};
 $('pickBtn').onclick=()=>{closeOv($('doneOv'));openOv('menuOv')};
 function fillHow(){const K=cols(YARNS[6]);$('howL').setAttribute('viewBox',`0 0 ${5*W} ${4*H}`);for(const i of ['howR1','howR2'])$(i).setAttribute('viewBox',`0 0 ${6*W} ${H}`);$('howL').innerHTML=swatch([[0,1,1,0,1],[1,0,-1,1,0],[0,1,-1,0,1],[1,0,-1,1,0]],K,'hl');$('howR1').innerHTML=swatch([[0,1,1,0,1,0]],K,'h1');$('howR2').innerHTML=swatch([[1,0,0,1,1,0]],K,'h2');
  $('howBal').textContent='Every row and every column has as many knits as purls.'}
