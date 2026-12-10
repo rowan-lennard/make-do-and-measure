@@ -97,12 +97,12 @@ const shareHTML=(key,[h,sub,big,note])=>{const tool=key.split('/')[1];
   <div style="display:grid;grid-template-columns:1fr 500px;gap:44px;padding:24px 48px;flex:1;align-items:center">
    <div><span class="pill">Free ${craftOf(key)} tool</span><h1 style="margin-top:20px">${h}</h1><p class="sub">${sub}</p></div>
    <div class="card"><div class="big"${big.length>16?' style="font-size:68px"':''}>${big}</div><p class="note">${note}</p>${['increase-decrease-evenly','stripes','needle-sizes','hook-sizes','name-chart','row-counter','yarn-weights'].includes(tool)?'':VIS[tool](440,key)}</div></div>
-  <div class="foot" style="padding:16px 48px;font-size:26px;border-top-width:10px">makedoandmeasure.co.uk<span style="font-size:24px">Free tools for knitters and crocheters</span></div></div>`};
+  <div class="foot" style="padding:16px 48px;font-size:26px;border-top-width:10px">makedoandmeasure.co.uk<span style="font-size:24px">Free, no sign-up</span></div></div>`};
 // home and craft hub share images
 const hubHTML=(label,sub)=>`${CSS}<div class="pg" style="width:1200px;height:630px"><div class="top" style="font-size:30px;padding:20px 48px">Make Do &amp; Measure</div>${tape(1200,44)}
   <div style="display:grid;grid-template-columns:1fr 360px;gap:44px;padding:28px 48px;flex:1;align-items:center"><div><span class="pill">Free little tools</span><h1 style="font-size:64px;margin-top:18px">${label}</h1><p class="sub" style="font-size:32px">${sub}</p></div>
   ${stripeSVG(360,340,STRIPE_SETS.sherbet,[2,2,4,6,10])}</div>
-  <div class="foot" style="padding:16px 48px;font-size:26px;border-top-width:10px">makedoandmeasure.co.uk<span style="font-size:24px">Metric first, UK and US side by side</span></div></div>`;
+  <div class="foot" style="padding:16px 48px;font-size:26px;border-top-width:10px">makedoandmeasure.co.uk<span style="font-size:24px">Free, no sign-up</span></div></div>`;
 // extra stripe-inspiration pins
 const stripePin=(name,cols,widths,title,sub)=>`${CSS}<div class="pg" style="width:1000px;height:1500px"><div class="top">Make Do &amp; Measure</div>${tape(1000)}
   <div style="padding:48px 56px 0"><span class="pill">${name}</span><h1 style="font-size:96px">${title}</h1><p class="sub" style="font-size:36px">${sub}</p></div>
@@ -117,7 +117,7 @@ const stripePin=(name,cols,widths,title,sub)=>`${CSS}<div class="pg" style="widt
  for(const [k,v] of Object.entries(PINS)){if(only.length&&!only.includes(k))continue;const n=k.replace('/','-');
    await shot(pinHTML(k,v),1000,1500,`${OUT}/pins/${n}.png`);await shot(shareHTML(k,v),1200,630,`${OUT}/assets/share/${n}.png`)}
  if(only.length){await b.close();return}
- await shot(hubHTML('Free tools for knitters and crocheters','Quick sums, metric first, with UK and US side by side.'),1200,630,`${OUT}/assets/share/home.png`);
+ await shot(hubHTML('Free tools for knitters and crocheters','Quick sums, with UK and US side by side.'),1200,630,`${OUT}/assets/share/home.png`);
  await shot(hubHTML('Knitting tools','Enough yarn, tension, stripes, needle sizes and more.'),1200,630,`${OUT}/assets/share/knitting.png`);
  await shot(hubHTML('Crochet tools','UK and US terms, hook sizes, stripes, name charts and more.'),1200,630,`${OUT}/assets/share/crochet.png`);
  await shot(stripePin('Fibonacci stripes',STRIPE_SETS.sherbet,[1,1,2,3,5,8],'Fibonacci stripes','Stripes that grow 1, 1, 2, 3, 5, 8. Planned, never boring.'),1000,1500,`${OUT}/pins/extra-fibonacci-stripes.png`);
