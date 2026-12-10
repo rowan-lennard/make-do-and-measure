@@ -4,7 +4,10 @@
     <div class="panel">
       <h2>Have I got enough yarn?</h2>
       <p>Pick a project, then tell it what's in your stash.</p>
-      <div class="field"><label for="y-project">Project</label><select id="y-project"></select></div>
+      <div class="field"><label>How much it needs</label><div class="seg" id="y-src"><button type="button" data-v="typical" aria-pressed="true">a typical amount</button><button type="button" data-v="pattern" aria-pressed="false">my pattern says</button></div></div>
+      <div class="field" id="y-pat-f" hidden><label for="y-pat">Pattern needs <span class="hint">(total length, in your size)</span></label><input id="y-pat" type="number" inputmode="decimal" min="1" value="1400">
+        <div class="seg" id="y-pat-unit" aria-label="Pattern length in"><button type="button" data-v="m" aria-pressed="true">metres</button><button type="button" data-v="yd" aria-pressed="false">yards</button></div></div>
+      <div class="field" id="y-project-f"><label for="y-project">Project</label><select id="y-project"></select></div>
       <div class="field" id="y-size-f"><label for="y-size">Size <span class="hint">(chest)</span></label><select id="y-size"></select></div>
       <div class="field"><label for="y-weight">Yarn weight</label><select id="y-weight"></select></div>
       <div class="row2">
@@ -165,12 +168,43 @@
     </div>
   </section>
 
+  <section class="tool counter" id="counter">
+    <div class="result">
+      <p class="count-l">Row</p>
+      <div class="count" id="r-n" aria-live="polite">0</div>
+      <p class="sub" id="r-sub"></p>
+      <button class="btn add" type="button" id="r-add">Add a row</button>
+      <div class="count-acts"><button class="btn ghost" type="button" id="r-less">Take one off</button><button class="btn ghost" type="button" id="r-reset">Start again</button></div>
+      <p class="note" id="r-note">Your count is saved on this phone or computer, so it's still here when you come back.</p>
+    </div>
+    <div class="panel">
+      <h2>Row counter</h2>
+      <p>A big button to tap at the end of every row. It remembers where you got to.</p>
+      <div class="field"><label for="r-rep">Pattern repeat <span class="hint">rows, optional</span></label><input id="r-rep" type="number" inputmode="numeric" min="0" placeholder="e.g. 8"></div>
+      <div class="field"><label for="r-goal">Rows to work <span class="hint">optional</span></label><input id="r-goal" type="number" inputmode="numeric" min="0" placeholder="e.g. 120"></div>
+      <div class="field" id="r-wake-f" hidden><label>Keep the screen on</label><div class="seg" id="r-wake"><button type="button" data-v="off" aria-pressed="true">no</button><button type="button" data-v="on" aria-pressed="false">yes, while counting</button></div></div>
+    </div>
+  </section>
+  <section class="tool" id="weights">
+    <div class="panel">
+      <h2>Yarn weights</h2>
+      <p>UK, US and Australian names for the same thickness of yarn, with the needles and hooks that usually go with it.</p>
+      <div class="field"><label for="w-pick">Yarn weight</label><select id="w-pick"></select></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Yarn weight table"><table id="w-table"></table></div>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="big" id="w-big"></div>
+      <p class="sub" id="w-sub"></p>
+      <div class="facts" id="w-facts"></div>
+      <p class="note">Ranges from the Craft Yarn Council's standard yarn weights. Tension is stitches per 10 cm in stocking stitch. The ball band always wins.</p>
+    </div>
+  </section>
   <section class="tool" id="needles">
     <div class="panel">
       <h2>Needle sizes</h2>
       <p>Metric, US and old UK sizes, for vintage patterns and needles found in a drawer.</p>
       <div class="field"><label for="n-pick">Needle size</label><select id="n-pick"></select></div>
-      <div class="scroll"><table id="n-table"></table></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Needle size table"><table id="n-table"></table></div>
     </div>
     <div class="result" aria-live="polite">
       <div class="big" id="n-big"></div>
@@ -195,7 +229,7 @@
       <div class="out" id="c-out"></div>
       <button class="copy" type="button" id="c-copy">Copy converted pattern</button>
       <p class="note">Only the terms change. Stitch counts, hook and needle sizes stay as written, so check those with the size charts.</p>
-      <details class="ref"><summary>All the swaps it makes</summary><div class="scroll"><table id="c-ref"></table></div></details>
+      <details class="ref"><summary>All the swaps it makes</summary><div class="scroll" tabindex="0" role="region" aria-label="All the swaps"><table id="c-ref"></table></div></details>
     </div>
   </section>
 
@@ -217,7 +251,7 @@
     <div class="result" aria-live="polite">
       <div class="m-head"><div class="big" id="m-big"></div><div class="seg m-view" id="m-view"><button type="button" data-v="chart" aria-pressed="true">chart</button><button type="button" data-v="knit" aria-pressed="false">knitted</button></div></div>
       <p class="sub" id="m-sub"></p>
-      <div class="m-fig" id="m-fig"><svg id="m-svg" role="img" aria-label="Colourwork chart of the name"></svg></div>
+      <div class="m-fig" id="m-fig" tabindex="0" role="region" aria-label="Name chart"><svg id="m-svg" role="img" aria-label="Colourwork chart of the name"></svg></div>
       <p class="note" id="m-float"></p>
       <details class="ref"><summary>Written out row by row</summary><ol class="m-rows" id="m-rows"></ol></details>
     </div>
@@ -228,7 +262,7 @@
       <h2>Hook sizes</h2>
       <p>Metric, US letters and old UK numbers, for vintage patterns and hooks without labels.</p>
       <div class="field"><label for="h-pick">Hook size</label><select id="h-pick"></select></div>
-      <div class="scroll"><table id="h-table"></table></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Hook size table"><table id="h-table"></table></div>
     </div>
     <div class="result" aria-live="polite">
       <div class="big" id="h-big"></div>

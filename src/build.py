@@ -17,6 +17,22 @@ AWIN_VERIFY = "Awin"
 CF_ANALYTICS_TOKEN = "6ba941dad64244bcb9a4bd2995ecaea8"
 # Tips: the address of the Ko-fi page, e.g. "https://ko-fi.com/makedoandmeasure". Left empty, no tip buttons show anywhere.
 KOFI = "https://ko-fi.com/makedoandmeasure"
+# The Pinterest profile, e.g. "https://www.pinterest.co.uk/yourname/". Linked from the footer and About page once filled in.
+PINTEREST_PROFILE = "https://www.pinterest.co.uk/makedoandmeasure/"
+
+def icons(root):
+    """Tab icon, the phone home-screen icon and the app manifest (so 'Add to Home Screen' gets a proper icon)."""
+    return (f'<link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">\n'
+            f'<link rel="apple-touch-icon" href="{root}assets/apple-touch-icon.png">\n'
+            f'<link rel="manifest" href="{root}manifest.webmanifest">\n'
+            f'<meta name="theme-color" content="#F7F5F0" media="(prefers-color-scheme: light)">\n'
+            f'<meta name="theme-color" content="#221f28" media="(prefers-color-scheme: dark)">')
+
+def fonts(root):
+    """The two fonts are served from this site, so no visitor details go to Google."""
+    return (f'<link rel="preload" href="{root}assets/fonts/nunito-sans.woff2" as="font" type="font/woff2" crossorigin>\n'
+            f'<link rel="preload" href="{root}assets/fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>\n'
+            f'<link rel="stylesheet" href="{root}assets/fonts.css">')
 
 # (craft, url slug, section id in tools.html, tab label, page heading, <title>, meta description, card blurb)
 TOOLS = {
@@ -41,6 +57,10 @@ TOOLS = {
    "Increase or decrease evenly across a row calculator",
    "Written instructions for 'increase 8 sts evenly across the row' and similar, for flat or in-the-round knitting.",
    "Space shaping evenly across a row."),
+  ("row-counter", "counter", "Row counter", None,
+   "Row counter for knitting: a big tap button that remembers your place",
+   "A free online row counter for knitting. Tap a big button at the end of each row, track a pattern repeat, and pick up where you left off.",
+   "Tap at the end of every row."),
   ("stripes", "stripes", "Stripes", None,
    "Stripe generator for knitting, with a preview",
    "Pick colours and a style (even, Fibonacci or random) and get a stripe sequence with a preview and how much of each colour you need.",
@@ -57,12 +77,32 @@ TOOLS = {
    "UK to US knitting terms converter",
    "Paste a knitting pattern and swap UK and US terms in one go: stocking stitch, cast off, moss stitch, tension and more.",
    "Swap terms in a whole pattern."),
+  ("yarn-weights", "weights", "Yarn weights", "Yarn weight chart",
+   "Yarn weight chart: UK, US and Australian names",
+   "4 ply, DK, Aran, chunky: what each yarn weight is called in the UK, US and Australia, with needle and hook sizes, tension and metres per 100 g.",
+   "UK, US and Australian names."),
  ],
  "crochet": [
+  ("enough-yarn", "enough-yarn", "Enough yarn?", None,
+   "Have I got enough yarn? Yarn calculator for crochet",
+   "Check whether your stash is enough for a crochet hat, blanket, shawl or jumper, and how many more balls to buy. Free, metric first.",
+   "Check your stash against a project."),
   ("yarn-swap", "yarn-swap", "Yarn swap", None,
    "Yarn substitution calculator for crochet",
    "Using a different yarn from the crochet pattern? Work out how many balls to buy and whether it's the same thickness.",
    "Swapping yarn? How many balls to buy."),
+  ("tension-converter", "tension", "Tension converter", None,
+   "Crochet tension (gauge) converter",
+   "Crochet to a different tension from the pattern and still get the right size. New stitch and row counts in seconds.",
+   "New counts when your tension doesn't match."),
+  ("increase-decrease-evenly", "evenly", "Increase or decrease evenly", None,
+   "Increase or decrease evenly in crochet: calculator",
+   "Written instructions for 'increase 6 sts evenly across the row' in crochet, in UK terms, for rows or rounds.",
+   "Space shaping evenly across a row."),
+  ("row-counter", "counter", "Row counter", None,
+   "Row counter for crochet: a big tap button that remembers your place",
+   "A free online row counter for crochet. Tap a big button at the end of each row, track a pattern repeat, and pick up where you left off.",
+   "Tap at the end of every row."),
   ("stripes", "stripes", "Stripes", None,
    "Stripe generator for crochet, with a preview",
    "Pick colours and a style (even, Fibonacci or random) and get a stripe sequence with a preview and how much of each colour you need.",
@@ -79,13 +119,17 @@ TOOLS = {
    "Crochet hook size chart: metric, US and old UK",
    "Convert crochet hook sizes between metric, US letters and old UK numbers, for vintage patterns and unlabelled hooks.",
    "Metric, US letters and old UK sizes."),
+  ("yarn-weights", "weights", "Yarn weights", "Yarn weight chart",
+   "Yarn weight chart: UK, US and Australian names",
+   "4 ply, DK, Aran, chunky: what each yarn weight is called in the UK, US and Australia, with hook and needle sizes, tension and metres per 100 g.",
+   "UK, US and Australian names."),
  ],
 }
 # Tools are grouped on the home and craft pages, in this order. A group shows only if the craft has tools in it.
 GROUPS = [("Yarn", {"enough-yarn", "yarn-swap", "cast-on-tail"}),
-          ("Pattern maths", {"tension-converter", "increase-decrease-evenly"}),
+          ("Pattern maths", {"tension-converter", "increase-decrease-evenly", "row-counter"}),
           ("Colour & charts", {"stripes", "name-chart"}),
-          ("Sizes & terms", {"needle-sizes", "uk-us-terms", "hook-sizes", "uk-us-converter"})]
+          ("Sizes & terms", {"needle-sizes", "uk-us-terms", "hook-sizes", "uk-us-converter", "yarn-weights"})]
 CRAFT = {"knit": ("knitting", "Knitting", "Knitting tools", "Quick sums for knitters, in metric first with US sizes alongside."),
          "crochet": ("crochet", "Crochet", "Crochet tools", "Stitch names, hooks and sums for crocheters, with UK and US side by side.")}
 
@@ -126,6 +170,19 @@ def page(path, title, desc, body, craft=None, tool=None, tabs="", intro=("Free l
     beacon = (f"<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{\"token\": \"{e(CF_ANALYTICS_TOKEN)}\"}}'></script>\n"
               if CF_ANALYTICS_TOKEN and index else "")
     tipfoot = f' &middot; <a class="tiplink" href="{e(KOFI)}" target="_blank" rel="noopener">Leave a tip</a>' if KOFI else ""
+    pinfoot = f' &middot; <a class="tiplink" href="{e(PINTEREST_PROFILE)}" target="_blank" rel="noopener">Pinterest</a>' if PINTEREST_PROFILE else ""
+    # "Coming soon" only on the home page, so it doesn't repeat under every tool
+    soon = ("""<section class="soon" id="soon">
+  <div class="wrap">
+    <div>
+      <span class="pill">Coming soon</span>
+      <h2>Charts made just for you</h2>
+      <p>Custom patterns to download, drawn from the things you love. Cross-stitch, sewing and paper tools are on their way too.</p>
+    </div>
+  </div>
+</section>
+
+""" if path == "" else "")
     doc = f"""<!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -133,10 +190,8 @@ def page(path, title, desc, body, craft=None, tool=None, tabs="", intro=("Free l
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-{head}<link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+{head}{icons(root)}
+{fonts(root)}
 <link rel="stylesheet" href="{root}assets/site.css?v={CSS_V}">
 </head>
 <body{data}>
@@ -146,7 +201,7 @@ def page(path, title, desc, body, craft=None, tool=None, tabs="", intro=("Free l
     <nav class="crafts" aria-label="Crafts">
       <a href="{root}knitting/"{cur('knit')}>Knitting</a>
       <a href="{root}crochet/"{cur('crochet')}>Crochet</a>
-      <a href="{root}#puzzles">Puzzles <small class="wide">daily</small></a>
+      <a href="{root}games/"{cur('games')}>Puzzles <small class="wide">daily</small></a>
       <a href="{root}#soon">More crafts <small>soon</small></a>
     </nav>
   </div>
@@ -161,17 +216,7 @@ def page(path, title, desc, body, craft=None, tool=None, tabs="", intro=("Free l
 {body}
 </main>
 
-<section class="soon" id="soon">
-  <div class="wrap">
-    <div>
-      <span class="pill">Coming soon</span>
-      <h2>Charts made just for you</h2>
-      <p>Custom patterns to download, drawn from the things you love. Cross-stitch, sewing and paper tools are on their way too.</p>
-    </div>
-  </div>
-</section>
-
-<section class="ideas" id="ideas">
+{soon}<section class="ideas" id="ideas">
   <div class="wrap">
     <div>
       <span class="pill">Your ideas</span>
@@ -195,7 +240,7 @@ def page(path, title, desc, body, craft=None, tool=None, tabs="", intro=("Free l
       <div class="field"><label for="fb-email">Your email <span class="hint">optional, only if you'd like a reply</span></label><input id="fb-email" type="email" autocomplete="email" inputmode="email"></div>
       <input type="checkbox" id="fb-bot" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
       <div class="fb-acts"><button class="btn" type="submit" id="fb-send">Send</button><button class="btn ghost" type="button" id="fb-cancel">Cancel</button></div>
-      <p class="fb-small">We only use your email to reply to this message.</p>
+      <p class="fb-small">We only use your email to reply to this message. <a href="{root}privacy/">Privacy</a></p>
     </form>
     <div class="fb-done" id="fb-done" tabindex="-1" hidden>
       <span class="pill">Thank you</span>
@@ -207,7 +252,7 @@ def page(path, title, desc, body, craft=None, tool=None, tabs="", intro=("Free l
 </dialog>
 
 <footer>
-  <div class="wrap"><b>Make Do &amp; Measure</b><span>Little tools for knitters and makers. <span class="flinks"><button class="linkbtn" type="button" data-fb="feedback">Send feedback</button> &middot; <a class="tiplink" href="{root}about/">About &amp; contact</a>{tipfoot}</span></span></div>
+  <div class="wrap"><b>Make Do &amp; Measure</b><span>Little tools for knitters and makers. <span class="flinks"><button class="linkbtn" type="button" data-fb="feedback">Send feedback</button> &middot; <a class="tiplink" href="{root}about/">About &amp; contact</a>{tipfoot}{pinfoot} &middot; <a class="tiplink" href="{root}privacy/">Privacy</a></span></span></div>
 </footer>
 <script src="{root}assets/tools.js?v={JS_V}"></script>
 {beacon}</body>
@@ -285,10 +330,25 @@ def guide(path, g, name):
             f' alt="{e(g["pin"][0])}: {e(g["pin"][1])}. {e(name)}, a free tool from {e(SITE)}." data-pin-description="{e(g["save"])}">\n'
             f'      <a class="btn" href="{save}" target="_blank" rel="noopener">Save to Pinterest</a></aside>\n  </article>')
 
+# Knitting words in the shared tool sections, and what crochet pages say instead.
+CROCHET_WORDS = {
+ "tension": [("Knit to a different tension", "Crochet to a different tension"),
+             ('Pattern says cast on</label>', 'Pattern says work <span class="hint">stitches across</span></label>')],
+ "weights": [("Tension is stitches per 10 cm in stocking stitch.", "Tension is UK double crochet (US single crochet) per 10 cm, or trebles for lace.")],
+ "evenly": [("<label>Knitting</label>", "<label>Working</label>"), ('data-v="round" aria-pressed="false">in the round', 'data-v="round" aria-pressed="false">in rounds'),
+            ("M1 = make one, K2tog = knit two together. On a purl row, read P for K.",
+             "UK terms: dc = double crochet (US single crochet), dc2tog = two stitches together. If your pattern uses another stitch, swap it in for dc.")],
+}
+
 for craft, tools in TOOLS.items():
     folder, name, label, sub = CRAFT[craft]
     for slug, sec, tab, heading, title, desc, blurb in tools:
-        body = '  <p class="sample">Example numbers are filled in so you can see each tool working. Change them to yours.</p>\n\n' + SECTIONS[sec]
+        sample = "" if sec in ("counter", "weights") else '  <p class="sample">Example numbers are filled in so you can see each tool working. Change them to yours.</p>\n\n'
+        body = sample + SECTIONS[sec]
+        if craft == "crochet":
+            for old, new in CROCHET_WORDS.get(sec, []):
+                assert old in body, old
+                body = body.replace(old, new)
         # the tool's own heading becomes the page's main heading
         body = re.sub(r"<h2( id=\"c-title\")?>(.*?)</h2>", lambda m: f"<h1{m.group(1) or ''}>{e(heading) if heading else m.group(2)}</h1>", body, count=1)
         path = f"{folder}/{slug}"
@@ -321,7 +381,7 @@ def game_page(path, src, title, desc, share):
             f'<meta property="og:title" content="{e(title)}">\n<meta property="og:description" content="{e(desc)}">\n'
             f'<meta property="og:url" content="{url}">\n<meta property="og:image" content="{BASE}assets/share/{share}.png">\n'
             f'<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
-            f'<meta name="twitter:card" content="summary_large_image">\n<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">')
+            f'<meta name="twitter:card" content="summary_large_image">\n' + icons("../../"))
     if PINTEREST_VERIFY:
         head += f'\n<meta name="p:domain_verify" content="{e(PINTEREST_VERIFY)}">'
     beacon = (f"<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{\"token\": \"{e(CF_ANALYTICS_TOKEN)}\"}}'></script>\n"
@@ -340,12 +400,12 @@ game_page("games/ladder-up", "games/ladder-up.html", "Ladder Up: a daily knittin
           "ladder-up")
 
 DAILY = """  <section class="puzzles" id="puzzles">
-    <h2 class="pill">Daily puzzles</h2>
+    {heading}
     <div class="daily">
       <div class="daily-text">
         <p class="daily-name">SewDoku</p>
         <p>A new number puzzle every day, cross-stitched onto aida cloth. A notch between two squares means next-door numbers. Gentle on Mondays, fiendish by Saturday.</p>
-        <a class="btn" href="games/sewdoku/">Play today's SewDoku</a>
+        <a class="btn" href="{{root}}games/sewdoku/">Play today's SewDoku</a>
       </div>
       <svg class="daily-pic" viewBox="0 0 3 3" width="220" height="220" aria-hidden="true">{cells}</svg>
     </div>
@@ -353,7 +413,7 @@ DAILY = """  <section class="puzzles" id="puzzles">
       <div class="daily-text">
         <p class="daily-name">Ladder Up</p>
         <p>A knitting logic puzzle every day. Latch the dropped stitches back up as knits and purls so every row and column balances. Small on Mondays, big by Sunday.</p>
-        <a class="btn" href="games/ladder-up/">Play today's Ladder Up</a>
+        <a class="btn" href="{{root}}games/ladder-up/">Play today's Ladder Up</a>
       </div>
       <svg class="daily-pic" viewBox="0 0 96 96" width="220" height="220" aria-hidden="true">{ladder}</svg>
     </div>
@@ -383,13 +443,21 @@ def daily_pic():
     out.append('<path class="notch" d="M.5 .93L.57 1L.5 1.07L.43 1Z" fill="#8a8790"/>')
     return "".join(out)
 
+# A slim "Today's puzzles" strip near the top of the home page, so daily players are one tap from their game.
+TODAY_STRIP = ('<nav class="today" aria-label="Today\'s puzzles"><span class="today-l">Today\'s puzzles</span>'
+    '<a href="games/sewdoku/"><svg class="mini" viewBox="0 0 3 3" width="34" height="34" aria-hidden="true">{cells}</svg>SewDoku</a>'
+    '<a href="games/ladder-up/"><svg class="mini" viewBox="0 0 96 96" width="34" height="34" aria-hidden="true">{ladder}</svg>Ladder Up</a></nav>')
+daily = lambda heading: DAILY.replace("{heading}", heading).replace("{cells}", daily_pic()).replace("{ladder}", LADDER_PIC)
+
 page("", f"{SITE}: free tools for knitters and crocheters",
      "Free calculators for UK knitters and crocheters: enough yarn, yarn swaps, cast-on tails, tension, increasing evenly, stripes, needle and hook sizes, UK and US terms and name charts.",
-     '<div class="contents">\n' + "\n".join(contents(c) for c in TOOLS) + "\n</div>\n" + tip("If they've helped") + "\n" + DAILY.replace("{cells}", daily_pic()).replace("{ladder}", LADDER_PIC),
+     TODAY_STRIP.replace("{cells}", daily_pic()).replace("{ladder}", LADDER_PIC.replace('"lu"', '"lu-mini"').replace("#lu)", "#lu-mini)")) + "\n"
+     + '<div class="contents">\n' + "\n".join(contents(c) for c in TOOLS) + "\n</div>\n" + tip("If they've helped") + "\n" + daily('<h2 class="pill">Daily puzzles</h2>'),
      schema={"@context": "https://schema.org", "@type": "WebSite", "name": SITE, "url": BASE, "inLanguage": "en-GB"})
 
 # About & contact: who runs the site, how to get in touch, and the tips and refunds policy (Stripe asks for these on the site).
 EMAIL = "hello@makedoandmeasure.co.uk"
+PIN_ABOUT = (f'\n    <h2>Follow along</h2>\n    <p>New tools and pattern ideas go up on <a href="{e(PINTEREST_PROFILE)}" target="_blank" rel="noopener">our Pinterest</a>.</p>' if PINTEREST_PROFILE else "")
 ABOUT = f"""  <article class="hub about">
     <h1>About &amp; contact</h1>
     <h2>What this is</h2>
@@ -402,9 +470,38 @@ ABOUT = f"""  <article class="hub about">
     <p>Tipped by mistake, or tipped the wrong amount? Email <a href="mailto:{EMAIL}">{EMAIL}</a> within 14 days with the date, the amount and the name or email you used on Ko-fi, and we'll refund it in full to the way you paid. Refunds usually show up within 5 to 10 working days, depending on your bank.</p>
     <p>If something about a payment doesn't look right, please email us first and we'll sort it out with you. You can still raise a dispute with your bank or card provider at any time.</p>
     <p>We don't sell goods, so there are no deliveries, returns or cancellations to manage.</p>
+    <h2 id="privacy">Privacy</h2>
+    <p>No accounts, no tracking cookies. Read the short <a href="../privacy/">privacy notice</a> for the details.</p>{PIN_ABOUT}
   </article>"""
 page("about", f"About & contact | {SITE}", f"Who runs {SITE}, how to get in touch, and how tips and refunds work.", ABOUT,
      intro=("About", "Free little tools for knitters and crocheters."))
+
+# Privacy notice: what the site keeps, what goes to other services, and people's rights under UK data protection law.
+PRIVACY = f"""  <article class="hub about">
+    <h1>Privacy</h1>
+    <p>{e(SITE)} is a small free website. It has no accounts, no adverts and no tracking cookies. This page says what little information it handles and why. Questions go to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+    <h2>Kept on your own phone or computer</h2>
+    <p>The tools remember the numbers you last typed, and the puzzles remember your progress, times and streaks. This is saved in your browser's own storage on your device. It is never sent to us, and clearing your browser's site data removes it.</p>
+    <h2>Counting visits</h2>
+    <p>We use Cloudflare Web Analytics to see how many people visit each page. It sets no cookies and doesn't follow you around the web or build a profile of you. We only see totals, such as page views and which country visits came from.</p>
+    <h2>Feedback and email</h2>
+    <p>If you use the feedback form, your message goes to our inbox through a form service called Web3Forms. Your email address is optional. If you give it, or email us directly, we use it only to reply to you. We never add you to a mailing list or pass your address on, and we delete messages when you ask us to.</p>
+    <h2>Tips</h2>
+    <p>Tips go through Ko-fi, which handles the payment with Stripe or PayPal. We see your name, the amount and any message you leave, but never your card details. Ko-fi's own privacy policy covers what it keeps.</p>
+    <h2>Hosting and links</h2>
+    <p>The site is hosted on GitHub Pages. Like any web host, GitHub may log visitors' IP addresses for security. The fonts are served from this site, so no details go to Google. The "Save to Pinterest" buttons are plain links: nothing is sent to Pinterest unless you tap one.</p>
+    <h2>Your rights</h2>
+    <p>Under UK data protection law you can ask what we hold about you, and ask us to correct or delete it. Email <a href="mailto:{EMAIL}">{EMAIL}</a>. If you're unhappy with how we've handled your information, you can complain to the <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener">Information Commissioner's Office</a>.</p>
+    <p class="updated">Last updated 10 December 2026.</p>
+  </article>"""
+page("privacy", f"Privacy | {SITE}", f"What {SITE} keeps, what it shares, and your rights. No accounts and no tracking cookies.", PRIVACY,
+     intro=("Privacy", "No accounts, no tracking cookies."))
+
+# Puzzles page at /games/: both daily puzzles, so the header's "Puzzles" link and a trimmed address both land somewhere useful.
+page("games", f"Daily puzzles for knitters and stitchers | {SITE}",
+     "Two free daily puzzles: SewDoku, a sewing-themed number puzzle, and Ladder Up, a knitting logic puzzle. A new one every day, no sign-up.",
+     '  <div class="hub"><h1>Today\'s puzzles</h1></div>\n' + daily(""), craft="games",
+     intro=("Daily puzzles", "A new sewing puzzle and a new knitting puzzle every day. Free, no sign-up."))
 
 # 404 page: GitHub Pages serves it at any missing address, so links must be absolute from the site root.
 page("404-tmp", f"Page not found | {SITE}", "That page isn't here.",

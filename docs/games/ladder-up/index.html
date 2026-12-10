@@ -16,10 +16,12 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#F7F5F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#221f28" media="(prefers-color-scheme: dark)">
 <meta name="p:domain_verify" content="a1ca922e815964bb3248039beacd6de8">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/fonts.css">
 <style>
 /* VOICE everyday game, warm and calm, SewDoku's knitting sister
    IDEA a knitted swatch with dropped stitches, held in the same birch frame as SewDoku, under the yellow tape
@@ -472,7 +474,9 @@ function draw(){
 
 /* play */
 let toastT;
-function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),1800)}
+// Toasts sit just under the tape measure, so they never cover the back link or the title.
+function placeToast(el){const t=document.querySelector('.tape'),b=t?t.getBoundingClientRect().bottom:0;el.style.top=b>0?Math.round(b+8)+'px':''}
+function toast(msg){const t=$('toast');placeToast(t);t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),1800)}
 function why(label,msg){const w=$('why');w.innerHTML='<b></b><span></span>';w.firstChild.textContent=label;w.lastChild.textContent=msg;w.hidden=false}
 function setCell(r,c,v,rec=true){if(rec)undo.push([r,c,S.cur[r][c],sel]);S.cur[r][c]=v;startClock();save()}
 function after(){

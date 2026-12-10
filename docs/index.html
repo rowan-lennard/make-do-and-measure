@@ -19,10 +19,14 @@
 <meta name="verification" content="Awin">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Make Do & Measure", "url": "https://makedoandmeasure.co.uk/", "inLanguage": "en-GB"}</script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=77eee160">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#F7F5F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#221f28" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="assets/fonts/nunito-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/site.css?v=82f7c0c5">
 </head>
 <body>
 <header>
@@ -31,7 +35,7 @@
     <nav class="crafts" aria-label="Crafts">
       <a href="knitting/">Knitting</a>
       <a href="crochet/">Crochet</a>
-      <a href="#puzzles">Puzzles <small class="wide">daily</small></a>
+      <a href="games/">Puzzles <small class="wide">daily</small></a>
       <a href="#soon">More crafts <small>soon</small></a>
     </nav>
   </div>
@@ -43,22 +47,24 @@
 </header>
 
 <main class="wrap">
+<nav class="today" aria-label="Today's puzzles"><span class="today-l">Today's puzzles</span><a href="games/sewdoku/"><svg class="mini" viewBox="0 0 3 3" width="34" height="34" aria-hidden="true"><rect width="3" height="3" class="cloth" fill="#fffdf9"/><path class="grid" d="M1 0V3M2 0V3M0 1H3M0 2H3" fill="none" stroke="#E2DEDA" stroke-width=".02"/><text x="0.5" y="0.72" font-size=".56" text-anchor="middle" fill="#22202A">5</text><path class="st t7" d="M2.238 0.127L2.318 0.207M2.318 0.127L2.238 0.207M2.349 0.127L2.429 0.207M2.429 0.127L2.349 0.207M2.460 0.127L2.540 0.207M2.540 0.127L2.460 0.207M2.571 0.127L2.651 0.207M2.651 0.127L2.571 0.207M2.682 0.127L2.762 0.207M2.762 0.127L2.682 0.207M2.682 0.238L2.762 0.318M2.762 0.238L2.682 0.318M2.571 0.349L2.651 0.429M2.651 0.349L2.571 0.429M2.460 0.460L2.540 0.540M2.540 0.460L2.460 0.540M2.349 0.571L2.429 0.651M2.429 0.571L2.349 0.651M2.349 0.682L2.429 0.762M2.429 0.682L2.349 0.762M2.349 0.793L2.429 0.873M2.429 0.793L2.349 0.873" fill="none" stroke="#4F8BFF" stroke-width=".035" stroke-linecap="round"/><path class="st t6" d="M0.460 1.127L0.540 1.207M0.540 1.127L0.460 1.207M0.571 1.127L0.651 1.207M0.651 1.127L0.571 1.207M0.349 1.238L0.429 1.318M0.429 1.238L0.349 1.318M0.238 1.349L0.318 1.429M0.318 1.349L0.238 1.429M0.238 1.460L0.318 1.540M0.318 1.460L0.238 1.540M0.349 1.460L0.429 1.540M0.429 1.460L0.349 1.540M0.460 1.460L0.540 1.540M0.540 1.460L0.460 1.540M0.571 1.460L0.651 1.540M0.651 1.460L0.571 1.540M0.238 1.571L0.318 1.651M0.318 1.571L0.238 1.651M0.682 1.571L0.762 1.651M0.762 1.571L0.682 1.651M0.238 1.682L0.318 1.762M0.318 1.682L0.238 1.762M0.682 1.682L0.762 1.762M0.762 1.682L0.682 1.762M0.349 1.793L0.429 1.873M0.429 1.793L0.349 1.873M0.460 1.793L0.540 1.873M0.540 1.793L0.460 1.873M0.571 1.793L0.651 1.873M0.651 1.793L0.571 1.873" fill="none" stroke="#27B5C0" stroke-width=".035" stroke-linecap="round"/><text x="1.5" y="1.72" font-size=".56" text-anchor="middle" fill="#22202A">9</text><path class="st t4" d="M1.571 2.127L1.651 2.207M1.651 2.127L1.571 2.207M1.460 2.238L1.540 2.318M1.540 2.238L1.460 2.318M1.571 2.238L1.651 2.318M1.651 2.238L1.571 2.318M1.349 2.349L1.429 2.429M1.429 2.349L1.349 2.429M1.571 2.349L1.651 2.429M1.651 2.349L1.571 2.429M1.238 2.460L1.318 2.540M1.318 2.460L1.238 2.540M1.571 2.460L1.651 2.540M1.651 2.460L1.571 2.540M1.238 2.571L1.318 2.651M1.318 2.571L1.238 2.651M1.349 2.571L1.429 2.651M1.429 2.571L1.349 2.651M1.460 2.571L1.540 2.651M1.540 2.571L1.460 2.651M1.571 2.571L1.651 2.651M1.651 2.571L1.571 2.651M1.682 2.571L1.762 2.651M1.762 2.571L1.682 2.651M1.571 2.682L1.651 2.762M1.651 2.682L1.571 2.762M1.571 2.793L1.651 2.873M1.651 2.793L1.571 2.873" fill="none" stroke="#8CC63F" stroke-width=".035" stroke-linecap="round"/><text x="2.5" y="2.7199999999999998" font-size=".56" text-anchor="middle" fill="#22202A">1</text><path class="notch" d="M.5 .93L.57 1L.5 1.07L.43 1Z" fill="#8a8790"/></svg>SewDoku</a><a href="games/ladder-up/"><svg class="mini" viewBox="0 0 96 96" width="34" height="34" aria-hidden="true"><defs><clipPath id="lu-mini"><rect width="96" height="96"/></clipPath></defs><g clip-path="url(#lu-mini)"><rect width="96" height="96" fill="#ffb6bd"/><path d="M51.42 36Q60 23.04 68.58 36" fill="none" stroke="#d14b59" stroke-width="3" stroke-linecap="round"/><rect x="49.92" y="10.5" width="20.16" height="3" rx="1.5" fill="#d14b59"/><path d="M12,95.28C3.84,91.68 0.48,80.64 2.4000000000000004,72.96C8.16,74.4 12,83.52 12,95.28ZM12,95.28C20.16,91.68 23.52,80.64 21.6,72.96C15.84,74.4 12,83.52 12,95.28Z" fill="#FF5C6C"/><path d="M24.42 84C30.96 76.92 41.04 76.92 47.58 84C41.04 91.08 30.96 91.08 24.42 84Z" fill="#FF5C6C"/><path d="M72.42 84C78.96 76.92 89.03999999999999 76.92 95.58 84C89.03999999999999 91.08 78.96 91.08 72.42 84Z" fill="#FF5C6C"/><path d="M0.41999999999999993 60C6.959999999999999 52.919999999999995 17.04 52.919999999999995 23.580000000000002 60C17.04 67.08 6.959999999999999 67.08 0.41999999999999993 60Z" fill="#FF5C6C"/><path d="M36,71.28C27.84,67.68 24.48,56.64 26.4,48.96C32.16,50.4 36,59.519999999999996 36,71.28ZM36,71.28C44.16,67.68 47.52,56.64 45.6,48.96C39.84,50.4 36,59.519999999999996 36,71.28Z" fill="#FF5C6C"/><path d="M84,71.28C75.84,67.68 72.48,56.64 74.4,48.96C80.16,50.4 84,59.519999999999996 84,71.28ZM84,71.28C92.16,67.68 95.52,56.64 93.6,48.96C87.84,50.4 84,59.519999999999996 84,71.28Z" fill="#FF5C6C"/><path d="M0.41999999999999993 36C6.959999999999999 28.919999999999998 17.04 28.919999999999998 23.580000000000002 36C17.04 43.080000000000005 6.959999999999999 43.080000000000005 0.41999999999999993 36Z" fill="#FF5C6C"/><path d="M36,47.28C27.84,43.68 24.48,32.64 26.4,24.96C32.16,26.4 36,35.519999999999996 36,47.28ZM36,47.28C44.16,43.68 47.52,32.64 45.6,24.96C39.84,26.4 36,35.519999999999996 36,47.28Z" fill="#FF5C6C"/><path d="M84,47.28C75.84,43.68 72.48,32.64 74.4,24.96C80.16,26.4 84,35.519999999999996 84,47.28ZM84,47.28C92.16,43.68 95.52,32.64 93.6,24.96C87.84,26.4 84,35.519999999999996 84,47.28Z" fill="#FF5C6C"/><path d="M12,23.28C3.84,19.68 0.48,8.64 2.4000000000000004,0.96C8.16,2.4000000000000004 12,11.52 12,23.28ZM12,23.28C20.16,19.68 23.52,8.64 21.6,0.96C15.84,2.4000000000000004 12,11.52 12,23.28Z" fill="#FF5C6C"/><path d="M24.42 12C30.96 4.92 41.04 4.92 47.58 12C41.04 19.080000000000002 30.96 19.080000000000002 24.42 12Z" fill="#FF5C6C"/><path d="M72.42 12C78.96 4.92 89.03999999999999 4.92 95.58 12C89.03999999999999 19.080000000000002 78.96 19.080000000000002 72.42 12Z" fill="#FF5C6C"/><path d="M60,95.28C51.84,91.68 48.48,80.64 50.4,72.96C56.16,74.4 60,83.52 60,95.28ZM60,95.28C68.16,91.68 71.52,80.64 69.6,72.96C63.84,74.4 60,83.52 60,95.28Z" fill="#FF5C6C" stroke="#d14b59" stroke-width="3" paint-order="stroke" stroke-linejoin="round"/><path d="M48.42 60C54.96 52.919999999999995 65.03999999999999 52.919999999999995 71.58 60C65.03999999999999 67.08 54.96 67.08 48.42 60Z" fill="#FF5C6C" stroke="#d14b59" stroke-width="3" paint-order="stroke" stroke-linejoin="round"/></g></svg>Ladder Up</a></nav>
 <div class="contents">
   <section class="craftbox">
     <div class="craftbox-head"><h2><a href="knitting/">Knitting tools</a></h2><a class="all" href="knitting/">See all</a></div>
     <div class="craftbox-groups">
     <div><h3 class="pill">Yarn</h3><ul><li><a href="knitting/enough-yarn/"><b>Enough yarn?</b><small>Check your stash against a project.</small></a></li><li><a href="knitting/yarn-swap/"><b>Yarn swap</b><small>Swapping yarn? How many balls to buy.</small></a></li><li><a href="knitting/cast-on-tail/"><b>Cast-on tail</b><small>How long a tail to leave.</small></a></li></ul></div>
-    <div><h3 class="pill">Pattern maths</h3><ul><li><a href="knitting/tension-converter/"><b>Tension converter</b><small>New counts when your tension doesn&#x27;t match.</small></a></li><li><a href="knitting/increase-decrease-evenly/"><b>Increase or decrease evenly</b><small>Space shaping evenly across a row.</small></a></li></ul></div>
+    <div><h3 class="pill">Pattern maths</h3><ul><li><a href="knitting/tension-converter/"><b>Tension converter</b><small>New counts when your tension doesn&#x27;t match.</small></a></li><li><a href="knitting/increase-decrease-evenly/"><b>Increase or decrease evenly</b><small>Space shaping evenly across a row.</small></a></li><li><a href="knitting/row-counter/"><b>Row counter</b><small>Tap at the end of every row.</small></a></li></ul></div>
     <div><h3 class="pill">Colour &amp; charts</h3><ul><li><a href="knitting/stripes/"><b>Stripes</b><small>Plan stripes, with a preview.</small></a></li><li><a href="knitting/name-chart/"><b>Name chart</b><small>A name as a colourwork chart.</small></a></li></ul></div>
-    <div><h3 class="pill">Sizes &amp; terms</h3><ul><li><a href="knitting/needle-sizes/"><b>Needle sizes</b><small>Metric, US and old UK sizes.</small></a></li><li><a href="knitting/uk-us-terms/"><b>UK ⇄ US knitting terms</b><small>Swap terms in a whole pattern.</small></a></li></ul></div>
+    <div><h3 class="pill">Sizes &amp; terms</h3><ul><li><a href="knitting/needle-sizes/"><b>Needle sizes</b><small>Metric, US and old UK sizes.</small></a></li><li><a href="knitting/uk-us-terms/"><b>UK ⇄ US knitting terms</b><small>Swap terms in a whole pattern.</small></a></li><li><a href="knitting/yarn-weights/"><b>Yarn weight chart</b><small>UK, US and Australian names.</small></a></li></ul></div>
     </div>
   </section>
   <section class="craftbox">
     <div class="craftbox-head"><h2><a href="crochet/">Crochet tools</a></h2><a class="all" href="crochet/">See all</a></div>
     <div class="craftbox-groups">
-    <div><h3 class="pill">Yarn</h3><ul><li><a href="crochet/yarn-swap/"><b>Yarn swap</b><small>Swapping yarn? How many balls to buy.</small></a></li></ul></div>
+    <div><h3 class="pill">Yarn</h3><ul><li><a href="crochet/enough-yarn/"><b>Enough yarn?</b><small>Check your stash against a project.</small></a></li><li><a href="crochet/yarn-swap/"><b>Yarn swap</b><small>Swapping yarn? How many balls to buy.</small></a></li></ul></div>
+    <div><h3 class="pill">Pattern maths</h3><ul><li><a href="crochet/tension-converter/"><b>Tension converter</b><small>New counts when your tension doesn&#x27;t match.</small></a></li><li><a href="crochet/increase-decrease-evenly/"><b>Increase or decrease evenly</b><small>Space shaping evenly across a row.</small></a></li><li><a href="crochet/row-counter/"><b>Row counter</b><small>Tap at the end of every row.</small></a></li></ul></div>
     <div><h3 class="pill">Colour &amp; charts</h3><ul><li><a href="crochet/stripes/"><b>Stripes</b><small>Plan stripes, with a preview.</small></a></li><li><a href="crochet/name-chart/"><b>Name chart</b><small>A name as a two-colour chart.</small></a></li></ul></div>
-    <div><h3 class="pill">Sizes &amp; terms</h3><ul><li><a href="crochet/uk-us-converter/"><b>UK ⇄ US converter</b><small>Swap stitch names in a whole pattern.</small></a></li><li><a href="crochet/hook-sizes/"><b>Hook sizes</b><small>Metric, US letters and old UK sizes.</small></a></li></ul></div>
+    <div><h3 class="pill">Sizes &amp; terms</h3><ul><li><a href="crochet/uk-us-converter/"><b>UK ⇄ US converter</b><small>Swap stitch names in a whole pattern.</small></a></li><li><a href="crochet/hook-sizes/"><b>Hook sizes</b><small>Metric, US letters and old UK sizes.</small></a></li><li><a href="crochet/yarn-weights/"><b>Yarn weight chart</b><small>UK, US and Australian names.</small></a></li></ul></div>
     </div>
   </section>
 </div>
@@ -119,7 +125,7 @@
       <div class="field"><label for="fb-email">Your email <span class="hint">optional, only if you'd like a reply</span></label><input id="fb-email" type="email" autocomplete="email" inputmode="email"></div>
       <input type="checkbox" id="fb-bot" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
       <div class="fb-acts"><button class="btn" type="submit" id="fb-send">Send</button><button class="btn ghost" type="button" id="fb-cancel">Cancel</button></div>
-      <p class="fb-small">We only use your email to reply to this message.</p>
+      <p class="fb-small">We only use your email to reply to this message. <a href="privacy/">Privacy</a></p>
     </form>
     <div class="fb-done" id="fb-done" tabindex="-1" hidden>
       <span class="pill">Thank you</span>
@@ -131,9 +137,9 @@
 </dialog>
 
 <footer>
-  <div class="wrap"><b>Make Do &amp; Measure</b><span>Little tools for knitters and makers. <span class="flinks"><button class="linkbtn" type="button" data-fb="feedback">Send feedback</button> &middot; <a class="tiplink" href="about/">About &amp; contact</a> &middot; <a class="tiplink" href="https://ko-fi.com/makedoandmeasure" target="_blank" rel="noopener">Leave a tip</a></span></span></div>
+  <div class="wrap"><b>Make Do &amp; Measure</b><span>Little tools for knitters and makers. <span class="flinks"><button class="linkbtn" type="button" data-fb="feedback">Send feedback</button> &middot; <a class="tiplink" href="about/">About &amp; contact</a> &middot; <a class="tiplink" href="https://ko-fi.com/makedoandmeasure" target="_blank" rel="noopener">Leave a tip</a> &middot; <a class="tiplink" href="https://www.pinterest.co.uk/makedoandmeasure/" target="_blank" rel="noopener">Pinterest</a> &middot; <a class="tiplink" href="privacy/">Privacy</a></span></span></div>
 </footer>
-<script src="assets/tools.js?v=8cc15439"></script>
+<script src="assets/tools.js?v=507b93b9"></script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6ba941dad64244bcb9a4bd2995ecaea8"}'></script>
 </body>
 </html>

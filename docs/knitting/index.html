@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Knitting tools: free calculators and charts | Make Do &amp; Measure</title>
-<meta name="description" content="Free knitting calculators: enough yarn?, yarn swap, cast-on tail, tension converter, increase or decrease evenly, stripes, name chart, needle sizes, uk ⇄ us terms.">
+<meta name="description" content="Free knitting calculators: enough yarn?, yarn swap, cast-on tail, tension converter, increase or decrease evenly, row counter, stripes, name chart, needle sizes, uk ⇄ us terms, yarn weights.">
 <link rel="canonical" href="https://makedoandmeasure.co.uk/knitting/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Make Do &amp; Measure">
 <meta property="og:title" content="Knitting tools: free calculators and charts">
-<meta property="og:description" content="Free knitting calculators: enough yarn?, yarn swap, cast-on tail, tension converter, increase or decrease evenly, stripes, name chart, needle sizes, uk ⇄ us terms.">
+<meta property="og:description" content="Free knitting calculators: enough yarn?, yarn swap, cast-on tail, tension converter, increase or decrease evenly, row counter, stripes, name chart, needle sizes, uk ⇄ us terms, yarn weights.">
 <meta property="og:url" content="https://makedoandmeasure.co.uk/knitting/">
 <meta property="og:image" content="https://makedoandmeasure.co.uk/assets/share/knitting.png">
 <meta property="og:image:width" content="1200">
@@ -18,10 +18,14 @@
 <meta name="p:domain_verify" content="a1ca922e815964bb3248039beacd6de8">
 <meta name="verification" content="Awin">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=77eee160">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#F7F5F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#221f28" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../assets/fonts/nunito-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css?v=82f7c0c5">
 </head>
 <body data-craft="knit">
 <header>
@@ -30,7 +34,7 @@
     <nav class="crafts" aria-label="Crafts">
       <a href="../knitting/" aria-current="page">Knitting</a>
       <a href="../crochet/">Crochet</a>
-      <a href="../#puzzles">Puzzles <small class="wide">daily</small></a>
+      <a href="../games/">Puzzles <small class="wide">daily</small></a>
       <a href="../#soon">More crafts <small>soon</small></a>
     </nav>
   </div>
@@ -54,6 +58,7 @@
   <ul class="rows">
     <li><a href="tension-converter/"><span><b>Tension converter</b><small>New counts when your tension doesn&#x27;t match.</small></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></a></li>
     <li><a href="increase-decrease-evenly/"><span><b>Increase or decrease evenly</b><small>Space shaping evenly across a row.</small></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></a></li>
+    <li><a href="row-counter/"><span><b>Row counter</b><small>Tap at the end of every row.</small></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></a></li>
   </ul></div>
   <div class="group"><h2 class="pill">Colour &amp; charts</h2>
   <ul class="rows">
@@ -64,22 +69,13 @@
   <ul class="rows">
     <li><a href="needle-sizes/"><span><b>Needle sizes</b><small>Metric, US and old UK sizes.</small></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></a></li>
     <li><a href="uk-us-terms/"><span><b>UK ⇄ US knitting terms</b><small>Swap terms in a whole pattern.</small></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></a></li>
+    <li><a href="yarn-weights/"><span><b>Yarn weight chart</b><small>UK, US and Australian names.</small></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></a></li>
   </ul></div>
 </div>
   <aside class="tip"><svg class="tip-ball" aria-hidden="true" viewBox="0 0 52 48" width="52" height="48"><path class="tail" d="M37 37c4 4 10 4 13 0" fill="none" stroke-width="2.2" stroke-linecap="round"/><clipPath id="tip-ball-c"><circle cx="23" cy="24" r="19.2"/></clipPath><circle cx="23" cy="24" r="20" fill="var(--pink)"/><g fill="none" stroke="var(--dark)" stroke-width="1.8" stroke-linecap="round" clip-path="url(#tip-ball-c)"><path d="M8 12c12 2 26 14 30 26M14 6c10 6 21 19 25 31M4 22c11-1 25 5 35 16"/><path d="M31 6c-9 6-15 20-14 37M39 13c-9 5-14 17-13 29"/></g><path class="base" d="M38 38c-5 4-13 6-19 5" fill="none" stroke-width="1.8" stroke-linecap="round"/></svg><p><b>Saved you some sums?</b> These tools are free, made by one person who loves yarn. If they've helped, you can say thanks with a small tip.</p>
     <a class="btn" href="https://ko-fi.com/makedoandmeasure" target="_blank" rel="noopener">Buy me a ball of yarn</a></aside>
   </section>
 </main>
-
-<section class="soon" id="soon">
-  <div class="wrap">
-    <div>
-      <span class="pill">Coming soon</span>
-      <h2>Charts made just for you</h2>
-      <p>Custom patterns to download, drawn from the things you love. Cross-stitch, sewing and paper tools are on their way too.</p>
-    </div>
-  </div>
-</section>
 
 <section class="ideas" id="ideas">
   <div class="wrap">
@@ -105,7 +101,7 @@
       <div class="field"><label for="fb-email">Your email <span class="hint">optional, only if you'd like a reply</span></label><input id="fb-email" type="email" autocomplete="email" inputmode="email"></div>
       <input type="checkbox" id="fb-bot" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
       <div class="fb-acts"><button class="btn" type="submit" id="fb-send">Send</button><button class="btn ghost" type="button" id="fb-cancel">Cancel</button></div>
-      <p class="fb-small">We only use your email to reply to this message.</p>
+      <p class="fb-small">We only use your email to reply to this message. <a href="../privacy/">Privacy</a></p>
     </form>
     <div class="fb-done" id="fb-done" tabindex="-1" hidden>
       <span class="pill">Thank you</span>
@@ -117,9 +113,9 @@
 </dialog>
 
 <footer>
-  <div class="wrap"><b>Make Do &amp; Measure</b><span>Little tools for knitters and makers. <span class="flinks"><button class="linkbtn" type="button" data-fb="feedback">Send feedback</button> &middot; <a class="tiplink" href="../about/">About &amp; contact</a> &middot; <a class="tiplink" href="https://ko-fi.com/makedoandmeasure" target="_blank" rel="noopener">Leave a tip</a></span></span></div>
+  <div class="wrap"><b>Make Do &amp; Measure</b><span>Little tools for knitters and makers. <span class="flinks"><button class="linkbtn" type="button" data-fb="feedback">Send feedback</button> &middot; <a class="tiplink" href="../about/">About &amp; contact</a> &middot; <a class="tiplink" href="https://ko-fi.com/makedoandmeasure" target="_blank" rel="noopener">Leave a tip</a> &middot; <a class="tiplink" href="https://www.pinterest.co.uk/makedoandmeasure/" target="_blank" rel="noopener">Pinterest</a> &middot; <a class="tiplink" href="../privacy/">Privacy</a></span></span></div>
 </footer>
-<script src="../assets/tools.js?v=8cc15439"></script>
+<script src="../assets/tools.js?v=507b93b9"></script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6ba941dad64244bcb9a4bd2995ecaea8"}'></script>
 </body>
 </html>

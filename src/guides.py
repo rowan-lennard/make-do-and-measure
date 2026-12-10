@@ -17,7 +17,7 @@ GUIDES = {
 <h2>How much yarn do I need?</h2>
 <p>It mostly depends on two things: how big the project is, and how thick the yarn is. Thicker yarn covers more ground per stitch, so you need fewer metres of it. A jumper in chunky yarn takes about half the metres of the same jumper in 4 ply.</p>
 <p>These are the typical amounts the calculator uses, for plain stocking stitch:</p>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
 <thead><tr><th>Project</th><th>4 ply</th><th>DK</th><th>Aran</th><th>Chunky</th></tr></thead>
 <tbody>
 <tr><td>Hat, adult</td><td>250 m</td><td>200 m</td><td>160 m</td><td>110 m</td></tr>
@@ -70,7 +70,7 @@ GUIDES = {
  body="""
 <h2>How long a tail for a long-tail cast-on?</h2>
 <p>Each long-tail cast-on stitch uses a little piece of the tail. How much depends on the yarn, the needle and how firmly you cast on. As a starting point, the calculator allows:</p>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
 <thead><tr><th>Yarn</th><th>Tail per stitch</th></tr></thead>
 <tbody>
 <tr><td>Lace</td><td>about 1 cm</td></tr>
@@ -189,7 +189,7 @@ GUIDES = {
 <h3>Old UK sizes go backwards</h3>
 <p>In old UK sizes, a <b>bigger number means a thinner needle</b>. A UK 14 is a fine 2 mm, and a UK 000 is a chunky 10 mm. US sizes go the other way: bigger number, thicker needle.</p>
 <h3>Common sizes</h3>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
 <thead><tr><th>Metric</th><th>US</th><th>Old UK</th><th>Usually for</th></tr></thead>
 <tbody>
 <tr><td>3.25 mm</td><td>3</td><td>10</td><td>4 ply</td></tr>
@@ -212,7 +212,7 @@ GUIDES = {
  body="""
 <h2>UK and US knitting terms: what's different</h2>
 <p>Knitting terms are mostly the same either side of the Atlantic, but a few will trip you up. These are the ones to watch:</p>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
 <thead><tr><th>UK</th><th>US</th></tr></thead>
 <tbody>
 <tr><td>stocking stitch</td><td>stockinette stitch</td></tr>
@@ -312,7 +312,7 @@ GUIDES = {
  body="""
 <h2>UK and US crochet terms: the difference</h2>
 <p>UK and US crochet use the <b>same names for different stitches</b>. A UK double crochet is a US single crochet, and a US double crochet is a UK treble. Get it wrong and your project comes out a very different size.</p>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
 <thead><tr><th>UK</th><th>US</th></tr></thead>
 <tbody>
 <tr><td>double crochet (dc)</td><td>single crochet (sc)</td></tr>
@@ -343,7 +343,7 @@ GUIDES = {
 <h2>Crochet hook sizes: metric, US and old UK</h2>
 <p>Hooks are sized by the diameter of the shaft in millimetres. US hooks add a letter and often a number, and older UK patterns use numbers that go the opposite way.</p>
 <h3>Common sizes</h3>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
 <thead><tr><th>Metric</th><th>US</th><th>Old UK</th><th>Usually for</th></tr></thead>
 <tbody>
 <tr><td>2.25 mm</td><td>B/1</td><td>13</td><td>4 ply</td></tr>
@@ -359,5 +359,156 @@ GUIDES = {
 <p>Very fine steel hooks for thread crochet have their own numbering, where a bigger number is a smaller hook. They aren't in this chart.</p>
 <h3>Which hook for my yarn?</h3>
 <p>Start with the size on the ball band. For amigurumi, go down half a size or more so the stuffing doesn't show. For drapey shawls, go up. In the end, the hook that matches your pattern's tension is the right one.</p>
+"""),
+
+"knitting/row-counter": dict(
+ ex=[('Pattern repeat', '8 rows'), ('Rows to work', '120')],
+ pin=("Lost count again?", "A big tap button that remembers your place", "Row 37", "Row 5 of 8 in the repeat. 83 rows to go."),
+ save="A free online row counter for knitters: tap a big button at the end of each row, keep track of a pattern repeat, and pick up where you left off.",
+ body="""
+<h2>How to use the row counter</h2>
+<p>Tap <b>Add a row</b> each time you finish a row. The count is saved on your phone or computer, so you can close the page, put the needles down for a week and come back to the same number.</p>
+<ul>
+<li><b>Pattern repeat:</b> put in how many rows the repeat has, and the counter shows which row of the repeat you're on, and which repeat.</li>
+<li><b>Rows to work:</b> put in the total the pattern asks for, and it counts down how many are left.</li>
+<li><b>Keep the screen on:</b> on phones that allow it, this stops the screen going dark between rows.</li>
+</ul>
+<p>Tapped once too many? <b>Take one off</b> fixes it. <b>Start again</b> needs two taps, so a stray thumb can't wipe your count.</p>
+<h3>Tips for not losing your place</h3>
+<ul>
+<li>Tap at the same moment every row, such as as soon as you turn your work.</li>
+<li>Pop a locking stitch marker in every tenth row too. It makes it easy to count back if you're ever unsure.</li>
+<li>For sleeves and other pairs, write down the count where the shaping happens so the second one matches.</li>
+</ul>
+"""),
+
+"knitting/yarn-weights": dict(
+ ex=[('UK', 'DK'), ('Looking for', 'US and Australian names')],
+ pin=("Yarn weight chart", "UK, US and Australian names side by side", "DK", "is US light worsted and Australian 8 ply."),
+ save="What is DK in US terms? What is 8 ply? Free yarn weight chart with UK, US and Australian names, plus needles sizes, tension and metres per 100 g.",
+ body="""
+<h2>Yarn weights in the UK, US and Australia</h2>
+<p>The same yarn has different names depending on where the pattern was written. UK patterns say DK, US patterns say light worsted, and Australian ones say 8 ply. They all mean roughly the same thickness.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead><tr><th>UK</th><th>US</th><th>Australia</th></tr></thead>
+<tbody>
+<tr><td>Lace, 2 ply</td><td>Lace</td><td>2 ply</td></tr>
+<tr><td>4 ply</td><td>Fingering, sock</td><td>4 ply</td></tr>
+<tr><td>5 ply, sport</td><td>Sport</td><td>5 ply</td></tr>
+<tr><td>DK</td><td>DK, light worsted</td><td>8 ply</td></tr>
+<tr><td>Aran</td><td>Worsted, Aran</td><td>10 ply</td></tr>
+<tr><td>Chunky</td><td>Bulky</td><td>12 ply</td></tr>
+<tr><td>Super chunky</td><td>Super bulky</td><td>14 ply</td></tr>
+</tbody></table></div>
+<h3>Ply doesn't mean what it used to</h3>
+<p>Ply once meant the number of strands twisted together. Today a "4 ply" yarn can have two strands or six. Treat UK and Australian ply names as thickness labels, not strand counts.</p>
+<h3>Aran and worsted aren't quite the same</h3>
+<p>UK Aran is usually a touch thicker than US worsted, so the two often share a category but can knit up slightly differently. Swatch if you're swapping one for the other.</p>
+<h3>The ball band wins</h3>
+<p>Every chart, this one included, gives ranges. The suggested needles size and tension on the ball band tell you more about that yarn than its weight name. To compare two yarns, the <a href="../yarn-swap/">yarn swap calculator</a> checks their metres per 100 g.</p>
+"""),
+
+"crochet/enough-yarn": dict(
+ ex=[('Project', 'Adult jumper, M'), ('Yarn', 'DK'), ('You have', '16 balls of 100 m')],
+ pin=("Have I got enough yarn?", "Check your stash before you start crocheting", "Not quite", "You're 220 m short. Get 3 more balls."),
+ save="How much yarn do you need for a crochet blanket, hat, shawl or jumper? Free calculator: check your stash in metres and see how many more balls to buy.",
+ body="""
+<h2>How much yarn do I need for crochet?</h2>
+<p>Crochet uses more yarn than knitting: around a third more for the same size of fabric, because each stitch is built from several loops. The calculator allows for that. Like knitting, the two things that matter most are the size of the project and the thickness of the yarn.</p>
+<p>These are the typical amounts the calculator uses, in plain stitches such as UK double crochet or trebles:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead><tr><th>Project</th><th>4 ply</th><th>DK</th><th>Aran</th><th>Chunky</th></tr></thead>
+<tbody>
+<tr><td>Hat, adult</td><td>330 m</td><td>260 m</td><td>210 m</td><td>140 m</td></tr>
+<tr><td>Shawl, 180 × 90 cm</td><td>910 m</td><td>720 m</td><td>560 m</td><td>390 m</td></tr>
+<tr><td>Baby blanket, 75 × 90 cm</td><td>1,430 m</td><td>1,110 m</td><td>850 m</td><td>590 m</td></tr>
+<tr><td>Jumper, adult M</td><td>2,340 m</td><td>1,820 m</td><td>1,430 m</td><td>980 m</td></tr>
+</tbody></table></div>
+<h3>Stitches that eat yarn</h3>
+<p>Bobbles, puff stitches, clusters and the moss (granite) stitch all use more than plain rows. Allow 10 to 20% extra. Lacy patterns with lots of chain spaces use a little less.</p>
+<h3>Count metres, not balls</h3>
+<p>Multiply the number of balls by the length on the ball band. If your pattern gives the yarn in yards and your ball band in metres, or the other way round, switch each one separately and the calculator converts for you.</p>
+<p>If your pattern gives a yarn amount, trust that over any rule of thumb. Choose "my pattern says" and type it in.</p>
+"""),
+
+"crochet/tension-converter": dict(
+ ex=[('Pattern', '18 sts per 10 cm, work 90'), ('Your swatch', '16 sts per 10 cm')],
+ pin=("Tension doesn't match?", "New crochet stitch and row counts in seconds", "Work 80 stitches", "instead of 90, so it still comes out 50 cm wide"),
+ save="Your crochet tension square doesn't match the pattern? Free crochet tension (gauge) converter: new stitch and row counts so it comes out the right size.",
+ body="""
+<h2>What to do when your crochet tension doesn't match</h2>
+<p>Tension (gauge, in US patterns) is how many stitches and rows fit in 10 cm. Crochet tension varies a lot from person to person, often more than knitting, so it's worth checking before a big project.</p>
+<h3>Two ways to fix it</h3>
+<ol>
+<li><b>Change your hook.</b> Too many stitches in 10 cm? Go up a hook size. Too few? Go down. Then follow the pattern as written.</li>
+<li><b>Change the numbers.</b> If you like the fabric you have, keep your hook and let the calculator work out new stitch and row counts for the same width and length.</li>
+</ol>
+<h3>Foundation chains</h3>
+<p>When the stitch count changes, the foundation chain changes too. Chain enough for your new stitch count, plus the turning chain your pattern uses.</p>
+<p>Shaping changes as well. If the pattern decreases 10 stitches, you'll need about the same share of your new count, so scale it the same way.</p>
+"""),
+
+"crochet/increase-decrease-evenly": dict(
+ ex=[('Stitches now', '88'), ('Increase by', '8, in rows')],
+ pin=("Increase evenly in crochet", "The written instructions, worked out for you", "88 to 96 sts", "(1 dc in each of next 9 sts, 2 dc in next st) 8 times, 1 dc in each of next 8 sts."),
+ save="How to increase or decrease evenly across a row or round in crochet. Free calculator: written instructions in UK terms, spaced as evenly as the numbers allow.",
+ body="""
+<h2>How to increase evenly in crochet</h2>
+<p>In crochet, an increase is two stitches worked into the same stitch, and a decrease is two stitches worked together. To spread them evenly, divide the stitches into equal groups and put one increase or decrease in each group.</p>
+<p>For example, to increase 8 stitches across 88 in rows: work 2 dc into every tenth stitch, with a few plain stitches left at the end. The calculator writes this out, and shares out any stitches left over so the spacing stays even.</p>
+<h3>Rows or rounds?</h3>
+<ul>
+<li><b>In rows</b>, it leaves plain stitches at both ends, so the shaping doesn't pile up at the edges and seams stay neat.</li>
+<li><b>In rounds</b>, the groups go all the way round with no ends to worry about. On flat circles, move the increases along a little each round so they don't stack into corners.</li>
+</ul>
+<h3>UK and US terms</h3>
+<p>The instructions use UK double crochet (dc), which is US single crochet (sc). If your pattern uses trebles or half trebles, swap that stitch in. The spacing stays the same. Need to convert a whole pattern? Try the <a href="../uk-us-converter/">UK to US converter</a>.</p>
+"""),
+
+"crochet/row-counter": dict(
+ ex=[('Pattern repeat', '8 rows'), ('Rows to work', '120')],
+ pin=("Lost count again?", "A big tap button that remembers your place", "Row 37", "Row 5 of 8 in the repeat. 83 rows to go."),
+ save="A free online row counter for crocheters: tap a big button at the end of each row, keep track of a pattern repeat, and pick up where you left off.",
+ body="""
+<h2>How to use the row counter</h2>
+<p>Tap <b>Add a row</b> each time you finish a row or round. The count is saved on your phone or computer, so you can close the page, put the hook down for a week and come back to the same number.</p>
+<ul>
+<li><b>Pattern repeat:</b> put in how many rows the repeat has, and the counter shows which row of the repeat you're on, and which repeat.</li>
+<li><b>Rows to work:</b> put in the total the pattern asks for, and it counts down how many are left.</li>
+<li><b>Keep the screen on:</b> on phones that allow it, this stops the screen going dark between rows.</li>
+</ul>
+<p>Tapped once too many? <b>Take one off</b> fixes it. <b>Start again</b> needs two taps, so a stray thumb can't wipe your count.</p>
+<h3>Tips for not losing your place</h3>
+<ul>
+<li>Tap at the same moment every row, such as as soon as you turn your work.</li>
+<li>Pop a stitch marker in every tenth row too. It makes it easy to count back if you're ever unsure.</li>
+<li>For sleeves and other pairs, write down the count where the shaping happens so the second one matches.</li>
+</ul>
+"""),
+
+"crochet/yarn-weights": dict(
+ ex=[('UK', 'DK'), ('Looking for', 'US and Australian names')],
+ pin=("Yarn weight chart", "UK, US and Australian names side by side", "DK", "is US light worsted and Australian 8 ply."),
+ save="What is DK in US terms? What is 8 ply? Free yarn weight chart with UK, US and Australian names, plus hooks sizes, tension and metres per 100 g.",
+ body="""
+<h2>Yarn weights in the UK, US and Australia</h2>
+<p>The same yarn has different names depending on where the pattern was written. UK patterns say DK, US patterns say light worsted, and Australian ones say 8 ply. They all mean roughly the same thickness.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead><tr><th>UK</th><th>US</th><th>Australia</th></tr></thead>
+<tbody>
+<tr><td>Lace, 2 ply</td><td>Lace</td><td>2 ply</td></tr>
+<tr><td>4 ply</td><td>Fingering, sock</td><td>4 ply</td></tr>
+<tr><td>5 ply, sport</td><td>Sport</td><td>5 ply</td></tr>
+<tr><td>DK</td><td>DK, light worsted</td><td>8 ply</td></tr>
+<tr><td>Aran</td><td>Worsted, Aran</td><td>10 ply</td></tr>
+<tr><td>Chunky</td><td>Bulky</td><td>12 ply</td></tr>
+<tr><td>Super chunky</td><td>Super bulky</td><td>14 ply</td></tr>
+</tbody></table></div>
+<h3>Ply doesn't mean what it used to</h3>
+<p>Ply once meant the number of strands twisted together. Today a "4 ply" yarn can have two strands or six. Treat UK and Australian ply names as thickness labels, not strand counts.</p>
+<h3>Aran and worsted aren't quite the same</h3>
+<p>UK Aran is usually a touch thicker than US worsted, so the two often share a category but can knit up slightly differently. Swatch if you're swapping one for the other.</p>
+<h3>The ball band wins</h3>
+<p>Every chart, this one included, gives ranges. The suggested hooks size and tension on the ball band tell you more about that yarn than its weight name. To compare two yarns, the <a href="../yarn-swap/">yarn swap calculator</a> checks their metres per 100 g.</p>
 """),
 }

@@ -31,7 +31,7 @@ const terms=(pairs)=>`<div class="terms">${pairs.map(([a,b])=>`<div><s>${a}</s><
 
 // the picture on each card
 const VIS={
- 'enough-yarn':()=>bars([["You'll need",100,'w','1,400 m'],['You have',86,'','1,200 m']]),
+ 'enough-yarn':(w,k='')=>k.startsWith('crochet')?bars([["You'll need",100,'w','1,820 m'],['You have',88,'','1,600 m']]):bars([["You'll need",100,'w','1,400 m'],['You have',86,'','1,200 m']]),
  'yarn-swap':()=>bars([['Pattern, per 100 g',97,'w','224 m'],['Yours, per 100 g',100,'','230 m']]),
  'cast-on-tail':()=>bars([['For the stitches',100,'w','1.52 m'],['Spare',15,'','23 cm'],['To weave in',10,'','15 cm']]),
  'tension-converter':()=>bars([['Pattern width',91,'w','50 cm'],['At your tension',91,'','50 cm']]),
@@ -42,6 +42,8 @@ const VIS={
  'hook-sizes':()=>sizes([['3.75 mm','F/5','–'],['4 mm','G/6','8'],['4.5 mm','7','7']],4),
  'uk-us-terms':()=>terms([['cast off','bind off'],['stocking stitch','stockinette'],['tension','gauge']]),
  'uk-us-converter':()=>terms([['double crochet','single crochet'],['treble','double crochet'],['miss','skip']]),
+ 'row-counter':()=>`<div style="display:grid;gap:16px"><div style="font:400 150px/1 'Young Serif';text-align:center">37</div><div style="background:${TEAL};color:#fff;border-radius:999px;text-align:center;font:800 40px/1 'Nunito Sans';padding:26px">Add a row</div></div>`,
+ 'yarn-weights':()=>`<table class="sz"><tr><th>UK</th><th>US</th><th>Australia</th></tr>${[['4 ply','Fingering','4 ply'],['DK','Light worsted','8 ply'],['Aran','Worsted','10 ply']].map(r=>`<tr${r[0]=='DK'?' class="on"':''}>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`,
 };
 
 const CSS=`<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito+Sans:wght@400;600;700;800&display=block" rel="stylesheet">
@@ -87,14 +89,14 @@ const pinHTML=(key,[h,sub,big,note,ex])=>{const tool=key.split('/')[1],W=1000,in
   return `${CSS}<div class="pg" style="width:${W}px;height:1500px"><div class="top">Make Do &amp; Measure</div>${tape(W)}
   <div style="padding:40px 56px 0;display:flex;flex-direction:column;flex:1">
    <div><span class="pill">Free ${craftOf(key)} tool</span></div><h1>${h}</h1><p class="sub">${sub}</p>
-   <div style="flex:1;display:flex;align-items:center"><div class="card" style="width:100%">${exBlock(ex||[])}<div class="big"${big.length>16?' style="font-size:68px"':''}>${big}</div><p class="note">${note}</p>${VIS[tool](inner)}</div></div>
+   <div style="flex:1;display:flex;align-items:center"><div class="card" style="width:100%">${exBlock(ex||[])}<div class="big"${big.length>16?' style="font-size:68px"':''}>${big}</div><p class="note">${note}</p>${VIS[tool](inner,key)}</div></div>
   </div><div class="foot">makedoandmeasure.co.uk<span>Try it free</span></div></div>`};
 const shareHTML=(key,[h,sub,big,note])=>{const tool=key.split('/')[1];
   return `${CSS}<style>h1{font-size:62px}.sub{font-size:28px;margin-top:14px}.big{font-size:46px}.note{font-size:24px;margin:8px 0 18px}.bar{grid-template-columns:170px 1fr auto;font-size:20px}.bar b{font-size:20px}.track{height:26px}.terms{font-size:24px}.card{padding:26px 28px;box-shadow:10px 10px 0 ${PINK};border-width:4px}.pill{font-size:18px;padding:10px 16px}</style>
   <div class="pg" style="width:1200px;height:630px"><div class="top" style="font-size:30px;padding:20px 48px">Make Do &amp; Measure</div>${tape(1200,44)}
   <div style="display:grid;grid-template-columns:1fr 500px;gap:44px;padding:24px 48px;flex:1;align-items:center">
    <div><span class="pill">Free ${craftOf(key)} tool</span><h1 style="margin-top:20px">${h}</h1><p class="sub">${sub}</p></div>
-   <div class="card"><div class="big"${big.length>16?' style="font-size:68px"':''}>${big}</div><p class="note">${note}</p>${['increase-decrease-evenly','stripes','needle-sizes','hook-sizes','name-chart'].includes(tool)?'':VIS[tool](440)}</div></div>
+   <div class="card"><div class="big"${big.length>16?' style="font-size:68px"':''}>${big}</div><p class="note">${note}</p>${['increase-decrease-evenly','stripes','needle-sizes','hook-sizes','name-chart','row-counter','yarn-weights'].includes(tool)?'':VIS[tool](440,key)}</div></div>
   <div class="foot" style="padding:16px 48px;font-size:26px;border-top-width:10px">makedoandmeasure.co.uk<span style="font-size:24px">Free tools for knitters and crocheters</span></div></div>`};
 // home and craft hub share images
 const hubHTML=(label,sub)=>`${CSS}<div class="pg" style="width:1200px;height:630px"><div class="top" style="font-size:30px;padding:20px 48px">Make Do &amp; Measure</div>${tape(1200,44)}
@@ -111,8 +113,10 @@ const stripePin=(name,cols,widths,title,sub)=>`${CSS}<div class="pg" style="widt
  const shot=async(html,w,h,file)=>{await p.setViewportSize({width:w,height:h});await p.setContent(`<!doctype html><html><body>${html}</body></html>`,{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);
    const fb=await p.evaluate(()=>{const f=document.querySelector('.foot');return f?f.getBoundingClientRect().bottom:0});if(fb>h+1)console.log('OVERFLOW',file,fb);
    fs.mkdirSync(path.dirname(file),{recursive:true});await p.screenshot({path:file,clip:{x:0,y:0,width:w,height:h}});console.log(file)};
- for(const [k,v] of Object.entries(PINS)){const n=k.replace('/','-');
+ const only=process.argv.slice(2);  // e.g. node src/pins/make.js crochet/enough-yarn: just those pins, no hub or extra images
+ for(const [k,v] of Object.entries(PINS)){if(only.length&&!only.includes(k))continue;const n=k.replace('/','-');
    await shot(pinHTML(k,v),1000,1500,`${OUT}/pins/${n}.png`);await shot(shareHTML(k,v),1200,630,`${OUT}/assets/share/${n}.png`)}
+ if(only.length){await b.close();return}
  await shot(hubHTML('Free tools for knitters and crocheters','Quick sums, metric first, with UK and US side by side.'),1200,630,`${OUT}/assets/share/home.png`);
  await shot(hubHTML('Knitting tools','Enough yarn, tension, stripes, needle sizes and more.'),1200,630,`${OUT}/assets/share/knitting.png`);
  await shot(hubHTML('Crochet tools','UK and US terms, hook sizes, stripes, name charts and more.'),1200,630,`${OUT}/assets/share/crochet.png`);
