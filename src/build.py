@@ -65,6 +65,10 @@ TOOLS = {
    "Stripe generator for knitting, with a preview",
    "Pick colours and a style (even, Fibonacci or random) and get a stripe sequence with a preview and how much of each colour you need.",
    "Plan stripes, with a preview."),
+  ("temperature-blanket", "temperature", "Temperature blanket", "Temperature blanket planner",
+   "Temperature blanket planner for knitting: colours, yarn and size",
+   "Plan a knitted temperature blanket from real UK weather. Suggested temperature bands and colours for your town, balls of each colour, finished size and a daily list to tick off.",
+   "A stripe a day, coloured by the weather."),
   ("name-chart", "name-chart", "Name chart", None,
    "Name chart maker for colourwork knitting",
    "Type a name and get a two-colour chart for fair isle or intarsia, with the size at your tension and row-by-row instructions.",
@@ -107,6 +111,10 @@ TOOLS = {
    "Stripe generator for crochet, with a preview",
    "Pick colours and a style (even, Fibonacci or random) and get a stripe sequence with a preview and how much of each colour you need.",
    "Plan stripes, with a preview."),
+  ("temperature-blanket", "temperature", "Temperature blanket", "Temperature blanket planner",
+   "Temperature blanket planner for crochet: colours, yarn and size",
+   "Plan a crochet temperature blanket from real UK weather. Suggested temperature bands and colours for your town, balls of each colour, finished size and a daily list to tick off.",
+   "A stripe a day, coloured by the weather."),
   ("name-chart", "name-chart", "Name chart", None,
    "Name chart maker for tapestry crochet",
    "Type a name and get a two-colour chart for tapestry crochet or cross-stitch, with row-by-row instructions.",
@@ -128,7 +136,7 @@ TOOLS = {
 # Tools are grouped on the home and craft pages, in this order. A group shows only if the craft has tools in it.
 GROUPS = [("Yarn", {"enough-yarn", "yarn-swap", "cast-on-tail"}),
           ("Pattern maths", {"tension-converter", "increase-decrease-evenly", "row-counter"}),
-          ("Colour & charts", {"stripes", "name-chart"}),
+          ("Colour & charts", {"stripes", "temperature-blanket", "name-chart"}),
           ("Sizes & terms", {"needle-sizes", "uk-us-terms", "hook-sizes", "uk-us-converter", "yarn-weights"})]
 CRAFT = {"knit": ("knitting", "Knitting", "Knitting tools", "Quick sums for knitters."),
          "crochet": ("crochet", "Crochet", "Crochet tools", "Stitch names, hooks and sums for crocheters.")}
@@ -136,6 +144,11 @@ CRAFT = {"knit": ("knitting", "Knitting", "Knitting tools", "Quick sums for knit
 SECTIONS = {m.group(1): m.group(0) for m in re.finditer(r'  <section class="tool[^"]*" id="([^"]+)">.*?</section>', (HERE / "tools.html").read_text(), re.S)}
 
 e = lambda s: html.escape(s, quote=True)
+# The temperature blanket planner's list of places. Their saved temperatures come from src/weather/fetch.py.
+WEATHER = json.loads((HERE / "weather/places.json").read_text())
+SECTIONS["temperature"] = SECTIONS["temperature"].replace("{{places}}", "".join(
+    f'<optgroup label="{e(region)}">' + "".join(f'<option value="{slug}">{e(name)}</option>' for slug, name, *_ in places) + "</optgroup>"
+    for region, places in WEATHER.items()))
 # A short fingerprint of the style sheet and script goes on their links, so browsers fetch the new copy after every change
 # instead of pairing new pages with an old, cached style sheet.
 import hashlib
@@ -343,7 +356,7 @@ CROCHET_WORDS = {
 for craft, tools in TOOLS.items():
     folder, name, label, sub = CRAFT[craft]
     for slug, sec, tab, heading, title, desc, blurb in tools:
-        sample = "" if sec in ("counter", "weights") else '  <p class="sample">Example numbers are filled in so you can see each tool working. Change them to yours.</p>\n\n'
+        sample = "" if sec in ("counter", "weights", "temperature") else '  <p class="sample">Example numbers are filled in so you can see each tool working. Change them to yours.</p>\n\n'
         body = sample + SECTIONS[sec]
         if craft == "crochet":
             for old, new in CROCHET_WORDS.get(sec, []):

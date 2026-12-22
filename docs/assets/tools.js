@@ -319,6 +319,197 @@ bind(['s-w','s-len','s-rt','s-min','s-max','s-nrows'],stripes);seg('s-by','sby',
 seg('s-mode','smode','even',stripes);seg('s-even','seven','yes',stripes);
 new ResizeObserver(stripes).observe($('s-fig'))}
 
+/* temperature blanket planner ("Starting now": plans the coming year from past weather) */
+if($('temperature')){
+const DAYMS=864e5,iso=d=>d.toISOString().slice(0,10),day=s=>new Date(s+'T00:00Z'),addD=(d,n)=>new Date(+d+n*DAYMS),addY=(d,n)=>{const m=d.getUTCMonth(),x=new Date(Date.UTC(d.getUTCFullYear()+n,m,d.getUTCDate()));return x.getUTCMonth()==m?x:new Date(Date.UTC(d.getUTCFullYear()+n,m+1,1))};
+const when=(d,o)=>d.toLocaleDateString('en-GB',{timeZone:'UTC',...o}),long=d=>when(d,{day:'numeric',month:'long',year:'numeric'});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FILES=new URL('weather/',document.querySelector('script[src*="assets/tools.js"]').src);
+// Palettes run coldest to hottest. With fewer than 12 colours, evenly spaced ones are picked.
+const PALS={
+ rainbow:['Rainbow',['Plum','#4B2A63'],['Navy','#263A78'],['Royal blue','#2F62B5'],['Sky','#5AA5DC'],['Lagoon','#2A9C9C'],['Green','#3F9A57'],['Lime','#9CC24A'],['Yellow','#F5D547'],['Marigold','#F2A93B'],['Orange','#E9762F'],['Red','#CF3A34'],['Berry','#8C1F3F']],
+ seaside:['Seaside',['Midnight','#1B2A41'],['Harbour','#28527A'],['Denim','#4A7FA8'],['Sea','#6FB1C4'],['Seafoam','#A9D6CF'],['Shell','#F0E9DA'],['Sand','#E6CFA0'],['Straw','#E9B872'],['Apricot','#EE9B6A'],['Coral','#E8735C'],['Lobster','#C94B45'],['Rust','#8F3330']],
+ moorland:['Moorland',['Peat','#33303B'],['Slate','#51607A'],['Heather','#80719E'],['Thistle','#B096BC'],['Mist','#C9CDD0'],['Lichen','#B4BF9A'],['Moss','#7F8F52'],['Bracken','#B28A3E'],['Gorse','#E3B73C'],['Fox','#C96F33'],['Rowan berry','#AD3D2F'],['Bramble','#662236']],
+ sherbet:['Sherbet',['Grape','#7C6BB0'],['Lavender','#A99BD6'],['Bluebell','#86A8E0'],['Ice','#A8D8EA'],['Mint','#A4DCC1'],['Apple','#C9E59B'],['Lemon','#FBEB8B'],['Honey','#F9CF6B'],['Peach','#F8B28B'],['Pink','#FF8FA8'],['Raspberry','#E45B82'],['Cherry','#B93763']]};
+const paint=(id,n)=>Array.from({length:n},(_,i)=>PALS[id][1+Math.round(i*11/(n-1))].slice());
+// [name, metres in a typical 100 g ball]
+const WT={'4ply':['4 ply (fingering)',400],dk:['DK (light worsted)',295],aran:['Aran (worsted)',190],chunky:['Chunky (bulky)',140],superchunky:['Super chunky (super bulky)',80]},WTK=Object.keys(WT);
+// Each stitch: name, yarn in a row as a multiple of the row's width, then typical stitches and rows per 10 cm for each weight above.
+// The multiples are rounded up a little from published swatch tests; people can put in their own measurement instead.
+const ST=CRO?{dc:['Double crochet (US single crochet)',7.5,[22,25],[17,20],[14,16],[11,13],[8,9]],htr:['Half treble (US half double)',9.5,[21,17],[16,13],[14,11],[11,9],[8,6]],tr:['Treble (US double crochet)',12,[21,11],[16,9],[14,7.5],[10,6],[8,4]]}
+ :{garter:['Garter stitch',4,[26,52],[21,42],[17,34],[14,28],[9,18]],stocking:['Stocking stitch',4,[28,36],[22,30],[18,24],[14,20],[9,12]]};
+const TAIL=.15,SPARE=.1,LONG=210,K=k=>k+'-'+(CRO?'c':'k');                    // 15 cm of yarn at each end, 10% spare; K() keeps knit and crochet choices apart
+$('tb-stitch').innerHTML=Object.entries(ST).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
+$('tb-weight').innerHTML=WTK.map(k=>`<option value="${k}">${WT[k][0]}</option>`).join('');
+
+/* what's been chosen */
+const T=S.tb=S.tb||{};
+let LOG={};try{LOG=JSON.parse(localStorage.getItem('mdm-tb-days')||'{}')}catch(e){}              // {'2027-01-01':[temperature in C or null, ticked]}
+const saveLog=()=>{try{localStorage.setItem('mdm-tb-days',JSON.stringify(LOG))}catch(e){}};
+if(!Array.isArray(T.cols)||T.cols.length<6||T.cols.length>12){T.pal='rainbow';T.cols=paint('rainbow',8)}
+const now=new Date(),today=iso(new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())));
+{const t=day(today),jan=new Date(Date.UTC(t.getUTCFullYear()+1,0,1)),next=new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth()+1,1));
+$('tb-start').value=/^\d{4}-\d\d-\d\d$/.test(T.start||'')?T.start:iso(jan-t<62*DAYMS?jan:next)}
+$('tb-place').value=T.place||'london';if(!$('tb-place').value)$('tb-place').value='london';
+$('tb-width').value=T.width||120;$('tb-meas').value=T[K('meas')]||'';
+$('tb-stitch').value=T[K('stitch')]||Object.keys(ST)[0];$('tb-weight').value=T.weight||'dk';$('tb-rpd').value=T[K('rpd')]||(CRO?1:2);
+const typical=(st,w)=>ST[st][2+WTK.indexOf(w)];
+const fillTension=()=>{const t=typical($('tb-stitch').value,$('tb-weight').value);$('tb-sts').value=T[K('sts')]||t[0];$('tb-rows').value=T[K('rows')]||t[1]};
+const fillBall=()=>{$('tb-ball').value=T.ball||Math.round(WT[$('tb-weight').value][1]/(S.tbballu=='yd'?.9144:1))};
+fillTension();fillBall();
+
+/* temperatures are kept in C, and only shown in F */
+const F=()=>S.tbunit=='f',shown=c=>+(F()?c*9/5+32:c).toFixed(1),toC=v=>F()?(v-32)*5/9:v,deg=()=>F()?'°F':'°C',num=v=>String(v).replace('-','−');
+const bandOf=t=>{let i=0;while(i<T.cuts.length&&t>=T.cuts[i]-1e-6)i++;return i};
+const range=i=>{const c=T.cuts,lo=i&&shown(c[i-1]),hi=i<c.length&&shown(c[i]);
+  return i==0?`below ${num(hi)}${deg()}`:i==c.length?`${num(lo)}${deg()} and over`:`${num(lo)} to ${num(+(hi-.1).toFixed(1))}${deg()}`};
+
+let W=null,WK='',plan=null;
+/* past years: each one is the same 12 months as the blanket, some years back */
+const years=()=>{const st=day($('tb-start').value),end=addY(st,1),D=Math.round((end-st)/DAYMS),first=day(W.start),list=W[S.tbwhat||'max'],out=[];
+  for(let k=1;k<60;k++){const a=addY(st,-k),z=addY(st,1-k),i=Math.round((a-first)/DAYMS),j=Math.round((z-first)/DAYMS);
+    if(i<0)break;if(j>list.length)continue;
+    out.push({a,z,days:list.slice(i,j).map(v=>v==null?null:v/10)})}
+  return{st,end,D,past:out}};
+/* suggested bands: even steps, in whole or half degrees, across all but the rarest 2% of days at each end */
+const suggest=Y=>{const n=T.cols.length,v=Y.past.flatMap(y=>y.days).filter(x=>x!=null).map(shown).sort((a,b)=>a-b);if(!v.length)return;
+  const q=p=>v[Math.round(p*(v.length-1))],lo=q(.02),hi=q(.98),raw=(hi-lo)/n,step=Math.max(.5,raw<2.25?Math.round(raw*2)/2:Math.round(raw)),r=step%1?.5:1;
+  const c0=Math.round(((lo+hi)/2-step*(n-2)/2)/r)*r;T.cuts=Array.from({length:n-1},(_,i)=>toC(c0+i*step));T.own=0};
+const tally=days=>{const n=T.cols.map(()=>0),runs=T.cols.map(()=>0);let prev=-1,ok=0;
+  days.forEach(t=>{if(t==null){prev=-1;return}const b=bandOf(t);n[b]++;ok++;if(b!=prev)runs[b]++;prev=b});return{n,runs,ok}};
+/* whole days that still add up to the year */
+const whole=(x,total)=>{const f=x.map(Math.floor);let left=total-f.reduce((a,b)=>a+b,0);x.map((v,i)=>[v-f[i],i]).sort((a,b)=>b[0]-a[0]).forEach(([,i])=>{if(left-->0)f[i]++});return f};
+
+/* colours and bands */
+const drawPals=()=>{$('tb-pals').innerHTML=Object.entries(PALS).map(([k,p])=>`<button type="button" data-p="${k}" aria-pressed="${T.pal==k}"><span>${paint(k,T.cols.length).map(c=>`<i style="background:${c[1]}"></i>`).join('')}</span>${p[0]}</button>`).join('')};
+const drawBands=()=>{$('tb-bands').innerHTML=`<div class="tb-band head" aria-hidden="true"><span></span><span>Colour name</span><span>From ${deg()}</span></div>`+T.cols.map((c,i)=>`<div class="tb-band"><input type="color" data-c="${i}" value="${c[1]}" aria-label="Colour ${i+1}"><input type="text" data-n="${i}" maxlength="24" value="${esc(c[0])}" aria-label="Name of colour ${i+1}">${i?`<input type="number" step="any" data-t="${i-1}" value="${shown(T.cuts[i-1])}" aria-label="${esc(c[0])} starts at, ${deg()}">`:`<span class="lo">anything colder</span>`}</div>`).join('');
+  $('tb-add').disabled=T.cols.length>=12;$('tb-del').disabled=T.cols.length<=6;$('tb-err').hidden=true;$('tb-reset').hidden=!T.own;drawPals()};
+
+const kFor=st=>{const m=+$('tb-meas').value;return m>0?m/10:ST[st][1]};
+const draw=()=>{if(!W)return;
+  const Y=years();
+  if(!Y.past.length){$('tb-big').textContent='No past weather for that date yet';return}
+  const best=(T.cuts&&T.cuts.length==T.cols.length-1);if(!best||!T.own)suggest(Y);
+  drawBands();sums(Y)};
+const refresh=()=>{if(W)sums(years())};
+
+function sums(Y){
+  const width=+$('tb-width').value||0,rpd=+$('tb-rpd').value,rt=+$('tb-rows').value||0,sts=+$('tb-sts').value||0,ball=(+$('tb-ball').value||0)*(S.tbballu=='yd'?.9144:1),st=$('tb-stitch').value,k=kFor(st);
+  const each=Y.past.map(y=>tally(y.days)),avg=key=>T.cols.map((_,i)=>each.reduce((a,t)=>a+(t.ok?t[key][i]/t.ok*Y.D:0),0)/each.filter(t=>t.ok).length);
+  const days=whole(avg('n'),Y.D),runs=avg('runs').map((r,i)=>days[i]?Math.max(1,Math.round(r)):0),missing=Y.past.reduce((a,y)=>a+y.days.filter(d=>d==null).length,0);
+  const row=width*k/100,yarnFor=(d,r)=>(d*rpd*row+r*TAIL*2)*(1+SPARE),balls=m=>m>0&&ball>0?Math.ceil(m/ball-1e-9):0;
+  const L=T.cols.map((c,i)=>{const m=yarnFor(days[i],runs[i]),per=each.map(t=>t.ok?t.n[i]/t.ok*Y.D:0),most=Math.max(...per),j=per.indexOf(most);
+    return{c,i,d:days[i],r:runs[i],m,b:balls(m),lo:Math.round(Math.min(...per)),hi:Math.round(most),bmax:Math.max(balls(m),balls(yarnFor(most,each[j].runs[i])))}});
+  const total=L.reduce((a,x)=>a+x.m,0),nb=L.reduce((a,x)=>a+x.b,0),R=Y.D*rpd,len=rt>0?R/rt*10:0,ok=width>0&&rt>0&&ball>0;
+  plan={Y,L,len,width,rpd,R,sts:Math.round(width*sts/10)};
+  $('tb-bandnote').textContent=(T.own?'These are your own temperatures. ':`Suggested from ${Y.past.length} years of past weather in ${W.place}, so every colour should get used. `)+'Change any number, name or colour.';
+
+  /* yarn and size */
+  $('tb-big').textContent=ok?`About ${plural(nb,'ball')}`:'Add your width, rows and ball length';
+  $('tb-sub').innerHTML=ok?`<b class="hl">${fmt(total)} m</b> in ${T.cols.length} colours, for a blanket about <b>${Math.round(width)} × ${Math.round(len)} cm</b>. ${CRO?'Work':'Cast on'} about ${plan.sts} stitches and ${CRO?'crochet':'knit'} ${plural(R,'row')}.`:'Then the yarn and finished size appear here.';
+  $('tb-yarn').innerHTML=L.map(x=>`<li><i style="background:${x.c[1]}"></i><b>${esc(x.c[0])}</b><span class="num">${plural(x.b,'ball')}</span><small>${range(x.i).replace(/^b/,'B')}. ${x.d?`About ${plural(x.d,'day')}, ${plural(x.d*rpd,'row')}, ${fmt(x.m)} m.`:'Hardly ever this temperature.'} Past years had ${x.lo==x.hi?x.lo:`${x.lo} to ${x.hi}`} days${x.bmax>x.b?`, so you might need ${x.bmax}`:''}.</small></li>`).join('');
+  const yr=y=>y.a.getUTCMonth()||y.a.getUTCDate()>1?`${y.a.getUTCFullYear()} to ${y.z.getUTCFullYear()}`:y.a.getUTCFullYear();
+  $('tb-note').innerHTML=`An estimate, not a forecast: it's the average of ${Y.past.length} past years in ${esc(W.place)} (${Y.past.at(-1).a.getUTCFullYear()} to ${addD(Y.past[0].z,-1).getUTCFullYear()}), and next year's weather will differ. Buy the middle colours first and top up the hottest and coldest as you need them. A border isn't included.${missing?` ${plural(missing,'day')} had no figure and ${missing==1?'was':'were'} left out.`:''} Weather data: <a href="https://power.larc.nasa.gov/" target="_blank" rel="noopener">NASA POWER</a>, for an area about 50 km across, so your garden may differ by a degree or two.`;
+  const x=L.reduce((a,b)=>b.d>a.d?b:a),n1=v=>v.toLocaleString('en-GB',{maximumFractionDigits:1});
+  $('tb-sums').innerHTML=ok?[`<b>${esc(x.c[0])}</b> is for ${range(x.i)}. In an average year that's ${x.d} days. ${x.d} days × ${plural(rpd,'row')} = <b>${x.d*rpd} rows</b>.`,
+    `One row takes about ${n1(k)} times the blanket's width in yarn${+$('tb-meas').value>0?', from your own measurement':''}. ${width} cm × ${n1(k)} = ${n1(width*k)} cm, or <b>${n1(row)} m a row</b>.`,
+    `${x.d*rpd} rows × ${n1(row)} m = <b>${fmt(x.d*rpd*row)} m</b>.`,
+    `Ends to weave in: you'd join this colour about ${plural(x.r,'time')}, with 15 cm at each end. ${x.r} × 30 cm = <b>${n1(x.r*.3)} m</b>.`,
+    `Add 10% spare: ${fmt(x.d*rpd*row+x.r*.3)} m becomes <b>${fmt(x.m)} m</b>.`,
+    `${fmt(x.m)} m ÷ ${n1(ball)} m a ball = ${(x.m/ball).toFixed(2)}, so <b>${plural(x.b,'ball')}</b>.`,
+    `Length: ${Y.D} days × ${plural(rpd,'row')} = ${R} rows. ${R} ÷ ${n1(rt)} rows per 10 cm × 10 = <b>${Math.round(len)} cm</b>.`].map(l=>`<li>${l}</li>`).join(''):'';
+
+  /* too big? */
+  const fixes=[];
+  if(ok&&len>LONG){const f=(l,label,set)=>{if(l<=LONG-10&&l>=90)fixes.push([label+` (${Math.round(l)} cm)`,set,l])},w=WTK.indexOf($('tb-weight').value);
+    for(let r=rpd-1;r>0;r--)f(Y.D*r/rt*10,plural(r,'row')+' a day',{rpd:r});
+    Object.keys(ST).forEach(s=>{if(s!=st)f(R/typical(s,WTK[w])[1]*10,ST[s][0].split(' (')[0],{stitch:s})});
+    for(let i=w-1;i>=0;i--)f(R/typical(st,WTK[i])[1]*10,WT[WTK[i]][0].split(' (')[0]+' yarn',{weight:WTK[i]});
+    if(!fixes.length&&rpd>1)Object.keys(ST).forEach(s=>WTK.slice(0,w+1).forEach(q=>{const l=Y.D/typical(s,q)[1]*10;f(l,`1 row a day, ${ST[s][0].split(' (')[0].toLowerCase()}, ${WT[q][0].split(' (')[0]}`,{rpd:1,stitch:s,weight:q})}))}
+  const wide=ok&&width>220;
+  $('tb-warn').hidden=!(ok&&(len>LONG||wide));
+  if(!$('tb-warn').hidden){$('tb-warn').innerHTML=(len>LONG?`<p><b>This will be enormous.</b> ${(len/100).toFixed(1)} m is longer than a double bed. ${fixes.length?'To shorten it, try:':'Try thinner yarn, or make two blankets of six months each.'}</p><div>${fixes.slice(0,3).map((f,i)=>`<button class="copy" type="button" data-fix="${i}">${f[0]}</button>`).join('')}</div>`:'')+(wide?`<p style="margin:${len>LONG?'12px':0} 0 0"><b>${(width/100).toFixed(1)} m is very wide.</b> Most throws are 100 to 150 cm across.</p>`:'');
+    $('tb-warn').querySelectorAll('[data-fix]').forEach(b=>b.addEventListener('click',()=>{const s=fixes[b.dataset.fix][1];
+      if(s.rpd){$('tb-rpd').value=s.rpd;T[K('rpd')]=String(s.rpd)}
+      if(s.stitch){$('tb-stitch').value=s.stitch;T[K('stitch')]=s.stitch}
+      if(s.weight){$('tb-weight').value=s.weight;T.weight=s.weight;T.ball=0;fillBall()}
+      if(s.stitch||s.weight){T[K('sts')]=T[K('rows')]=0;fillTension()}
+      save();refresh()}))}
+
+  /* picture */
+  const pick=$('tb-year'),was=pick.value;pick.innerHTML=Y.past.map(y=>`<option value="${y.a.getUTCFullYear()}">${yr(y)}</option>`).join('');pick.value=was;if(!pick.value)pick.selectedIndex=0;
+  picture();drawDays()}
+
+function picture(){const{Y,len,width}=plan,any=Object.keys(LOG).some(d=>LOG[d][0]!=null&&d>=iso(Y.st)&&d<iso(Y.end)),mine=any&&S.tbview=='mine';
+  $('tb-view-f').hidden=!any;$('tb-year-f').hidden=mine;$('tb-pich').textContent=mine?'Your blanket so far':'What it could look like';$('tb-tag').textContent=mine?'Real days':'Example';
+  const y=Y.past[$('tb-year').selectedIndex],from=mine?Y.st:y.a,list=mine?Array.from({length:Y.D},(_,i)=>(LOG[iso(addD(Y.st,i))]||[null])[0]):y.days,n=list.length;
+  const lab=36,room=($('tb-fig').clientWidth||300)-lab,ratio=len>0&&width>0?len/width:1.4,H0=Math.min(560,room*ratio),w=H0/ratio>room?room:H0/ratio,H=w*ratio,h=H/n,svg=$('tb-svg');
+  let o=`<rect x="${lab}" width="${w}" height="${H}" fill="var(--soft)"/>`,i=0;
+  while(i<n){let j=i+1;const b=list[i]==null?-1:bandOf(list[i]);while(j<n&&(list[j]==null?-1:bandOf(list[j]))==b)j++;
+    if(b>=0)o+=`<rect x="${lab}" y="${(H-j*h).toFixed(2)}" width="${w}" height="${((j-i)*h+(j<n&&list[j]==null?0:.35)).toFixed(2)}" fill="${T.cols[b][1]}"/>`;i=j}
+  for(i=0;i<n;i++){const d=addD(from,i);if(d.getUTCDate()==1&&i*h<H-8)o+=`<text x="${lab-6}" y="${(H-i*h).toFixed(1)}" text-anchor="end">${when(d,{month:'short'})}</text>`}
+  svg.setAttribute('viewBox',`0 -4 ${w+lab} ${H+8}`);svg.setAttribute('width',w+lab);svg.setAttribute('height',H+8);svg.innerHTML=o;
+  svg.setAttribute('aria-label',mine?'Your blanket so far, first day at the bottom':'Example blanket, first day at the bottom');
+  const gaps=list.filter(t=>t==null).length;
+  $('tb-picnote').textContent=mine?`Only the days you've filled in. The first day is at the bottom.`:`This is real weather from ${long(from)} to ${long(addD(y.z,-1))} in ${W.place}. Yours will come out differently. The first day is at the bottom.${gaps?` ${plural(gaps,'day')} with no figure ${gaps==1?'is':'are'} left blank.`:''}`}
+
+/* day by day */
+const cell=d=>{const e=LOG[d],t=e&&e[0];if(t==null)return'<span class="hint">no temperature yet</span>';const c=T.cols[bandOf(t)];return`<i class="chip" style="background:${c[1]}"></i>${esc(c[0])}`};
+const progress=()=>{const{Y}=plan;let done=0,behind=0;for(let i=0;i<Y.D;i++){const d=iso(addD(Y.st,i));if(LOG[d]&&LOG[d][1])done++;else if(d<today)behind++}
+  $('tb-prog').textContent=`${done} of ${Y.D} days worked`+(behind?`, ${behind} to catch up`:'');$('tb-prog-b').style.width=done/Y.D*100+'%'};
+const months=()=>{const{Y}=plan,out=[];for(let i=0;i<Y.D;i++){const d=addD(Y.st,i),k=iso(d).slice(0,7);if(!out.length||out.at(-1).k!=k)out.push({k,name:when(d,{month:'long',year:'numeric'}),d:[]});out.at(-1).d.push([d,i])}return out};
+const count=m=>`${m.d.filter(([d])=>(LOG[iso(d)]||[])[1]).length} of ${m.d.length}`;
+let MS=[];
+const fillMonth=el=>{const m=MS[el.dataset.m],r=plan.rpd;el.querySelector('div').innerHTML=m.d.map(([d,i])=>{const k=iso(d),e=LOG[k]||[null,0],nm=when(d,{weekday:'long',day:'numeric',month:'long'});
+  return`<div class="tb-day${k==today?' now':''}" data-d="${k}"><input type="checkbox"${e[1]?' checked':''} aria-label="${nm} worked"><span>${when(d,{weekday:'short',day:'numeric'})}<br><span class="hint">${r==1?`row ${i+1}`:`${i*r+1}–${i*r+r}`}</span></span><input type="number" step="any" placeholder="${deg()}" value="${e[0]==null?'':shown(e[0])}" aria-label="Temperature on ${nm}, ${deg()}"><span class="c">${cell(k)}</span></div>`}).join('')};
+function drawDays(){const open=[...$('tb-days').querySelectorAll('details[open]')].map(d=>d.dataset.k);MS=months();
+  const show=open.length?open:[MS.some(m=>m.k==today.slice(0,7))?today.slice(0,7):''];
+  $('tb-days').innerHTML=MS.map((m,i)=>`<details class="tb-month" data-m="${i}" data-k="${m.k}"${show.includes(m.k)?' open':''}><summary><b>${m.name}</b><span>${count(m)}</span></summary><div></div></details>`).join('');
+  $('tb-days').querySelectorAll('details').forEach(el=>{if(el.open)fillMonth(el);el.addEventListener('toggle',()=>{if(el.open&&!el.querySelector('.tb-day'))fillMonth(el)})});progress()}
+$('tb-days').addEventListener('input',e=>{const r=e.target.closest('.tb-day');if(!r)return;const d=r.dataset.d,x=LOG[d]||[null,0];
+  if(e.target.type=='checkbox')x[1]=e.target.checked?1:0;
+  else{const v=e.target.value.trim();x[0]=v===''||isNaN(v)?null:+toC(+v).toFixed(4)}
+  if(x[0]==null&&!x[1])delete LOG[d];else LOG[d]=x;saveLog();r.querySelector('.c').innerHTML=cell(d);
+  const m=r.closest('details');m.querySelector('summary span').textContent=count(MS[m.dataset.m]);progress();picture()});
+
+/* printable plan */
+const printout=()=>{if(!plan)return;const{Y,L,len,width,rpd,R,sts}=plan;
+  $('tb-print').innerHTML=`<h1>My temperature blanket</h1><p>${esc(W.place)}, daily ${{max:'high',min:'low',avg:'average'}[S.tbwhat||'max']}, ${long(Y.st)} to ${long(addD(Y.end,-1))}. ${plural(rpd,'row')} a day, ${sts} stitches, about ${Math.round(width)} × ${Math.round(len)} cm. Yarn figures are estimates from past weather.</p>
+  <table><thead><tr><th></th><th>Colour</th><th>Temperature</th><th>Rows</th><th>Metres</th><th>Balls</th></tr></thead><tbody>${L.map(x=>`<tr><td><i class="chip" style="background:${x.c[1]}"></i></td><td>${esc(x.c[0])}</td><td>${range(x.i)}</td><td>${x.d*rpd}</td><td>${fmt(x.m)}</td><td>${x.b}</td></tr>`).join('')}</tbody></table>
+  <div class="days">${months().map(m=>`<h2>${m.name}</h2>`+m.d.map(([d])=>{const e=LOG[iso(d)]||[null,0],c=e[0]==null?null:T.cols[bandOf(e[0])];return`<div${e[1]?' class="x"':''}><b>${when(d,{weekday:'short',day:'numeric'})}</b><i>${c?esc(c[0]):''}</i><span>${c?num(shown(e[0])):'____'}${deg()}</span></div>`}).join('')).join('')}</div><p>Make Do &amp; Measure, makedoandmeasure.co.uk. Weather data: NASA POWER.</p>`};
+addEventListener('beforeprint',printout);
+$('tb-print-b').addEventListener('click',()=>{printout();print()});
+
+/* choices */
+const load=()=>{const p=$('tb-place').value;WK=p;$('tb-big').textContent='Fetching past weather…';
+  fetch(new URL(p+'.json',FILES)).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{if(WK==p){W=j;draw()}}).catch(()=>{if(WK==p){W=null;plan=null;$('tb-big').textContent='Couldn\'t load the weather';$('tb-sub').textContent='Check your connection, then pick your place again.'}})};
+const on=(id,ev,fn)=>$(id).addEventListener(ev,()=>{fn($(id).value);save()});
+on('tb-place','change',v=>{T.place=v;load()});
+on('tb-start','change',v=>{if(!/^(19|20)\d\d-/.test(v))return;T.start=v;draw()});
+on('tb-year','change',picture);
+on('tb-stitch','change',v=>{T[K('stitch')]=v;T[K('sts')]=T[K('rows')]=0;fillTension();refresh()});
+on('tb-weight','change',v=>{T.weight=v;T.ball=0;T['sts-k']=T['rows-k']=T['sts-c']=T['rows-c']=0;fillTension();fillBall();refresh()});
+on('tb-rpd','change',v=>{T[K('rpd')]=v;refresh()});
+[['tb-width','width'],['tb-ball','ball'],['tb-sts',K('sts')],['tb-rows',K('rows')],['tb-meas',K('meas')]].forEach(([id,k])=>on(id,'input',v=>{T[k]=v;refresh()}));
+seg('tb-what','tbwhat','max',()=>{if(W){T.own=0;draw()}});
+seg('tb-unit','tbunit','c',()=>{if(W)draw()});
+seg('tb-ballu','tbballu','m',()=>{if(W){fillBall();refresh()}});
+seg('tb-view','tbview','past',()=>{if(plan)picture()});
+// knit and crochet are separate pages, so this switch goes to the other one; choices carry over
+$('tb-craft').querySelectorAll('button').forEach(b=>{const here=b.dataset.v==(CRO?'crochet':'knit');b.setAttribute('aria-pressed',here);if(!here)b.addEventListener('click',()=>{location.href=`../../${CRO?'knitting':'crochet'}/temperature-blanket/`})});
+$('tb-pals').addEventListener('click',e=>{const b=e.target.closest('button');if(b){T.pal=b.dataset.p;T.cols=paint(T.pal,T.cols.length);save();draw()}});
+const resize=n=>{if(PALS[T.pal])T.cols=paint(T.pal,n);else if(n>T.cols.length)T.cols.push(['New colour','#888888']);else T.cols.pop();T.own=0;save();draw()};
+$('tb-add').addEventListener('click',()=>resize(T.cols.length+1));
+$('tb-del').addEventListener('click',()=>resize(T.cols.length-1));
+$('tb-reset').addEventListener('click',()=>{T.own=0;save();draw()});
+$('tb-bands').addEventListener('input',e=>{const t=e.target,d=t.dataset;
+  if(d.c!=null){T.cols[d.c][1]=t.value;T.pal='';drawPals()}
+  else if(d.n!=null){T.cols[d.n][0]=t.value||'Colour '+(+d.n+1);T.pal='';drawPals()}
+  else{const v=[...$('tb-bands').querySelectorAll('[data-t]')].map(x=>x.value===''?NaN:+x.value),bad=v.some((x,i)=>isNaN(x)||(i&&x<=v[i-1]));$('tb-err').hidden=!bad;if(bad)return;T.cuts=v.map(toC);T.own=1;$('tb-reset').hidden=false}
+  save();refresh()});
+let lastW=0;new ResizeObserver(()=>{const w=$('tb-fig').clientWidth;if(plan&&w!=lastW){lastW=w;picture()}}).observe($('tb-fig'));
+load()}
+
 /* suggest a tool / feedback */
 /* Web3Forms access key. Empty = nothing is sent. */
 const FB_KEY='754cda16-0b06-46ad-8407-986f66534c06';

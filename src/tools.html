@@ -92,7 +92,7 @@
       <div class="row2">
         <div class="field"><label for="g-ps">Pattern stitches <span class="hint">per 10 cm</span></label><input id="g-ps" type="number" inputmode="decimal" min="1" step="0.5" value="22"></div>
         <div class="field"><label for="g-pr">Pattern rows <span class="hint">per 10 cm</span></label><input id="g-pr" type="number" inputmode="decimal" min="1" step="0.5" value="30"></div>
-        <div class="field"><label for="g-ys">Your stitches <span class="hint">per 10 cm</span></label><input id="g-ys" type="number" inputmode="decimal" min="1" step="0.5" value="20"></div>
+        <div class="field"><label for="g-ys">Stitches <span class="hint">per 10 cm</span></label><input id="g-ys" type="number" inputmode="decimal" min="1" step="0.5" value="20"></div>
         <div class="field"><label for="g-yr">Your rows <span class="hint">per 10 cm</span></label><input id="g-yr" type="number" inputmode="decimal" min="1" step="0.5" value="28"></div>
         <div class="field"><label for="g-cast">Pattern says cast on</label><input id="g-cast" type="number" inputmode="numeric" min="1" value="110"></div>
         <div class="field"><label for="g-rows">Pattern says work <span class="hint">rows</span></label><input id="g-rows" type="number" inputmode="numeric" min="0" value="120"></div>
@@ -244,7 +244,7 @@
       <div class="row2">
         <div class="field"><label for="m-bg">Background</label><input id="m-bg" type="color" value="#0E6E73"></div>
         <div class="field"><label for="m-fg">Letters</label><input id="m-fg" type="color" value="#F2C230"></div>
-        <div class="field"><label for="m-ts">Your stitches <span class="hint">per 10 cm</span></label><input id="m-ts" type="number" inputmode="decimal" min="1" value="22"></div>
+        <div class="field"><label for="m-ts">Stitches <span class="hint">per 10 cm</span></label><input id="m-ts" type="number" inputmode="decimal" min="1" value="22"></div>
         <div class="field"><label for="m-tr">Your rows <span class="hint">per 10 cm</span></label><input id="m-tr" type="number" inputmode="decimal" min="1" value="30"></div>
       </div>
     </div>
@@ -270,4 +270,70 @@
       <svg id="h-gauge" width="100%" height="220" aria-hidden="true"></svg>
       <p class="note">Drawn to scale against a 25 mm circle. US letters vary a little between brands, so the millimetre size is the one to trust.</p>
     </div>
+  </section>
+
+  <section class="tool tb" id="temperature">
+    <div class="tb-l">
+    <div class="panel tb-a">
+      <h2>Temperature blanket planner</h2>
+      <p>One stripe a day for a year, coloured by that day's temperature. Plan it before you start: colours, yarn and size, using past weather where you live.</p>
+      <div class="field"><label for="tb-place">Where's the weather from?</label><select id="tb-place">{{places}}</select></div>
+      <div class="field"><label for="tb-start">First day of the blanket</label><input id="tb-start" type="date"></div>
+      <div class="field"><label>Each day's temperature</label><div class="seg" id="tb-what"><button type="button" data-v="max" aria-pressed="true">high</button><button type="button" data-v="min" aria-pressed="false">low</button><button type="button" data-v="avg" aria-pressed="false">average</button></div></div>
+      <div class="field"><label>Shown in</label><div class="seg" id="tb-unit"><button type="button" data-v="c" aria-pressed="true">°C</button><button type="button" data-v="f" aria-pressed="false">°F</button></div></div>
+    </div>
+    <div class="panel tb-b">
+      <h3 class="sub-h">Colours and temperatures</h3>
+      <div class="tb-pals" id="tb-pals" role="group" aria-label="Ready-made palettes"></div>
+      <div class="tb-bands" id="tb-bands"></div>
+      <p class="fb-err" id="tb-err" role="alert" hidden>Each temperature needs to be higher than the one above it. The picture is using your last good set.</p>
+      <div class="s-acts"><button class="copy ghost" type="button" id="tb-add">Add a colour</button><button class="copy ghost" type="button" id="tb-del">Take one away</button><button class="copy ghost" type="button" id="tb-reset" hidden>Suggest temperatures again</button></div>
+      <p class="hint" id="tb-bandnote" style="margin:0"></p>
+    </div>
+    <div class="panel tb-c">
+      <h3 class="sub-h">Yarn and size</h3>
+      <div class="field"><label>Craft</label><div class="seg" id="tb-craft"><button type="button" data-v="knit" aria-pressed="true">knit</button><button type="button" data-v="crochet" aria-pressed="false">crochet</button></div></div>
+      <div class="field"><label for="tb-stitch">Stitch</label><select id="tb-stitch"></select></div>
+      <div class="field"><label for="tb-weight">Yarn weight</label><select id="tb-weight"></select></div>
+      <div class="row2">
+        <div class="field"><label for="tb-width">Width <span class="hint">cm</span></label><input id="tb-width" type="number" inputmode="decimal" min="10" value="120"></div>
+        <div class="field"><label for="tb-rpd">Rows a day</label><select id="tb-rpd"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="tb-sts">Stitches <span class="hint">per 10 cm</span></label><input id="tb-sts" type="number" inputmode="decimal" min="1"></div>
+        <div class="field"><label for="tb-rows">Rows <span class="hint">per 10 cm</span></label><input id="tb-rows" type="number" inputmode="decimal" min="1"></div>
+      </div>
+      <p class="hint" style="margin:-6px 0 14px">Typical tension is filled in. Change it to match your own swatch.</p>
+      <div class="field"><label for="tb-ball">Length of one ball</label><div class="tb-with"><input id="tb-ball" type="number" inputmode="decimal" min="1"><div class="seg" id="tb-ballu"><button type="button" data-v="m" aria-pressed="true">m</button><button type="button" data-v="yd" aria-pressed="false">yd</button></div></div></div>
+      <div class="field"><label for="tb-meas">Yarn in 10 cm of one row <span class="hint">cm, optional</span></label><input id="tb-meas" type="number" inputmode="decimal" min="1"><span class="hint">For a closer figure: work a row on your swatch, undo it and measure the yarn. Divide by the swatch width in cm, then times by 10.</span></div>
+    </div>
+    </div>
+    <div class="tb-r">
+    <div class="result tb-p">
+      <div class="m-head"><h3 class="sub-h" id="tb-pich">What it could look like</h3><span class="pill" id="tb-tag">Example</span></div>
+      <div class="field" id="tb-year-f"><label for="tb-year">If the weather matched</label><select id="tb-year"></select></div>
+      <div class="field" id="tb-view-f" hidden><div class="seg" id="tb-view"><button type="button" data-v="past" aria-pressed="true">example year</button><button type="button" data-v="mine" aria-pressed="false">my days so far</button></div></div>
+      <div class="tb-fig" id="tb-fig"><svg id="tb-svg" role="img"></svg></div>
+      <p class="note" id="tb-picnote"></p>
+    </div>
+    <div class="result tb-y">
+      <span class="pill">Estimate</span>
+      <div class="big" id="tb-big" aria-live="polite"></div>
+      <p class="sub" id="tb-sub"></p>
+      <div class="tb-warn" id="tb-warn" hidden></div>
+      <h3 class="sub-h">Yarn for each colour</h3>
+      <ul class="tb-yarn" id="tb-yarn"></ul>
+      <p class="note" id="tb-note"></p>
+      <details class="ref"><summary>See the sums for one colour</summary><ol class="tb-sums" id="tb-sums"></ol></details>
+    </div>
+    <div class="result tb-d">
+      <h3 class="sub-h">Day by day</h3>
+      <p class="tb-prog" id="tb-prog"></p>
+      <div class="track"><div class="fill" id="tb-prog-b"></div></div>
+      <p class="note" style="margin-bottom:10px">Type each day's temperature to get its colour, then tick it when it's worked. Saved on this phone or computer.</p>
+      <div id="tb-days"></div>
+      <button class="copy" type="button" id="tb-print-b" style="margin-top:16px">Print the plan</button>
+    </div>
+    </div>
+    <div class="tb-print" id="tb-print"></div>
   </section>
