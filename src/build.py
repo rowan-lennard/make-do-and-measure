@@ -14,6 +14,18 @@ PINTEREST_VERIFY = "a1ca922e815964bb3248039beacd6de8"
 # Cloudflare Web Analytics (cookieless visitor counts): paste the token from the snippet Cloudflare gives you, then rebuild.
 # Shows Awin (affiliate network) that this site is Rowan's. Hidden; safe to remove once approved.
 AWIN_VERIFY = "Awin"
+# Yarn shop links ("Need yarn for this?") under the yarn tools. Links go through Awin, the affiliate network,
+# so the shop knows the visitor came from us. AWIN_ID is Rowan's Awin publisher ID. To add a shop once Awin approves it,
+# add it to SHOPS: its Awin advertiser number, its address, and its page for each yarn weight (missing weights use "all").
+# Only the first shop is shown for now. Set AWIN_ID to "" to take all the shop links off the site.
+AWIN_ID = "3182176"
+SHOPS = [
+ {"name": "The Great British Yarn Company", "awin": 114768, "url": "https://www.thegreatbritishyarncompany.com/collections/",
+  "all": "shop-all-yarn-wool", "colours": "yarn-colour-pack-collection",
+  "weights": {"4ply": "4-ply-yarn-wool-collection", "dk": "double-knit-dk-yarn-wool-collection", "aran": "aran-yarn-wool-collection",
+              "chunky": "chunky-yarn-wool-collection", "superchunky": "super-chunky-yarn-wool-collection"}},
+]
+SHOP_ON = {"enough-yarn", "yarn-swap", "stripes", "weights"}   # tool sections that get a "Need yarn for this?" strip
 CF_ANALYTICS_TOKEN = "6ba941dad64244bcb9a4bd2995ecaea8"
 # Tips: the address of the Ko-fi page, e.g. "https://ko-fi.com/makedoandmeasure". Left empty, no tip buttons show anywhere.
 KOFI = "https://ko-fi.com/makedoandmeasure"
@@ -317,6 +329,31 @@ def tip(helped="If this one helped"):
             f'{helped}, you can say thanks with a small tip.</p>\n'
             f'    <a class="btn" href="{e(KOFI)}" target="_blank" rel="noopener">Buy me a ball of yarn</a></aside>')
 
+def awin(shop, dest, ref):
+    """A link to a page of the shop that goes through Awin, so the sale counts as ours. ref says which tool page sent it."""
+    return (f"https://www.awin1.com/cread.php?awinmid={shop['awin']}&awinaffid={AWIN_ID}&clickref={quote(ref, safe='')}"
+            f"&ued={quote(dest, safe='')}")
+
+def shop_strip(sec, ref):
+    """'Need yarn for this?' under a yarn tool's result, with the affiliate note right beside the link.
+    On pages with a yarn weight picker, tools.js swaps the link to the chosen weight (data-w holds one link per weight)."""
+    if not (AWIN_ID and SHOPS and sec in SHOP_ON):
+        return ""
+    s = SHOPS[0]
+    if sec == "stripes":
+        what, dest = "yarn colour packs", s["url"] + s["colours"]
+    else:
+        what, dest = "yarn", s["url"] + s["all"]
+    data = ""
+    if sec in ("enough-yarn", "weights"):
+        links = {w: awin(s, s["url"] + c, ref) for w, c in s["weights"].items()}
+        links["all"] = awin(s, dest, ref)
+        data = f' data-w="{e(json.dumps(links))}"'
+    return (f'  <aside class="shop"{data}><p><b>Need yarn for this?</b> <span class="shop-what">Browse {what}</span> at {e(s["name"])}, '
+            f'a family-run UK yarn shop.</p>\n'
+            f'    <a class="btn" href="{e(awin(s, dest, ref))}" target="_blank" rel="sponsored noopener"><span class="shop-w">Shop {what}</span></a>\n'
+            f'    <p class="shop-note">Affiliate link: if you buy, we may earn a small commission at no extra cost to you. <a href="{{{{root}}}}about/#shop-links">How this works</a></p></aside>')
+
 PIN_W, PIN_H = 1000, 1500
 
 def guide(path, g, name):
@@ -352,7 +389,7 @@ for craft, tools in TOOLS.items():
         # the tool's own heading becomes the page's main heading
         body = re.sub(r"<h2( id=\"c-title\")?>(.*?)</h2>", lambda m: f"<h1{m.group(1) or ''}>{e(heading) if heading else m.group(2)}</h1>", body, count=1)
         path = f"{folder}/{slug}"
-        body += "\n" + tip()
+        body += "\n" + shop_strip(sec, path) + "\n" + tip()
         g = GUIDES.get(path)
         if g:
             body += "\n" + guide(path, g, heading or tab)
@@ -470,6 +507,8 @@ ABOUT = f"""  <article class="hub about">
     <p>Tipped by mistake, or tipped the wrong amount? Email <a href="mailto:{EMAIL}">{EMAIL}</a> within 14 days with the date, the amount and the name or email you used on Ko-fi, and we'll refund it in full to the way you paid. Refunds usually show up within 5 to 10 working days, depending on your bank.</p>
     <p>If something about a payment doesn't look right, please email us first and we'll sort it out with you. You can still raise a dispute with your bank or card provider at any time.</p>
     <p>We don't sell goods, so there are no deliveries, returns or cancellations to manage.</p>
+    <h2 id="shop-links">Shop links</h2>
+    <p>Some tools have a "Need yarn for this?" link to a UK yarn shop. These are affiliate links: if you buy something after tapping one, the shop pays us a small commission. It doesn't change the price you pay, and it helps keep the tools free. We only link to shops we'd happily buy from ourselves, and no shop gets a say in what the tools tell you.</p>
     <h2 id="privacy">Privacy</h2>
     <p>No accounts, no tracking cookies. Read the short <a href="../privacy/">privacy notice</a> for the details.</p>{PIN_ABOUT}
   </article>"""
@@ -479,7 +518,7 @@ page("about", f"About & contact | {SITE}", f"Who runs {SITE}, how to get in touc
 # Privacy notice: what the site keeps, what goes to other services, and people's rights under UK data protection law.
 PRIVACY = f"""  <article class="hub about">
     <h1>Privacy</h1>
-    <p>{e(SITE)} is a small free website. It has no accounts, no adverts and no tracking cookies. This page says what little information it handles and why. Questions go to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+    <p>{e(SITE)} is a small free website. It has no accounts, no display adverts and no tracking cookies. This page says what little information it handles and why. Questions go to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
     <h2>Kept on your own phone or computer</h2>
     <p>The tools remember the numbers you last typed, and the puzzles remember your progress, times and streaks. This is saved in your browser's own storage on your device. It is never sent to us, and clearing your browser's site data removes it.</p>
     <h2>Counting visits</h2>
@@ -490,9 +529,11 @@ PRIVACY = f"""  <article class="hub about">
     <p>Tips go through Ko-fi, which handles the payment with Stripe or PayPal. We see your name, the amount and any message you leave, but never your card details. Ko-fi's own privacy policy covers what it keeps.</p>
     <h2>Hosting and links</h2>
     <p>The site is hosted on GitHub Pages. Like any web host, GitHub may log visitors' IP addresses for security. The fonts are served from this site, so no details go to Google. The "Save to Pinterest" buttons are plain links: nothing is sent to Pinterest unless you tap one.</p>
+    <h2>Shop links</h2>
+    <p>The "Need yarn for this?" links go through Awin, an affiliate network, so the yarn shop knows you came from us. When you tap one, Awin and the shop may set cookies on their own sites to record the visit and any order, as described in <a href="https://www.awin.com/gb/privacy" target="_blank" rel="noopener">Awin's privacy notice</a>. We only see totals of clicks and sales, never who bought what. Nothing is set until you tap a shop link.</p>
     <h2>Your rights</h2>
     <p>Under UK data protection law you can ask what we hold about you, and ask us to correct or delete it. Email <a href="mailto:{EMAIL}">{EMAIL}</a>. If you're unhappy with how we've handled your information, you can complain to the <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener">Information Commissioner's Office</a>.</p>
-    <p class="updated">Last updated 10 December 2026.</p>
+    <p class="updated">Last updated 28 December 2026.</p>
   </article>"""
 page("privacy", f"Privacy | {SITE}", f"What {SITE} keeps, what it shares, and your rights. No accounts and no tracking cookies.", PRIVACY,
      intro=("Privacy", "No accounts, no tracking cookies."))

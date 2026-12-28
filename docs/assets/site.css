@@ -267,3 +267,10 @@ footer .flinks{white-space:normal;display:block;margin-top:2px}
 .facts span{color:var(--muted)}
 #w-table th,#w-table td{text-align:left;white-space:normal;vertical-align:top}
 #w-table td:last-child,#w-table th:last-child{text-align:center}
+/* "Need yarn for this?" shop strip under the yarn tools: outlined, so it reads as separate from the tip strip */
+.shop{display:grid;gap:12px;margin-top:24px;padding:18px 20px;border-radius:20px;border:1.5px solid var(--line)}
+.shop p{margin:0;font-size:15px;color:var(--muted)}
+.shop p b{color:var(--ink)}
+.shop .btn{justify-self:start;text-decoration:none;display:inline-flex;align-items:center}
+.shop .shop-note{font-size:13px}
+@media(min-width:820px){.shop{grid-template-columns:minmax(0,1fr) auto;align-items:center}.shop .shop-note{grid-column:1/-1}}

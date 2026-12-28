@@ -349,3 +349,11 @@ fbForm.addEventListener('submit',e=>{e.preventDefault();$('fb-err').textContent=
 fb.addEventListener('click',e=>{if(e.target==fb)fb.close()});
 }
 }
+// "Need yarn for this?": point the shop link at the yarn weight picked in the tool
+(()=>{const box=document.querySelector('.shop[data-w]');if(!box)return;
+const links=JSON.parse(box.dataset.w),pick=document.getElementById('y-weight')||document.getElementById('w-pick');if(!pick)return;
+const a=box.querySelector('a.btn'),w=box.querySelector('.shop-w'),what=box.querySelector('.shop-what');
+const WI=['lace','4ply','','dk','aran','chunky','superchunky',''];
+const go=()=>{const v=pick.id=='w-pick'?WI[+pick.value]:pick.value,has=links[v]&&v!='all',o=pick.selectedOptions[0],nm=has&&o?o.textContent.split(' (')[0].replace(/^(?!DK)\w/,c=>c.toLowerCase())+' yarn':'yarn';
+  a.href=has?links[v]:links.all;w.textContent='Shop '+nm;what.textContent='Browse '+nm};
+pick.addEventListener('input',go);pick.addEventListener('change',go);go()})();
